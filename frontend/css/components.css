@@ -122,13 +122,27 @@
 }
 
 /* Add the church service photo with: <section class="hero" style="background-image:url(...)"> */
+
 .hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg,
-    rgba(2, 5, 18, .88) 0%,
-    rgba(7, 15, 51, .45) 40%,
-    rgba(3, 7, 24, .78) 72%,
-    rgba(3, 6, 20, .99) 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 7, 24, 0.78) 0%,
+      rgba(5, 11, 34, 0.48) 35%,
+      rgba(5, 11, 34, 0.60) 65%,
+      rgba(3, 6, 20, 0.96) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(3, 6, 20, 0.38) 0%,
+      rgba(3, 6, 20, 0.08) 50%,
+      rgba(3, 6, 20, 0.30) 100%
+    );
 }
 
 .hero__content {
