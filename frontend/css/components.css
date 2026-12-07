@@ -106,13 +106,21 @@
 /* ==========================================================================
    Hero
    ========================================================================== */
+
 .hero {
-  position: relative; isolation: isolate;
-  display: flex; flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   min-height: clamp(640px, 100svh, 900px);
+
   background-color: var(--c-bg-hero);
-  background-size: cover; background-position: center;
+  background-image: url("/assets/img/hero-ministry.webp");
+  background-size: cover;
+  background-position: center 38%;
+  background-repeat: no-repeat;
 }
+
 /* Add the church service photo with: <section class="hero" style="background-image:url(...)"> */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
