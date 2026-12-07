@@ -1,0 +1,76 @@
+/* ==========================================================================
+   JGM Design Tokens — Royal Night
+   Single source of truth for colour, type, spacing and effects.
+   Change a value here and it updates across the whole site.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: backgrounds ------------------------------------------- */
+  --c-bg:            #050B22;  /* page background, midnight sapphire        */
+  --c-bg-hero:       #070F33;  /* hero base, near-black royal blue          */
+  --c-bg-band:       #0B1D55;  /* statistics band, sapphire tint            */
+  --c-bg-card:       #0C1F5A;  /* ministry cards                            */
+  --c-bg-give:       #0E2670;  /* give card                                 */
+
+  /* ---- Colour: text --------------------------------------------------- */
+  --c-text:          #E4E9F7;  /* body text                                  */
+  --c-text-strong:   #FFFFFF;  /* headings                                   */
+  --c-text-muted:    #A3B1DA;  /* secondary paragraphs                       */
+  --c-text-soft:     #CBD5F0;  /* labels on the stats band                    */
+  --c-text-scripture:#C9D3EE;  /* verse lockup, silver-blue                  */
+  --c-text-telugu:   #DEE6FB;
+  --c-nav:           #C6CAD2;  /* menu links, silver grey                     */
+  --c-label:         #8C9FD6;  /* small capital labels                        */
+  --c-accent:        #7F9BEA;  /* large ministry numbers                      */
+  --c-pill-text:     #B8C7F0;
+
+  /* ---- Colour: lines & surfaces --------------------------------------- */
+  --c-line:          #1A2A5E;
+  --c-line-strong:   #24387A;
+  --c-line-give:     #3C58B8;
+  --c-outline:       #8FA5E6;  /* outline buttons                           */
+  --c-diamond:       #DCE4FA;
+  --c-diamond-soft:  #AFC0F5;
+  --c-btn-light:     #E9EEFB;  /* "Give" pill                               */
+  --c-btn-ink:       #0B1D55;  /* text on light buttons                     */
+  --c-live:          #FF5A6E;  /* live dot                                   */
+
+  /* ---- Typography ----------------------------------------------------- */
+  --f-body:    'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-brand:   'Cinzel', Georgia, 'Times New Roman', serif;   /* vision line */
+  --f-condensed: 'Bebas Neue', 'DM Sans', sans-serif;           /* verse caps */
+  --f-telugu:  'Noto Serif Telugu', Georgia, serif;
+
+  --fs-body:   17px;
+  --lh-body:   1.65;
+
+  /* Fluid type scale (min, preferred, max) */
+  --fs-display: clamp(52px, 7vw, 108px);
+  --fs-h2:      clamp(32px, 3.8vw, 52px);
+  --fs-h3:      clamp(24px, 2.4vw, 32px);
+  --fs-h4:      clamp(19px, 1.7vw, 24px);
+  --fs-quote:   clamp(26px, 3.4vw, 46px);
+  --fs-stat:    clamp(40px, 4.4vw, 56px);
+  --fs-lead:    19px;
+  --fs-label:   12px;
+
+  /* Hero-specific */
+  --fs-vision:  clamp(21px, 2.7vw, 38px);   /* REACH ◆ RESCUE ◆ ...           */
+  --fs-verse:   clamp(19px, 2.3vw, 33px);   /* THE GOD OF HEAVEN WILL GIVE US */
+  --fs-telugu:  clamp(16px, 1.7vw, 23px);
+
+  /* ---- Layout & spacing ----------------------------------------------- */
+  --container:      1280px;
+  --container-hero: 1160px;
+  --gutter:         clamp(20px, 4vw, 40px);
+  --section-y:      clamp(72px, 10vw, 128px);
+  --radius-sm:      18px;
+  --radius-md:      24px;
+  --radius-lg:      28px;
+  --radius-pill:    999px;
+
+  /* ---- Effects -------------------------------------------------------- */
+  --shadow-float:   0 6px 20px rgba(2, 5, 18, 0.35);
+  --shadow-panel:   inset 0 1px 0 rgba(220, 228, 255, 0.08), 0 20px 50px rgba(2, 5, 18, 0.45);
+  --ease:           cubic-bezier(.2, .7, .2, 1);
+}

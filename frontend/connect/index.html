@@ -1,0 +1,397 @@
+﻿
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Connect With Us | Joshua Gummalla Ministries</title>
+  <meta
+    name="description"
+    content="Share a prayer request or connect with Joshua Gummalla Ministries. We would be glad to hear from you."
+  >
+  <meta name="theme-color" content="#070F33">
+
+  <link rel="icon" href="/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cinzel:wght@700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/connect.css">
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/connect.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <!-- LOGO -->
+      <a
+        class="site-header__logo"
+        href="/"
+        aria-label="Joshua Gummalla Ministries home"
+      >
+        <picture>
+          <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+
+          <img
+            src="/assets/img/logo-jgm-dark.png"
+            alt="Joshua Gummalla Ministries"
+            width="189"
+            height="38"
+          >
+        </picture>
+      </a>
+
+      <!-- MOBILE NAVIGATION TOGGLE -->
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <!-- MAIN NAVIGATION -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+
+          <li>
+            <a class="nav__link" href="/">Home</a>
+          </li>
+
+          <li>
+            <a class="nav__link" href="/about/">About</a>
+          </li>
+
+          <li>
+            <a class="nav__link" href="/ministries/">Ministries</a>
+          </li>
+
+          <li>
+            <a class="nav__link" href="/programmes/">Programmes</a>
+          </li>
+
+          <li>
+            <a class="nav__link" href="/events/">Events</a>
+          </li>
+
+          <li>
+            <a class="nav__link" href="/connect/" aria-current="page">
+              Connect
+            </a>
+          </li>
+
+        </ul>
+
+        <a class="btn btn--give nav__give" href="/give/">
+          Give
+        </a>
+      </nav>
+
+      <!-- DESKTOP GIVE BUTTON -->
+      <a class="btn btn--give site-header__give" href="/give/">
+        Give
+      </a>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main" class="connect-page">
+
+    <!-- HERO SECTION -->
+    <section class="connect-hero">
+      <div class="container">
+
+        <span class="t-label">We are here for you</span>
+
+        <h1 class="t-display">Let's Connect.</h1>
+
+        <p class="t-lead">
+          Whether you need prayer, have a question, or simply want to connect
+          with our ministry, we would love to hear from you.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CONNECT CONTENT -->
+    <section class="container connect-content">
+
+      <!-- INTRODUCTION -->
+      <div class="connect-intro">
+
+        <span class="t-label">Prayer and fellowship</span>
+
+        <h2 class="t-h2">You don't have to walk alone.</h2>
+
+        <p>
+          We believe in the power of prayer. Share what's on your heart.
+          Our ministry team would be honoured to stand with you in prayer.
+        </p>
+
+      </div>
+
+      <!-- CONNECT FORMS -->
+      <div class="connect-grid">
+
+        <!-- PRAYER REQUEST FORM -->
+        <section class="connect-card" id="prayer">
+
+          <span class="t-label">We will pray with you</span>
+
+          <h2 class="t-h3">Share a Prayer Request</h2>
+
+          <p class="connect-card__description">
+            Whatever you're going through, you can share it with us.
+          </p>
+
+          <form id="prayer-form" novalidate>
+
+            <div class="form-field">
+              <label for="prayer-name">
+                Full name <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="prayer-name"
+                name="full_name"
+                maxlength="150"
+                autocomplete="name"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="prayer-email">Email address</label>
+
+              <input
+                type="email"
+                id="prayer-email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email (optional)"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="prayer-phone">Phone number</label>
+
+              <input
+                type="tel"
+                id="prayer-phone"
+                name="phone"
+                maxlength="20"
+                autocomplete="tel"
+                placeholder="Enter your phone number (optional)"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="prayer-message">
+                Your prayer request <span aria-hidden="true">*</span>
+              </label>
+
+              <textarea
+                id="prayer-message"
+                name="request_text"
+                rows="6"
+                placeholder="Share what you would like us to pray for..."
+                required
+              ></textarea>
+            </div>
+
+            <label class="confidential-option">
+
+              <input
+                type="checkbox"
+                name="is_confidential"
+                checked
+              >
+
+              <span>
+                Keep my prayer request confidential.
+              </span>
+
+            </label>
+
+            <p class="form-privacy">
+              Your prayer request will only be accessible to authorised
+              ministry team members.
+            </p>
+
+            <button
+              class="btn btn--light form-submit"
+              type="submit"
+            >
+              Submit Prayer Request
+            </button>
+
+            <p
+              class="form-message"
+              id="prayer-form-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+          </form>
+        </section>
+
+        <!-- ASK A QUESTION FORM -->
+        <section class="connect-card" id="question">
+
+          <span class="t-label">We would love to hear from you</span>
+
+          <h2 class="t-h3">Ask a Question</h2>
+
+          <p class="connect-card__description">
+            Have a question about our services, programmes, or ministry?
+            Send us a message.
+          </p>
+
+          <form id="question-form">
+
+            <div class="form-field">
+              <label for="question-name">Full name</label>
+
+              <input
+                type="text"
+                id="question-name"
+                name="full_name"
+                autocomplete="name"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="question-email">Email address</label>
+
+              <input
+                type="email"
+                id="question-email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="question-message">Your question</label>
+
+              <textarea
+                id="question-message"
+                name="message"
+                rows="6"
+                placeholder="How can we help you?"
+                required
+              ></textarea>
+            </div>
+
+            <button
+              class="btn btn--outline form-submit"
+              type="submit"
+            >
+              Send Your Question
+            </button>
+
+            <p
+              class="form-message"
+              id="question-form-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+          </form>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="site-footer__inner">
+
+      <!-- FOOTER LOGO -->
+      <a
+        class="site-footer__logo"
+        href="/"
+        aria-label="Joshua Gummalla Ministries home"
+      >
+        <picture>
+          <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+
+          <img
+            src="/assets/img/logo-jgm-dark.png"
+            alt="Joshua Gummalla Ministries"
+            width="169"
+            height="34"
+            loading="lazy"
+          >
+        </picture>
+      </a>
+
+      <!-- CONTACT -->
+      <address
+        class="site-footer__contact"
+        style="font-style: normal"
+      >
+        <a href="mailto:info@jgm.church">
+          info@jgm.church
+        </a>
+      </address>
+
+      <!-- SOCIAL LINKS -->
+      <ul class="social" aria-label="Social media">
+
+        <li>
+          <a href="#" rel="noopener">YouTube</a>
+        </li>
+
+        <li>
+          <a href="#" rel="noopener">Instagram</a>
+        </li>
+
+        <li>
+          <a href="#" rel="noopener">Facebook</a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <p class="site-footer__legal">
+      © <span data-year>2026</span>
+      Joshua Gummalla Ministries. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>

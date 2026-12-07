@@ -1,0 +1,237 @@
+﻿/* =========================================
+   CONNECT PAGE
+   Uses the existing Royal Night design system
+========================================= */
+
+.connect-page {
+  overflow: hidden;
+}
+
+.connect-hero {
+  padding: clamp(76px, 11vw, 132px) 0 clamp(64px, 8vw, 96px);
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(127, 155, 234, 0.13), transparent 45%),
+    var(--c-bg-hero);
+  text-align: center;
+}
+
+.connect-hero .container {
+  max-width: 850px;
+}
+
+.connect-hero .t-label,
+.connect-intro .t-label,
+.connect-card .t-label {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.connect-hero .t-display {
+  margin-bottom: 20px;
+}
+
+.connect-hero .t-lead {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--c-text-muted);
+}
+
+.connect-content {
+  padding-top: clamp(64px, 8vw, 100px);
+  padding-bottom: clamp(72px, 9vw, 112px);
+}
+
+.connect-intro {
+  max-width: 680px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.connect-intro .t-h2 {
+  margin-bottom: 16px;
+}
+
+.connect-intro p {
+  color: var(--c-text-muted);
+  line-height: 1.8;
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.connect-card {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--c-bg-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg, 16px);
+  box-shadow: var(--shadow-card, none);
+}
+
+.connect-card .t-h3 {
+  margin-bottom: 12px;
+}
+
+.connect-card__description {
+  margin-bottom: 30px;
+  color: var(--c-text-muted);
+  line-height: 1.7;
+}
+
+.form-field {
+  margin-bottom: 22px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--c-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-field label span {
+  color: var(--c-accent);
+}
+
+.form-field input,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.form-field textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--c-text-muted);
+  opacity: 0.8;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px rgba(127, 155, 234, 0.15);
+}
+
+.confidential-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--c-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.confidential-option input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.form-privacy {
+  margin: 12px 0 24px;
+  color: var(--c-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.form-submit {
+  width: 100%;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.form-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.form-message {
+  min-height: 24px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.is-success {
+  color: #8FE0B0;
+}
+
+.form-message.is-error {
+  color: #FF9999;
+}
+
+@media (max-width: 800px) {
+  .connect-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .connect-intro {
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .connect-hero {
+    text-align: left;
+  }
+
+  .connect-hero .t-lead {
+    margin-left: 0;
+  }
+
+  .connect-card {
+    padding: 23px 19px;
+  }
+}
+
+/* =========================================
+   QUESTION BUTTON — VISIBILITY FIX
+========================================= */
+
+#question-form button.form-submit.btn {
+  color: #0B1D55 !important;
+  background-color: #E9EEFB !important;
+  border: 1px solid #E9EEFB !important;
+  font-weight: 700;
+  opacity: 1;
+}
+
+#question-form button.form-submit.btn:hover {
+  color: #050B22 !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+#question-form button.form-submit.btn:disabled {
+  color: #0B1D55 !important;
+  background-color: #E9EEFB !important;
+  opacity: 0.7;
+}

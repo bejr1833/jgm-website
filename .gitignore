@@ -1,0 +1,55 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django local files
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Logs
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Cache files
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Node dependencies and builds
+node_modules/
+dist/
+build/
+
+# Database files and backups
+*.sqlite3
+sqlite-backup.json
+
+# Django generated files
+staticfiles/
+*.log
+
+# Python cache
+*.pyc
+__pycache__/
+
+# Local environment files
+.env
+.env.*
+!.env.example
