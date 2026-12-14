@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Our Churches | Joshua Gummalla Ministries</title>
+  <meta name="description" content="Discover the 19 active branch churches of Joshua Gummalla Ministries across Telangana and Andhra Pradesh.">
+  <meta name="theme-color" content="#070F33">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css?v=6">
+  <script src="/js/main.js?v=6" defer></script>
+
+  <style>
+    .branches-page {
+      background: #070f33;
+      color: #f8f7f4;
+      overflow-x: clip;
+    }
+
+    .branches-hero {
+      position: relative;
+      padding: clamp(90px, 13vw, 165px) 0 90px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 5%, rgba(61,83,153,.34), transparent 43%),
+        radial-gradient(ellipse at 5% 100%, rgba(205,185,133,.10), transparent 38%),
+        #070f33;
+      border-bottom: 1px solid rgba(205,185,133,.25);
+    }
+
+    .branches-hero__inner {
+      position: relative;
+      max-width: 950px;
+    }
+
+    .branches-kicker {
+      color: #d9c38d;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .branches-hero h1 {
+      margin: 22px 0;
+      color: #fff;
+      font: 700 clamp(2.8rem, 8vw, 6.5rem)/1.08 Cinzel, Georgia, serif;
+      letter-spacing: .025em;
+    }
+
+    .branches-hero__lead {
+      max-width: 720px;
+      color: #cbd1e1;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      line-height: 1.85;
+    }
+
+    .branches-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 32px;
+      padding: 13px 19px;
+      border: 1px solid rgba(217,195,141,.42);
+      background: rgba(255,255,255,.035);
+    }
+
+    .branches-count strong {
+      color: #e0c58e;
+      font: 700 2rem Cinzel, Georgia, serif;
+    }
+
+    .branches-count span {
+      color: #d7dbea;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .branches-intro {
+      max-width: 780px;
+      margin-bottom: 48px;
+    }
+
+    .branches-intro h2 {
+      color: #fff;
+      font: 600 clamp(1.8rem, 4vw, 2.8rem) Cinzel, Georgia, serif;
+      margin: 12px 0 16px;
+    }
+
+    .branches-intro p {
+      color: #c8ccda;
+      line-height: 1.85;
+    }
+
+    .branches-directory {
+      padding-block: 85px;
+    }
+
+    .district-section {
+      margin-top: 55px;
+    }
+
+    .district-heading {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .district-heading h3 {
+      color: #fff;
+      font: 600 clamp(1.25rem, 3vw, 1.7rem) Cinzel, Georgia, serif;
+      margin: 0;
+    }
+
+    .district-heading span {
+      color: #d9c38d;
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .district-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(205,185,133,.45), transparent);
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .branch-item {
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 22px;
+      border: 1px solid rgba(205,185,133,.2);
+      background: linear-gradient(145deg, #14204a, #0b1437);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+
+    .branch-item:hover {
+      border-color: rgba(205,185,133,.65);
+      transform: translateY(-3px);
+    }
+
+    .branch-number {
+      color: rgba(217,195,141,.75);
+      font: 600 1.2rem Cinzel, Georgia, serif;
+    }
+
+    .branch-item strong {
+      display: block;
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .branch-item small {
+      display: block;
+      margin-top: 4px;
+      color: #aeb8d0;
+      font-size: .76rem;
+    }
+
+    .mobile-churches {
+      margin-top: 55px;
+      padding: 32px;
+      border: 1px solid rgba(205,185,133,.32);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(43,65,130,.28), transparent 50%),
+        #101a3b;
+    }
+
+    .mobile-churches h3 {
+      color: #fff;
+      font: 600 1.5rem Cinzel, Georgia, serif;
+      margin: 0 0 10px;
+    }
+
+    .mobile-churches p {
+      color: #c8ccda;
+      line-height: 1.8;
+    }
+
+    .mobile-churches .branch-grid {
+      margin-top: 24px;
+    }
+
+    .branches-closing {
+      padding: 65px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(205,185,133,.2);
+      background: linear-gradient(135deg, #101b40, #080f2b);
+    }
+
+    .branches-closing h2 {
+      color: #fff;
+      font: 600 clamp(1.6rem, 4vw, 2.5rem) Cinzel, Georgia, serif;
+    }
+
+    .branches-closing p {
+      color: #c8ccda;
+      max-width: 650px;
+      margin: 15px auto 0;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 850px) {
+      .branch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 600px) {
+      .branches-hero {
+        padding-block: 85px 65px;
+      }
+
+      .branches-directory {
+        padding-block: 60px;
+      }
+
+      .branch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .branch-item {
+        min-height: 88px;
+        padding: 18px;
+      }
+
+      .district-heading {
+        flex-wrap: wrap;
+      }
+
+      .district-heading::after {
+        flex-basis: 100%;
+      }
+
+      .mobile-churches {
+        padding: 23px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      .branch-item {
+        transition: none;
+      }
+    }
+
+/* AUTHENTIC BRANCH CHURCH PHOTOGRAPHY */
+.branch-item--photo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.branch-card__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: #0b1437;
+}
+
+.branch-card__photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.branch-card__photos img:only-child {
+  grid-column: 1 / -1;
+}
+
+.branch-item--photo:hover .branch-card__photos img {
+  transform: scale(1.035);
+}
+
+.branch-item__details {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 20px;
+}
+
+.branch-item__details .branch-number {
+  flex-shrink: 0;
+}
+
+@media(max-width:600px) {
+  .branch-card__photos {
+    height: 210px;
+  }
+
+  .branch-item__details {
+    padding: 18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .branch-card__photos img {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body class="branches-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="sub-header">
+  <div class="sub-header__inner">
+
+    <a class="site-header__logo" href="/" aria-label="Joshua Gummalla Ministries home">
+      <picture>
+        <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+        <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="189" height="38">
+      </picture>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/">Home</a></li>
+        <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/about/">About</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show About submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/about/our-story/">Our Story</a></li>
+    <li><a href="/about/mission-vision/">Mission &amp; Vision</a></li>
+    <li><a href="/about/leadership/">Our Leadership</a></li>
+  </ul>
+</li>
+        <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/ministries/" aria-current="page">Ministries</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Ministries submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/ministries/main/">Main Church</a></li>
+    <li><a href="/ministries/youth/">PLUG Youth Ministry</a></li>
+    <li><a href="/ministries/children/">Penuel Kids Church</a></li>
+    <li><a href="/ministries/our-churches/">JGM Branch Churches</a></li>
+  </ul>
+</li>
+        <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/programmes/">Programmes</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Programmes submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/programmes/legacy/">LEGACY</a></li>
+    <li><a href="/programmes/chayah/">CHAYAH Conference</a></li>
+  </ul>
+</li>
+        <li><a class="nav__link" href="/events/">Events</a></li>
+        <li><a class="nav__link" href="/connect/">Connect</a></li>
+      </ul>
+      <a class="btn btn--give nav__give" href="/give/">Give</a>
+    </nav>
+
+    <a class="btn btn--give site-header__give" href="/give/">Give</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="branches-hero">
+    <div class="container branches-hero__inner">
+      <span class="branches-kicker">Joshua Gummalla Ministries</span>
+
+      <h1>One Church.<br>Many Locations.</h1>
+
+      <p class="branches-hero__lead">
+        One faith, one vision and one shared calling to reach communities
+        with the love and truth of Jesus Christ. Discover the branch churches
+        of Joshua Gummalla Ministries across Telangana and Andhra Pradesh.
+      </p>
+
+      <div class="branches-count">
+        <strong>19</strong>
+        <span>Active branch churches</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="branches-directory">
+    <div class="container">
+
+      <div class="branches-intro">
+        <span class="branches-kicker">Our Church Network</span>
+        <h2>Serving communities. Growing together.</h2>
+        <p>
+          From Hyderabad to communities across Andhra Pradesh and Telangana,
+          each branch is part of the wider vision and fellowship of
+          Joshua Gummalla Ministries.
+        </p>
+      </div>
+
+      <section class="district-section" aria-labelledby="hyderabad-heading">
+        <div class="district-heading">
+          <h3 id="hyderabad-heading">Hyderabad</h3>
+          <span>03 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/film-nagar-1.webp' alt='Film Nagar branch church congregation' loading='lazy'><img src='/assets/img/branches/film-nagar-2.webp' alt='Film Nagar branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>01</span><div><strong>Film Nagar</strong><small>Hyderabad</small></div></div></article>
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/langer-house-1.webp' alt='Langer House branch church congregation' loading='lazy'><img src='/assets/img/branches/langer-house-2.webp' alt='Langer House branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>02</span><div><strong>Langer House</strong><small>Hyderabad</small></div></div></article>
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/hafeezpet-1.webp' alt='Hafeezpet branch church congregation' loading='lazy'><img src='/assets/img/branches/hafeezpet-2.webp' alt='Hafeezpet branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>03</span><div><strong>Hafeezpet</strong><small>Hyderabad</small></div></div></article>
+        </div>
+      </section>
+
+      <section class="district-section" aria-labelledby="prakasham-heading">
+        <div class="district-heading">
+          <h3 id="prakasham-heading">Prakasham District</h3>
+          <span>04 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/nethivaripalem-1.webp' alt='Nethivaripalem branch church congregation' loading='lazy'><img src='/assets/img/branches/nethivaripalem-2.webp' alt='Nethivaripalem branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>04</span><div><strong>Nethivaripalem</strong><small>Prakasham District</small></div></div></article>
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/chilamkur-1.webp' alt='Chilamkur branch church congregation' loading='lazy'><img src='/assets/img/branches/chilamkur-2.webp' alt='Chilamkur branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>05</span><div><strong>Chilamkuru</strong><small>Prakasham District</small></div></div></article>
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/ilavara-1.webp' alt='Ilavera branch church congregation' loading='lazy'><img src='/assets/img/branches/ilavara-2.webp' alt='Ilavera branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>06</span><div><strong>Ilavera</strong><small>Prakasham District</small></div></div></article>
+          <article class="branch-item"><span class="branch-number">07</span><div><strong>Petluru</strong><small>Prakasham District</small></div></article>
+        </div>
+      </section>
+
+      <section class="district-section" aria-labelledby="nellore-heading">
+        <div class="district-heading">
+          <h3 id="nellore-heading">Nellore District</h3>
+          <span>03 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class="branch-item"><span class="branch-number">08</span><div><strong>Sadhanalavari Palem</strong><small>Nellore District</small></div></article>
+          <article class="branch-item"><span class="branch-number">09</span><div><strong>Chenna Reddy Palem</strong><small>Nellore District</small></div></article>
+          <article class="branch-item"><span class="branch-number">10</span><div><strong>Bitragunta</strong><small>Nellore District</small></div></article>
+        </div>
+      </section>
+
+      <section class="district-section" aria-labelledby="kadapa-heading">
+        <div class="district-heading">
+          <h3 id="kadapa-heading">Kadapa (YSR District)</h3>
+          <span>02 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/mydukur-1.webp' alt='Mydhukuru branch church congregation' loading='lazy'><img src='/assets/img/branches/mydukur-2.webp' alt='Mydhukuru branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>11</span><div><strong>Mydhukuru</strong><small>Kadapa (YSR District)</small></div></div></article>
+          <article class="branch-item"><span class="branch-number">12</span><div><strong>Rama Puram</strong><small>Kadapa (YSR District)</small></div></article>
+        </div>
+      </section>
+
+      <section class="district-section" aria-labelledby="ongole-heading">
+        <div class="district-heading">
+          <h3 id="ongole-heading">Ongole District</h3>
+          <span>03 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class="branch-item"><span class="branch-number">13</span><div><strong>Uppalapadu</strong><small>Ongole District</small></div></article>
+          <article class="branch-item"><span class="branch-number">14</span><div><strong>Kakarlapalem</strong><small>Ongole District</small></div></article>
+          <article class="branch-item"><span class="branch-number">15</span><div><strong>Ponnaluru</strong><small>Ongole District</small></div></article>
+        </div>
+      </section>
+
+      <section class="district-section" aria-labelledby="khammam-heading">
+        <div class="district-heading">
+          <h3 id="khammam-heading">Khammam District</h3>
+          <span>02 branches</span>
+        </div>
+        <div class="branch-grid">
+          <article class="branch-item"><span class="branch-number">16</span><div><strong>Sathupally</strong><small>Khammam District</small></div></article>
+          <article class="branch-item"><span class="branch-number">17</span><div><strong>Mustibanda</strong><small>Khammam District</small></div></article>
+        </div>
+      </section>
+
+      <section class="mobile-churches" aria-labelledby="mobile-heading">
+        <span class="branches-kicker">Outreach</span>
+        <h3 id="mobile-heading">Mobile Churches</h3>
+        <p>
+          Reaching communities through mobile church ministry.
+        </p>
+        <div class="branch-grid">
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/tondupally-1.webp' alt='Tondupally branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>18</span><div><strong>Tondupally</strong><small>Mobile Church</small></div></div></article>
+          <article class='branch-item branch-item--photo'><div class='branch-card__photos'><img src='/assets/img/branches/chilkur-2.webp' alt='Chilkur branch church congregation' loading='lazy'></div><div class='branch-item__details'><span class='branch-number'>19</span><div><strong>Chilkur</strong><small>Mobile Church</small></div></div></article>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="branches-closing">
+    <div class="container">
+      <span class="branches-kicker">One Vision</span>
+      <h2>Many communities. One family in Christ.</h2>
+      <p>
+        Together, we continue to serve, strengthen fellowship and share
+        the Gospel across the communities entrusted to us.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__logo" href="/">
+      <img src="/assets/img/logo-jgm-dark.webp" alt="Joshua Gummalla Ministries" width="169" height="34" loading="lazy">
+    </a>
+    <address class="site-footer__contact" style="font-style:normal">
+      <a href="mailto:info@jgm.church">info@jgm.church</a>
+    </address>
+    <ul class="social">
+      <li><a href="/connect/">Connect with us</a></li>
+    </ul>
+  </div>
+  <div class="site-footer__legal">
+    &copy; <span data-year></span> Joshua Gummalla Ministries
+  </div>
+</footer>
+
+</body>
+</html>

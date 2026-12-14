@@ -1,0 +1,197 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Programmes | Joshua Gummalla Ministries</title>
+  <meta name="description" content="Discover LEGACY, our discipleship and leadership development course, and CHAYAH, our leadership and ministry-equipping initiative.">
+  <meta name="theme-color" content="#070F33">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css?v=6">
+
+  <style>
+    .programmes-page { background: #070F33; color: #f8f7f4; }
+    .programmes-hero { padding: clamp(76px, 11vw, 140px) 0 70px; text-align: center; }
+    .programmes-hero .t-label { color: #d8bd86; letter-spacing: .2em; }
+    .programmes-hero h1 { max-width: 900px; margin: 22px auto; color: #fff; }
+    .programmes-hero__lead { max-width: 690px; margin: 0 auto; color: #c4c7d3; line-height: 1.85; }
+    .programme-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; padding-bottom: 100px; }
+    .programme-card { position: relative; display: flex; flex-direction: column; min-height: 430px; padding: clamp(26px,4vw,44px); overflow: hidden; border: 1px solid rgba(220,197,148,.25); border-radius: 5px; background: linear-gradient(145deg,#111d49,#0b1437 75%); color: #fff; text-decoration: none; transition: transform .3s ease,border-color .3s ease,background .3s ease; }
+    .programme-card:hover { transform: translateY(-6px); border-color: #c9ad78; background: linear-gradient(145deg,#192653,#101a40 75%); }
+    .programme-card__number { color: #c9ad78; font-size: .78rem; letter-spacing: .18em; }
+    .programme-card__name { margin: 35px 0 8px; font-family: Cinzel,Georgia,serif; font-size: clamp(2.3rem,5vw,3.5rem); letter-spacing: .07em; }
+    .programme-card__type { color: #d6bd8e; font-size: .78rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .programme-card__tagline { max-width: 390px; margin: 22px 0; color: #fff; font-family: Georgia,serif; font-size: clamp(1.15rem,2vw,1.45rem); line-height: 1.55; }
+    .programme-card__description { max-width: 440px; color: #c3c8d7; line-height: 1.8; }
+    .programme-card__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding-top: 32px; color: #dfc58f; font-size: .9rem; }
+    .programme-card__arrow { font-size: 1.5rem; transition: transform .25s ease; }
+    .programme-card:hover .programme-card__arrow { transform: translateX(5px); }
+    .programme-note { max-width: 760px; margin: 0 auto 100px; padding: 34px 25px; border-top: 1px solid rgba(220,197,148,.3); text-align: center; }
+    .programme-note h2 { color: #fff; font-family: Cinzel,Georgia,serif; font-size: clamp(1.35rem,3vw,1.8rem); }
+    .programme-note p { color: #c4c7d3; line-height: 1.85; }
+    @media(max-width:700px) {
+      .programmes-hero { padding-top: 76px; }
+      .programme-cards { grid-template-columns: 1fr; gap: 18px; padding-bottom: 65px; }
+      .programme-card { min-height: 390px; }
+      .programme-note { margin-bottom: 65px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .programme-card,.programme-card__arrow { transition: none; }
+    }
+  </style>
+
+  <script src="/js/main.js?v=6" defer></script>
+</head>
+
+<body class="programmes-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sub-header">
+    <div class="sub-header__inner">
+      <a class="site-header__logo" href="/" aria-label="Joshua Gummalla Ministries home">
+        <picture>
+          <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+          <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="189" height="38">
+        </picture>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="/">Home</a></li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/about/">About</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show About submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/about/our-story/">Our Story</a></li>
+    <li><a href="/about/mission-vision/">Mission &amp; Vision</a></li>
+    <li><a href="/about/leadership/">Our Leadership</a></li>
+  </ul>
+</li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/ministries/">Ministries</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Ministries submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/ministries/main/">Main Church</a></li>
+    <li><a href="/ministries/youth/">PLUG Youth Ministry</a></li>
+    <li><a href="/ministries/children/">Penuel Kids Church</a></li>
+    <li><a href="/ministries/our-churches/">JGM Branch Churches</a></li>
+  </ul>
+</li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/programmes/" aria-current="page">Programmes</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Programmes submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/programmes/legacy/">LEGACY</a></li>
+    <li><a href="/programmes/chayah/">CHAYAH Conference</a></li>
+  </ul>
+</li>
+          <li><a class="nav__link" href="/events/">Events</a></li>
+          <li><a class="nav__link" href="/connect/">Connect</a></li>
+        </ul>
+        <a class="btn btn--give nav__give" href="/give/">Give</a>
+      </nav>
+
+      <a class="btn btn--give site-header__give" href="/give/">Give</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="programmes-hero">
+      <div class="container">
+        <span class="t-label">Growing Â· Equipping Â· Multiplying</span>
+        <h1 class="t-display">Programmes That Equip and Empower</h1>
+        <p class="programmes-hero__lead">
+          We believe in building lives through God's Word, developing Christ-centred disciples
+          and equipping His servants for meaningful and effective Kingdom service.
+          Explore the initiatives of Joshua Gummalla Ministries.
+        </p>
+      </div>
+    </section>
+
+    <section class="container programme-cards" aria-label="Our programmes">
+
+      <a class="programme-card" href="/programmes/legacy/">
+        <h2 class="programme-card__name">LEGACY</h2>
+        <span class="programme-card__type">Biblical Foundation Courses</span>
+        <p class="programme-card__tagline">
+          Equipping Disciples. Empowering Leaders. Building a Lasting Legacy.
+        </p>
+        <p class="programme-card__description">
+          A structured course rooted in biblical teaching, discipleship and practical
+          leadership development, preparing believers to grow in Christ and equip others.
+        </p>
+        <div class="programme-card__bottom">
+          <span>click for more info</span>
+          <span class="programme-card__arrow" aria-hidden="true">â†’</span>
+        </div>
+      </a>
+
+      <a class="programme-card" href="/programmes/chayah/">
+        <span class="programme-card__number">02 / MINISTRY EQUIPPING</span>
+        <h2 class="programme-card__name">CHAYAH</h2>
+        <span class="programme-card__type">Pastors &amp; Leaders conference </span>
+        <p class="programme-card__tagline">
+          Revived to Live. Equipped to Serve.
+        </p>
+        <p class="programme-card__description">
+          An initiative that encourages, equips and empowers pastors, leaders and
+          ministry workers through biblical teaching, ministry training and leadership development.
+        </p>
+        <div class="programme-card__bottom">
+          <span>click for more info </span>
+          <span class="programme-card__arrow" aria-hidden="true">â†’</span>
+        </div>
+      </a>
+
+    </section>
+
+    <section class="programme-note container">
+      <h2>Equipping Lives. Strengthening the Church.</h2>
+      <p>
+        Our desire is to see believers grow in their faith, servants become stronger
+        in their calling, leaders equipped for ministry, and communities impacted
+        through the work of God's Kingdom.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="/">
+        <img src="/assets/img/logo-jgm-dark.webp" alt="Joshua Gummalla Ministries" width="169" height="34" loading="lazy">
+      </a>
+      <address class="site-footer__contact" style="font-style:normal">
+        <a href="mailto:info@jgm.church">info@jgm.church</a>
+      </address>
+      <ul class="social">
+        <li><a href="/connect/">Connect with us</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__legal">
+      Â© <span data-year>2026</span> Joshua Gummalla Ministries. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

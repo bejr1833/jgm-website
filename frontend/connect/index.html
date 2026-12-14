@@ -1,4 +1,4 @@
-﻿
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -27,8 +27,9 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/connect.css">
 
-  <script src="/js/main.js" defer></script>
-  <script src="/js/connect.js" defer></script>
+  <script src="/js/config.js?v=1" defer></script>
+<script src="/js/main.js?v=6" defer></script>
+<script src="/js/connect.js?v=1" defer></script>
 </head>
 
 <body>
@@ -78,17 +79,44 @@
             <a class="nav__link" href="/">Home</a>
           </li>
 
-          <li>
-            <a class="nav__link" href="/about/">About</a>
-          </li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/about/">About</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show About submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/about/our-story/">Our Story</a></li>
+    <li><a href="/about/mission-vision/">Mission &amp; Vision</a></li>
+    <li><a href="/about/leadership/">Our Leadership</a></li>
+  </ul>
+</li>
 
-          <li>
-            <a class="nav__link" href="/ministries/">Ministries</a>
-          </li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/ministries/">Ministries</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Ministries submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/ministries/main/">Main Church</a></li>
+    <li><a href="/ministries/youth/">PLUG Youth Ministry</a></li>
+    <li><a href="/ministries/children/">Penuel Kids Church</a></li>
+    <li><a href="/ministries/our-churches/">JGM Branch Churches</a></li>
+  </ul>
+</li>
 
-          <li>
-            <a class="nav__link" href="/programmes/">Programmes</a>
-          </li>
+          <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/programmes/">Programmes</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Programmes submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/programmes/legacy/">LEGACY</a></li>
+    <li><a href="/programmes/chayah/">CHAYAH Conference</a></li>
+  </ul>
+</li>
 
           <li>
             <a class="nav__link" href="/events/">Events</a>

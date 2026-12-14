@@ -53,3 +53,44 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local project archives and working backups
+frontend.zip
+frontend/_backup_*/
+frontend/_branch-*/
+frontend/*.before-*.html
+frontend/*.corrupted-backup.html
+frontend/*.recovered.html
+frontend/js/*.backup.js
+
+# Local maintenance scripts
+frontend/*.ps1
+install-jgm-ministries.ps1
+
+
+
+
+# Nested page backups and temporary review artifacts
+frontend/**/*.backup*.html
+frontend/**/*.before-*.html
+frontend/**/*.recovered.html
+frontend/**/*.pre-*.html
+frontend/**/*.corrupted-backup.html
+frontend/**/*.backup-*.css
+frontend/**/*.before-*.css
+frontend/**/*.backup*.js
+frontend/**/*.backup-*
+frontend/**/.DS_Store
+
+# Source review material and extracted documents
+frontend/_branch-*/
+
+
+# Local Python backup files
+*.bak
+*.before-*.py
+
+# Local recovery and frontend documentation files
+frontend/index.after-encoding-repair.html
+frontend/README.txt
+/index.recovered.html

@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joshua Gummalla Ministries | Reach · Rescue · Revive · Release</title>
-  <meta name="description" content="Joshua Gummalla Ministries (Penuel Gospel Church). Join us for Sunday Service, weekly prayer and fellowship. Reach · Rescue · Revive · Release.">
+  <title>Joshua Gummalla Ministries | Reach &middot; Rescue &middot; Revive &middot; Release</title>
+  <meta name="description" content="Joshua Gummalla Ministries (Penuel Gospel Church). Join us for Sunday Service, weekly prayer and fellowship. Reach &middot; Rescue &middot; Revive &middot; Release.">
   <link rel="canonical" href="https://jgm.church/">
   <meta name="theme-color" content="#070F33">
 
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Joshua Gummalla Ministries">
   <meta property="og:title" content="Joshua Gummalla Ministries">
-  <meta property="og:description" content="Reach · Rescue · Revive · Release. Join us this Sunday.">
+  <meta property="og:description" content="Reach &middot; Rescue &middot; Revive &middot; Release. Join us this Sunday.">
   <meta property="og:url" content="https://jgm.church/">
   <meta property="og:image" content="https://jgm.church/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,8 @@
   <!-- Styles -->
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/components.css?v=6">
+  <link rel="stylesheet" href="/css/tv-programmes.css?v=1">
 
   <!-- Preload the hero images -->
   <link rel="preload" as="image" href="/assets/img/logo-jgm-dark.webp" type="image/webp">
@@ -50,11 +51,12 @@
     "url": "https://jgm.church/",
     "logo": "https://jgm.church/assets/img/logo-jgm-official.png",
     "email": "info@jgm.church",
-    "slogan": "Reach · Rescue · Revive · Release"
+    "slogan": "Reach &middot; Rescue &middot; Revive &middot; Release"
   }
   </script>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/config.js?v=1" defer></script>
+  <script src="/js/main.js?v=6" defer></script>
 </head>
 
 <body>
@@ -69,7 +71,7 @@
         <a class="site-header__logo" href="/" aria-label="Joshua Gummalla Ministries, home">
           <picture>
             <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
-            <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries®" width="189" height="38">
+            <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries&reg;" width="189" height="38">
           </picture>
         </a>
 
@@ -86,15 +88,42 @@
             <li>
               <a class="nav__link" href="/" aria-current="page">Home</a>
             </li>
-            <li>
-              <a class="nav__link" href="/about/">About</a>
-            </li>
-            <li>
-              <a class="nav__link" href="/ministries/">Ministries</a>
-            </li>
-            <li>
-              <a class="nav__link" href="/programmes/">Programmes</a>
-            </li>
+            <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/about/">About</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show About submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/about/our-story/">Our Story</a></li>
+    <li><a href="/about/mission-vision/">Mission &amp; Vision</a></li>
+    <li><a href="/about/leadership/">Our Leadership</a></li>
+  </ul>
+</li>
+            <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/ministries/">Ministries</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Ministries submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/ministries/main/">Main Church</a></li>
+    <li><a href="/ministries/youth/">PLUG Youth Ministry</a></li>
+    <li><a href="/ministries/children/">Penuel Kids Church</a></li>
+    <li><a href="/ministries/our-churches/">JGM Branch Churches</a></li>
+  </ul>
+</li>
+            <li class="nav__item nav__item--dropdown">
+  <a class="nav__link" href="/programmes/">Programmes</a>
+  <button class="nav__submenu-toggle" type="button"
+          aria-expanded="false" aria-label="Show Programmes submenu">
+    <span aria-hidden="true">&#9662;</span>
+  </button>
+  <ul class="nav__submenu">
+    <li><a href="/programmes/legacy/">LEGACY</a></li>
+    <li><a href="/programmes/chayah/">CHAYAH Conference</a></li>
+  </ul>
+</li>
             <li>
               <a class="nav__link" href="/events/">Events</a>
             </li>
@@ -147,10 +176,10 @@
       </div>
 
       <p class="vision-te" lang="te">
-        <span class="vision-te__item">చేరుకొనుట</span>
-        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>తప్పించుట</span>
-        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>ఉజ్జీవింపచేయుట</span>
-        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>పంపుట</span>
+        <span class="vision-te__item">&#3098;&#3143;&#3120;&#3137;&#3093;&#3146;&#3112;&#3137;&#3103;</span>
+        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>&#3108;&#3114;&#3149;&#3114;&#3135;&#3074;&#3098;&#3137;&#3103;</span>
+        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>&#3081;&#3100;&#3149;&#3100;&#3136;&#3125;&#3135;&#3074;&#3114;&#3098;&#3143;&#3119;&#3137;&#3103;</span>
+        <span class="vision-te__item"><span class="diamond diamond--sm" aria-hidden="true"></span>&#3114;&#3074;&#3114;&#3137;&#3103;</span>
       </p>
 
       <!-- HERO BUTTONS -->
@@ -165,7 +194,7 @@
       <div class="info-strip__grid">
         <div class="info-cell">
           <div class="info-cell__label">Sunday Service</div>
-          <div class="info-cell__value" data-service-time="10:00">[TIME]</div>
+          <div class="info-cell__value" data-service-time="10:00">6 AM &middot; 8 AM &middot; 10 AM &middot; 6 PM</div>
         </div>
 
         <div class="info-cell">
@@ -210,46 +239,119 @@
   <!-- PROGRAMMES -->
   <section class="container section programmes" aria-labelledby="programmes-title">
     <div class="programmes__intro">
-      <span class="t-label" style="color: var(--c-label)">Every week</span>
-      <h2 class="t-h2" id="programmes-title">Programmes</h2>
-      <p>Six ways to gather, pray and grow together through the week.</p>
+      <span class="t-label" style="color: var(--c-label)">Gather &middot; Pray &middot; Grow</span>
+      <h2 class="t-h2" id="programmes-title">Weekly Gatherings</h2>
+      <p>Five ways to gather, pray and grow together through the week.</p>
     </div>
 
     <ul class="programmes__list">
-      <li class="programme"><span class="t-h4 programme__name">Sunday Service</span><span class="programme__when">Sunday · [TIME]</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Fasting Prayer</span><span class="programme__when">[DAY] · [TIME]</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Prayer Cell</span><span class="programme__when">[DAY] · [TIME]</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Youth Meeting</span><span class="programme__when">[DAY] · [TIME]</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Kids Meeting</span><span class="programme__when">[DAY] · [TIME]</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Cottage Prayer</span><span class="programme__when">[DAY] · [TIME]</span></li>
+      <li class="programme"><span class="t-h4 programme__name">Sunday Service</span><span class="programme__when">Sunday &middot; 6 AM &middot; 8 AM &middot; 10 AM &middot; 6 PM</span></li>
+      <li class="programme"><span class="t-h4 programme__name">Fasting Prayer</span><span class="programme__when">6 PM</span></li>
+      <li class="programme"><span class="t-h4 programme__name">Prayer Cell</span><span class="programme__when">24/7 &middot; Always open</span></li>
+      <li class="programme"><span class="t-h4 programme__name">Youth Meeting</span><span class="programme__when">Wednesday &middot; 6 PM</span></li>
+      <li class="programme"><span class="t-h4 programme__name">Kids Meeting</span><span class="programme__when">8 PM &middot; 10 AM &middot; 6 PM</span></li>
     </ul>
   </section>
 
+  <!-- JGM TELEVISION PROGRAMMES -->
+  <section class="tv-programmes" id="tv-programmes" aria-labelledby="tv-programmes-title">
+    <div class="container tv-programmes__inner">
+
+      <div class="tv-programmes__intro">
+        <span class="t-label">JGM TELEVISION MINISTRY</span>
+        <h2 class="t-h2" id="tv-programmes-title">Prema Purnudu</h2>
+        <p>Sharing the message of Christ through television.</p>
+      </div>
+
+      <div class="tv-programmes__feature">
+        <div class="tv-programmes__art">
+          <img
+            src="/assets/img/tv/prema-purnudu-programme-art-upscaled.png"
+            alt="Prema Purnudu television programme by Joshua Gummalla Ministries"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async">
+        </div>
+
+        <div class="tv-programmes__details">
+          <span class="tv-programmes__eyebrow">WATCH ON TELEVISION</span>
+          <h3>One programme. Two broadcast partners.</h3>
+          <p>Prema Purnudu reaches viewers through Aaradhana TV and OLEVA TV.</p>
+
+          <div class="tv-programmes__channels">
+
+            <article class="tv-channel">
+              <div class="tv-channel__logo tv-channel__logo--aaradhana">
+                <img
+                  src="/assets/img/tv/aaradhana-tv-logo-upscaled.png"
+                  alt="Aaradhana TV logo"
+                  width="554"
+                  height="554"
+                  loading="lazy">
+              </div>
+              <div class="tv-channel__info">
+                <h4>Aaradhana TV</h4>
+                <span class="tv-channel__frequency">EVERY MONDAY</span>
+                <p class="tv-channel__time">7:00 PM <span>IST</span></p>
+              </div>
+            </article>
+
+            <article class="tv-channel">
+              <div class="tv-channel__logo tv-channel__logo--olieva">
+                <img
+                  src="/assets/img/tv/olieva-tv-logo-upscaled.png"
+                  alt="OLEVA TV logo"
+                  width="1116"
+                  height="352"
+                  loading="lazy">
+              </div>
+              <div class="tv-channel__info">
+                <h4>OLEVA TV</h4>
+                <span class="tv-channel__frequency">EVERY DAY</span>
+                <div class="tv-channel__times">
+                  <span>6:30 AM</span>
+                  <span>1:30 PM</span>
+                  <span>7:30 PM</span>
+                </div>
+                <span class="tv-channel__timezone">All times IST</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
   <!-- MINISTRIES -->
   <section class="container section ministries" aria-labelledby="ministries-title">
     <span class="t-label" style="color: var(--c-label)">Ministries</span>
-    <h2 class="t-h2" id="ministries-title">Everyone has a part to play</h2>
+    <h2 class="t-h2" id="ministries-title">Growing together in Christ</h2>
 
     <ul class="ministries__grid">
       <li>
-        <a class="ministry-card" href="/ministries/main/">
+        <a class="ministry-card" href="/ministries/church/">
           <span class="t-stat ministry-card__num">01</span>
-          <span class="t-h3 ministry-card__name">Main Ministry</span>
-          <span class="ministry-card__line">[One line about the main ministry]</span>
+          <span class="t-h3 ministry-card__name">Main Church</span>
+          <span class="ministry-card__line">Penuel Gospel Church</span>
+          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
       <li>
         <a class="ministry-card" href="/ministries/youth/">
           <span class="t-stat ministry-card__num">02</span>
-          <span class="t-h3 ministry-card__name">Youth Ministry</span>
-          <span class="ministry-card__line">[One line about youth ministry]</span>
+          <span class="t-h3 ministry-card__name">PLUG Youth Ministry</span>
+          <span class="ministry-card__line">Raising the Next Generation for Jesus.</span>
+          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
       <li>
         <a class="ministry-card" href="/ministries/children/">
           <span class="t-stat ministry-card__num">03</span>
-          <span class="t-h3 ministry-card__name">Children’s Ministry</span>
-          <span class="ministry-card__line">[One line about children’s ministry]</span>
+          <span class="t-h3 ministry-card__name">Penuel Kids Church</span>
+          <span class="ministry-card__line">Growing in Jesus. Rooted in the Word. Released for His Purpose.</span>
+          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
     </ul>
@@ -259,7 +361,7 @@
   <section class="container section cta-pair" aria-label="Give and connect">
     <div class="cta-card cta-card--give">
       <h2 class="t-h2">Give</h2>
-      <p>Support the ministry by UPI, card or net banking — secured by Razorpay.</p>
+      <p>Learn how you can support the ministry. Send our team a giving enquiry and we will be happy to share more information.</p>
       <a class="btn btn--light" href="/give/">Donate now</a>
     </div>
 
@@ -279,12 +381,12 @@
       <a class="site-footer__logo" href="/" aria-label="Joshua Gummalla Ministries, home">
         <picture>
           <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
-          <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries®" width="169" height="34" loading="lazy">
+          <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries&reg;" width="169" height="34" loading="lazy">
         </picture>
       </a>
 
       <address class="site-footer__contact" style="font-style: normal">
-        [ADDRESS] · <a href="mailto:info@jgm.church">info@jgm.church</a>
+        [ADDRESS] &middot; <a href="mailto:info@jgm.church">info@jgm.church</a>
       </address>
 
       <ul class="social" aria-label="Social media">
@@ -295,7 +397,7 @@
     </div>
 
     <p class="site-footer__legal">
-      © <span data-year>2026</span> Joshua Gummalla Ministries®. All rights reserved.
+      &copy; <span data-year>2026</span> Joshua Gummalla Ministries&reg;. All rights reserved.
     </p>
   </footer>
 </body>

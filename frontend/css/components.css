@@ -106,29 +106,36 @@
 /* ==========================================================================
    Hero
    ========================================================================== */
-
 .hero {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: clamp(640px, 100svh, 900px);
-
   background-color: var(--c-bg-hero);
-  background-image: url("/assets/img/hero-ministry.webp");
+}
+
+/* Blurred photo layer: sits behind the overlay and all hero content. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -2;
+  background-image: url("/assets/img/hero-ministry.webp?v=20261207-2");
   background-size: cover;
   background-position: center 38%;
   background-repeat: no-repeat;
+  filter: blur(1.5px);
+  transform: scale(1.01);
+  pointer-events: none;
 }
 
-/* Add the church service photo with: <section class="hero" style="background-image:url(...)"> */
-
+/* Dark Royal Night overlay keeps text readable. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background:
     linear-gradient(
       180deg,
@@ -143,6 +150,29 @@
       rgba(3, 6, 20, 0.08) 50%,
       rgba(3, 6, 20, 0.30) 100%
     );
+}
+
+/* Mobile uses its own image while retaining the same layered treatment. */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero::after {
+    background-image: url("/assets/img/hero-ministry-mobile.webp?v=20261207-2");
+    background-position: center 35%;
+    filter: blur(1.5px);
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 7, 24, 0.68) 0%,
+      rgba(3, 7, 24, 0.48) 35%,
+      rgba(3, 7, 24, 0.62) 70%,
+      rgba(3, 6, 20, 0.96) 100%
+    );
+  }
 }
 
 .hero__content {
@@ -392,4 +422,206 @@
   max-width: var(--container); margin-inline: auto;
   padding: 0 var(--gutter) 32px;
   font-size: 13px; color: #5D6C9C;
+}
+
+/* ========================================================================
+   Weekly gatherings and ministry directory refinements
+   ======================================================================== */
+.programmes__intro .t-h2 { max-width: 440px; }
+.programmes__list .programme:last-child { border-bottom: 1px solid var(--c-line); }
+.ministry-card { border: 1px solid rgba(190, 204, 245, .12); box-shadow: var(--shadow-panel); }
+.ministries__grid li:nth-child(1) .ministry-card { background-image: radial-gradient(ellipse at 78% 18%, rgba(89,111,183,.35), transparent 42%), linear-gradient(145deg,#101e4a,#08112f 72%); }
+.ministries__grid li:nth-child(2) .ministry-card { background-image: radial-gradient(ellipse at 30% 18%, rgba(120,105,170,.34), transparent 42%), linear-gradient(145deg,#211d4b,#08112f 72%); }
+.ministries__grid li:nth-child(3) .ministry-card { background-image: radial-gradient(ellipse at 70% 18%, rgba(174,146,103,.24), transparent 42%), linear-gradient(145deg,#292849,#0a1230 72%); }
+.ministry-card__more { margin-top: 18px; color: #D9C38D; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.ministry-card__more span { display: inline-block; transition: transform .25s var(--ease); }
+.ministry-card:hover .ministry-card__more span { transform: translate(3px,-3px); }
+
+/* Ministry subpages */
+.sub-header { position: relative; z-index: 10; background: rgba(5,11,34,.94); border-bottom: 1px solid var(--c-line); }
+.sub-header__inner { max-width: var(--container); min-height: 88px; margin-inline: auto; padding-inline: var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.directory-hero { padding: clamp(76px,11vw,144px) 0 58px; background: radial-gradient(ellipse at 82% 0%,rgba(43,65,130,.32),transparent 45%),var(--c-bg); }
+.directory-hero h1 { color:#fff; margin:18px 0 20px; }
+.directory-hero p { max-width:650px; color:var(--c-text-muted); }
+.directory-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding-bottom:var(--section-y); }
+.directory-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--c-line-strong); border-radius:var(--radius-lg); background:linear-gradient(160deg,rgba(17,32,78,.94),rgba(7,15,43,.98)); text-decoration:none; box-shadow:var(--shadow-panel); transition:transform .3s var(--ease),border-color .3s var(--ease); }
+.directory-card:hover { transform:translateY(-6px); border-color:rgba(205,185,133,.65); }
+.directory-card__visual { min-height:270px; display:flex; align-items:flex-end; padding:22px; background:radial-gradient(ellipse at 72% 24%,rgba(132,151,210,.28),transparent 42%),linear-gradient(135deg,#172956,#08112e 72%); }
+.directory-card__visual--youth { background:radial-gradient(ellipse at 30% 20%,rgba(120,105,170,.35),transparent 42%),linear-gradient(135deg,#211d4b,#08112e 75%); }
+.directory-card__visual--kids { background:radial-gradient(ellipse at 70% 20%,rgba(174,146,103,.24),transparent 42%),linear-gradient(135deg,#292849,#0a1230 75%); }
+.directory-card__visual span { color:rgba(225,205,158,.9); font-size:clamp(42px,5vw,64px); font-weight:600; line-height:1; }
+.directory-card__body { padding:26px; }
+.directory-card__body .t-label { color:var(--c-label); }
+.directory-card__body h2 { margin:10px 0 8px; color:#fff; font-size:clamp(22px,2vw,28px); line-height:1.2; }
+.directory-card__body p { min-height:56px; color:var(--c-text-muted); font-size:15px; }
+.text-link { display:inline-flex; gap:8px; align-items:center; margin-top:20px; color:#D9C38D; font-weight:700; text-decoration:none; }
+.text-link:hover { color:#F0DCA9; }
+.detail-hero { padding:clamp(56px,8vw,104px) 0; background:radial-gradient(ellipse at 80% 20%,rgba(54,74,139,.3),transparent 43%),#070F2B; border-bottom:1px solid var(--c-line); }
+.detail-hero__inner { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:clamp(36px,7vw,90px); }
+.detail-hero__copy .t-label { color:var(--c-label); }
+.detail-hero h1 { color:#fff; margin:18px 0; }
+.detail-hero__copy .t-lead { max-width:620px; color:var(--c-text-muted); }
+.detail-hero__tag { display:inline-block; margin-top:28px; padding:9px 15px; border:1px solid rgba(205,185,133,.38); border-radius:var(--radius-pill); color:#D9C38D; font-size:13px; font-weight:700; letter-spacing:.04em; }
+.detail-photo { min-height:390px; border:1px solid rgba(205,185,133,.26); border-radius:var(--radius-lg); background:radial-gradient(ellipse at 60% 30%,rgba(117,136,194,.28),transparent 45%),linear-gradient(145deg,#17254e,#080f29 72%); box-shadow:var(--shadow-panel); display:grid; place-items:center; }
+.detail-photo__mark { color:rgba(225,205,158,.48); font-family:var(--f-brand); font-size:clamp(40px,6vw,72px); letter-spacing:.16em; }
+.detail-content { padding-block:var(--section-y); max-width:980px; }
+.detail-intro { max-width:800px; margin-bottom:38px; }
+.detail-intro .t-label { display:block; margin-bottom:14px; color:var(--c-label); }
+.detail-intro p { color:var(--c-text-soft); }
+.detail-panel { padding:28px 0; border-top:1px solid var(--c-line); }
+.detail-panel h2 { margin-bottom:12px; color:#fff; font-size:clamp(22px,2.4vw,30px); }
+.detail-panel p { color:var(--c-text-muted); white-space:pre-line; }
+
+@media (max-width:900px) {
+  .directory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-hero__inner { grid-template-columns:1fr; }
+  .detail-photo { min-height:300px; }
+}
+@media (max-width:600px) {
+  .sub-header__inner { min-height:72px; }
+  .directory-grid { grid-template-columns:1fr; gap:16px; }
+  .directory-card__visual { min-height:220px; }
+  .directory-card__body { padding:22px; }
+  .detail-photo { min-height:230px; }
+  .detail-hero { padding-block:58px; }
+  .detail-content { padding-block:64px; }
+}
+/* =========================================================
+   MINISTRIES DROPDOWN
+   ========================================================= */
+
+.nav__item--dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav__submenu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  color: var(--c-nav);
+  background: transparent;
+  cursor: pointer;
+  transition: transform .25s ease, color .2s ease;
+}
+
+.nav__submenu-toggle:hover {
+  color: #D6B56D;
+}
+
+.nav__submenu-toggle span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.nav__item--dropdown.is-submenu-open .nav__submenu-toggle {
+  transform: rotate(180deg);
+}
+
+.nav__submenu {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 14px);
+  left: -18px;
+  min-width: 245px;
+  margin: 0;
+  padding: 9px;
+  list-style: none;
+  background: #101A35;
+  border: 1px solid rgba(214, 181, 109, .28);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+
+.nav__item--dropdown:hover .nav__submenu,
+.nav__item--dropdown:focus-within .nav__submenu,
+.nav__item--dropdown.is-submenu-open .nav__submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav__submenu a {
+  display: block;
+  padding: 11px 13px;
+  color: #E7EAF2;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .015em;
+  border-radius: 7px;
+  transition: background .2s ease, color .2s ease, padding .2s ease;
+}
+
+.nav__submenu a:hover,
+.nav__submenu a:focus-visible {
+  color: #E2C27D;
+  background: rgba(214, 181, 109, .1);
+  padding-left: 17px;
+}
+
+.nav__submenu a:focus-visible,
+.nav__submenu-toggle:focus-visible {
+  outline: 2px solid #D6B56D;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .nav__item--dropdown {
+    display: grid;
+    grid-template-columns: 1fr 42px;
+    align-items: center;
+  }
+
+  .nav__item--dropdown > .nav__link {
+    min-width: 0;
+  }
+
+  .nav__submenu-toggle {
+    width: 42px;
+    height: 48px;
+    border-bottom: 1px solid rgba(175, 192, 245, .1);
+  }
+
+  .nav__submenu {
+    position: static;
+    grid-column: 1 / -1;
+    display: none;
+    min-width: 0;
+    padding: 4px 0 9px 14px;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid rgba(214, 181, 109, .35);
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav__item--dropdown.is-submenu-open .nav__submenu {
+    display: block;
+  }
+
+  .nav__submenu a {
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 6px;
+  }
+
+  .nav__submenu a:hover,
+  .nav__submenu a:focus-visible {
+    padding-left: 18px;
+  }
 }

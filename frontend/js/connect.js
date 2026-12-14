@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.textContent = "Submitting...";
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/prayer-requests/", {
+        const response = await fetch(`${window.JGM_CONFIG.API_BASE_URL}/api/prayer-requests/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(requestData)
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.textContent = "Sending...";
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/questions/", {
+        const response = await fetch(`${window.JGM_CONFIG.API_BASE_URL}/api/questions/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(requestData)

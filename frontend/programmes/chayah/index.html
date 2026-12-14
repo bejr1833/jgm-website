@@ -1,0 +1,957 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070F33">
+  <meta name="description" content="CHAYAH — Revived to Live. Equipped to Serve. A leadership and ministry-equipping initiative of Joshua Gummalla Ministries.">
+  <title>CHAYAH Conference | Joshua Gummalla Ministries</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&display=swap">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css?v=6">
+
+  <script src="/js/main.js?v=6" defer></script>
+
+  <style>
+    /* CHAYAH — JGM Royal Night design */
+    .ch-page {
+      overflow: clip;
+      background: var(--c-bg);
+    }
+
+    .ch-hero {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(40,65,139,.28), transparent 52%),
+        radial-gradient(ellipse at 85% 12%, rgba(68,88,155,.16), transparent 38%),
+        linear-gradient(135deg, #070F33 0%, #050B22 65%, #0B1D55 100%);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .ch-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(175,192,245,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(175,192,245,.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .ch-hero .site-header,
+    .ch-hero__content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ch-hero__content {
+      width: min(100% - 40px, 1160px);
+      margin: auto;
+      padding: 100px 0 125px;
+      text-align: center;
+    }
+
+    .ch-eyebrow,
+    .ch-label {
+      display: inline-block;
+      color: var(--c-label);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .ch-hero h1 {
+      margin: 24px 0 10px;
+      color: #fff;
+      font-family: var(--f-brand);
+      font-size: clamp(54px, 10vw, 112px);
+      font-weight: 700;
+      letter-spacing: .075em;
+      line-height: 1.08;
+      text-shadow: 0 8px 45px rgba(0,0,0,.32);
+    }
+
+    .ch-hero h1 span {
+      color: #AFC0F5;
+    }
+
+    .ch-hero__tagline {
+      color: #DCE4FA;
+      font-size: clamp(17px, 2.5vw, 25px);
+      font-weight: 500;
+      letter-spacing: .035em;
+      margin: 20px 0;
+    }
+
+    .ch-hero__rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: min(270px, 65%);
+      margin: 30px auto;
+    }
+
+    .ch-hero__rule span:not(.ch-diamond) {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #8FA5E6);
+    }
+
+    .ch-hero__rule span:last-child {
+      transform: rotate(180deg);
+    }
+
+    .ch-diamond {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      background: #DCE4FA;
+      transform: rotate(45deg);
+    }
+
+    .ch-hero__copy {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--c-text-muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .ch-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .ch-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 14px 28px;
+      border: 1px solid #DCE4FA;
+      border-radius: var(--radius-pill);
+      background: #E9EEFB;
+      color: #0B1D55;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: transform .25s, background .25s;
+    }
+
+    .ch-btn-primary:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .ch-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 14px 28px;
+      border: 1px solid var(--c-outline);
+      border-radius: var(--radius-pill);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .25s, border-color .25s;
+    }
+
+    .ch-btn-secondary:hover {
+      background: rgba(143,165,230,.12);
+      border-color: #fff;
+    }
+
+    .ch-section {
+      padding: var(--section-y) 0;
+    }
+
+    .ch-container {
+      width: min(var(--container), calc(100% - 2 * var(--gutter)));
+      margin-inline: auto;
+    }
+
+    .ch-section-heading {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .ch-section-heading h2 {
+      margin: 14px 0;
+      color: var(--c-text-strong);
+      font-size: var(--fs-h2);
+      line-height: 1.2;
+    }
+
+    .ch-section-heading p {
+      max-width: 720px;
+      color: var(--c-text-muted);
+      font-size: var(--fs-lead);
+      line-height: 1.8;
+    }
+
+    /* Meaning and introduction */
+    .ch-intro {
+      background:
+        radial-gradient(ellipse at 10% 30%, rgba(35,57,119,.22), transparent 45%),
+        var(--c-bg);
+    }
+
+    .ch-intro-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: clamp(40px, 8vw, 110px);
+    }
+
+    .ch-hebrew {
+      margin: 22px 0;
+      color: #DCE4FA;
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 7vw, 76px);
+      line-height: 1.35;
+    }
+
+    .ch-intro h2 {
+      margin: 0;
+      color: #fff;
+      font-size: var(--fs-h2);
+      line-height: 1.2;
+    }
+
+    .ch-intro-copy {
+      padding-left: clamp(20px, 4vw, 45px);
+      border-left: 1px solid var(--c-line-strong);
+    }
+
+    .ch-intro-copy blockquote {
+      margin: 18px 0 24px;
+      color: #DCE4FA;
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .ch-intro-copy p {
+      color: var(--c-text-muted);
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 0 0 17px;
+    }
+
+    /* Purpose and vision */
+    .ch-purpose {
+      background: #070F2B;
+      border-top: 1px solid var(--c-line);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .ch-purpose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .ch-purpose-card {
+      position: relative;
+      min-height: 260px;
+      padding: clamp(26px, 4vw, 42px);
+      overflow: hidden;
+      border: 1px solid var(--c-line-strong);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(75,100,177,.2), transparent 52%),
+        linear-gradient(145deg, #0C1F5A, #08143B);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .ch-purpose-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -65px;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(175,192,245,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(175,192,245,.025), 0 0 0 42px rgba(175,192,245,.02);
+    }
+
+    .ch-number {
+      color: #8C9FD6;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .ch-purpose-card h3 {
+      margin: 28px 0 14px;
+      color: #fff;
+      font-size: var(--fs-h3);
+      line-height: 1.25;
+    }
+
+    .ch-purpose-card p {
+      max-width: 500px;
+      margin: 0;
+      color: var(--c-text-muted);
+      line-height: 1.85;
+    }
+
+    /* Conference locations */
+    .ch-journey {
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(30,53,116,.22), transparent 40%),
+        var(--c-bg);
+    }
+
+    .ch-journey-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 42px;
+    }
+
+    .ch-journey-top .ch-section-heading {
+      margin: 0;
+    }
+
+    .ch-stat {
+      flex: none;
+      padding: 8px 0 8px 25px;
+      border-left: 1px solid var(--c-line-strong);
+    }
+
+    .ch-stat strong {
+      display: block;
+      color: #fff;
+      font-family: var(--f-brand);
+      font-size: clamp(42px, 5vw, 60px);
+      line-height: 1;
+    }
+
+    .ch-stat span {
+      display: block;
+      max-width: 145px;
+      margin-top: 10px;
+      color: var(--c-label);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .ch-location-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .ch-location-item {
+      display: grid;
+      grid-template-columns: 36px 25px minmax(0,1fr);
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 14px 17px;
+      border: 1px solid var(--c-line);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0C1F5A, #091638);
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+
+    .ch-location-item:hover {
+      transform: translateY(-3px);
+      border-color: #8FA5E6;
+      background: #10245F;
+    }
+
+    .ch-location-pin {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #526BAF;
+      border-radius: 50%;
+      color: #C9D3EE;
+    }
+
+    .ch-location-pin svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ch-location-number {
+      color: #7186C4;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .ch-location-item h3 {
+      margin: 0;
+      color: #E4E9F7;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Four commitments */
+    .ch-commitments {
+      background: #070F2B;
+      border-top: 1px solid var(--c-line);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .ch-commitment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ch-commitment {
+      min-height: 245px;
+      padding: 27px 23px;
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(155deg, #0C1F5A, #081333);
+      transition: transform .25s, border-color .25s;
+    }
+
+    .ch-commitment:hover {
+      transform: translateY(-4px);
+      border-color: #7186C4;
+    }
+
+    .ch-commitment .ch-number {
+      display: block;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--c-line-strong);
+    }
+
+    .ch-commitment h3 {
+      margin: 23px 0 12px;
+      color: #fff;
+      font-family: var(--f-brand);
+      font-size: 22px;
+    }
+
+    .ch-commitment p {
+      margin: 0;
+      color: var(--c-text-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Closing statement */
+    .ch-closing {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(75px, 10vw, 125px) 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(49,73,145,.28), transparent 58%),
+        linear-gradient(145deg, #070F33, #050B22);
+    }
+
+    .ch-closing::before,
+    .ch-closing::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(175,192,245,.09);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ch-closing::before {
+      top: -190px;
+      left: -100px;
+    }
+
+    .ch-closing::after {
+      right: -100px;
+      bottom: -200px;
+    }
+
+    .ch-closing-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .ch-closing h2 {
+      margin: 22px 0;
+      color: #fff;
+      font-family: var(--f-brand);
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.35;
+    }
+
+    .ch-closing p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--c-text-muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .ch-page .site-footer {
+      background: #050B22;
+    }
+
+    @media (max-width: 900px) {
+      .ch-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .ch-intro-copy {
+        padding-left: 22px;
+      }
+
+      .ch-location-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ch-commitment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ch-hero {
+        min-height: 620px;
+      }
+
+      .ch-hero__content {
+        width: calc(100% - 36px);
+        padding: 85px 0 95px;
+      }
+
+      .ch-hero__copy {
+        font-size: 15px;
+      }
+
+      .ch-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 290px;
+        margin-inline: auto;
+      }
+
+      .ch-section-heading p {
+        font-size: 16px;
+      }
+
+      .ch-purpose-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ch-purpose-card {
+        min-height: auto;
+      }
+
+      .ch-journey-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .ch-stat {
+        margin-top: 5px;
+      }
+
+      .ch-location-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .ch-location-item {
+        min-height: 66px;
+      }
+
+      .ch-commitment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ch-commitment {
+        min-height: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ch-page *,
+      .ch-page *::before,
+      .ch-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="ch-page">
+
+  <!-- JGM SHARED HEADER -->
+  <section class="ch-hero" aria-label="CHAYAH Conference">
+    <header class="site-header">
+      <div class="site-header__inner">
+
+        <a class="site-header__logo" href="/" aria-label="Joshua Gummalla Ministries home">
+          <picture>
+            <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+            <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="189" height="38">
+          </picture>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="/">Home</a></li>
+
+            <li class="nav__item nav__item--dropdown">
+              <a class="nav__link" href="/about/">About</a>
+              <button class="nav__submenu-toggle" type="button" aria-expanded="false" aria-label="Show About submenu">
+                <span aria-hidden="true">&#9662;</span>
+              </button>
+              <ul class="nav__submenu">
+                <li><a href="/about/our-story/">Our Story</a></li>
+                <li><a href="/about/mission-vision/">Mission &amp; Vision</a></li>
+                <li><a href="/about/leadership/">Our Leadership</a></li>
+              </ul>
+            </li>
+
+            <li class="nav__item nav__item--dropdown">
+              <a class="nav__link" href="/ministries/">Ministries</a>
+              <button class="nav__submenu-toggle" type="button" aria-expanded="false" aria-label="Show Ministries submenu">
+                <span aria-hidden="true">&#9662;</span>
+              </button>
+              <ul class="nav__submenu">
+                <li><a href="/ministries/main/">Main Church</a></li>
+                <li><a href="/ministries/youth/">PLUG Youth Ministry</a></li>
+                <li><a href="/ministries/children/">Penuel Kids Church</a></li>
+                <li><a href="/ministries/our-churches/">JGM Branch Churches</a></li>
+              </ul>
+            </li>
+
+            <li class="nav__item nav__item--dropdown">
+              <a class="nav__link" href="/programmes/">Programmes</a>
+              <button class="nav__submenu-toggle" type="button" aria-expanded="false" aria-label="Show Programmes submenu">
+                <span aria-hidden="true">&#9662;</span>
+              </button>
+              <ul class="nav__submenu">
+                <li><a href="/programmes/legacy/">LEGACY</a></li>
+                <li><a href="/programmes/chayah/" aria-current="page">CHAYAH Conference</a></li>
+              </ul>
+            </li>
+
+            <li><a class="nav__link" href="/events/">Events</a></li>
+            <li><a class="nav__link" href="/connect/">Connect</a></li>
+          </ul>
+
+          <a class="btn btn--give nav__give" href="/give/">Give</a>
+        </nav>
+
+        <a class="btn btn--give site-header__give" href="/give/">Give</a>
+      </div>
+    </header>
+
+    <!-- CHAYAH HERO -->
+    <div class="ch-hero__content" id="main">
+      <span class="ch-eyebrow">A Joshua Gummalla Ministries initiative</span>
+      <h1>CHA<span>Y</span>AH</h1>
+      <div class="ch-hero__tagline">Revived to Live. Equipped to Serve.</div>
+
+      <div class="ch-hero__rule" aria-hidden="true">
+        <span></span><i class="ch-diamond"></i><span></span>
+      </div>
+
+      <p class="ch-hero__copy">
+        A leadership and ministry-equipping initiative to see God's servants spiritually revived,
+        strengthened in their calling, and equipped for effective ministry.
+      </p>
+
+      <div class="ch-hero__actions">
+        <a class="ch-btn-primary" href="#journey">Explore the journey</a>
+        <a class="ch-btn-secondary" href="#about">Discover CHAYAH</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- MEANING AND INTRODUCTION -->
+    <section class="ch-section ch-intro" id="about">
+      <div class="ch-container ch-intro-grid">
+        <div>
+          <span class="ch-label">The meaning behind the name</span>
+          <div class="ch-hebrew" lang="he" dir="rtl">חָיָה</div>
+          <h2>More than a gathering.<br>A call to renewed life.</h2>
+        </div>
+
+        <div class="ch-intro-copy">
+          <span class="ch-label">CHAYAH · Hebrew</span>
+          <blockquote>To live. To revive. To restore. To sustain. To give life.</blockquote>
+
+          <p>
+            Envisioned by Dr. Rev. Joshua Gummalla, CHAYAH is a leadership and ministry-equipping
+            initiative with a heart to see God's servants revived in spirit, strengthened in their
+            calling, and equipped to serve effectively.
+          </p>
+
+          <p>
+            Through biblical teaching, leadership development, ministry training, and practical
+            life skills, CHAYAH seeks to strengthen the spiritual walk, ministry responsibilities,
+            personal lives, and family relationships of those who serve the Lord.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PURPOSE AND VISION -->
+    <section class="ch-section ch-purpose">
+      <div class="ch-container">
+        <div class="ch-section-heading">
+          <span class="ch-label">Why CHAYAH exists</span>
+          <h2>Strengthening those who serve.</h2>
+          <p>
+            CHAYAH exists to encourage, equip, and empower pastors, leaders, and ministry workers
+            to serve the Lord with wholehearted dedication and excellence.
+          </p>
+        </div>
+
+        <div class="ch-purpose-grid">
+          <article class="ch-purpose-card">
+            <span class="ch-number">01 / PURPOSE</span>
+            <h3>Equipping God's servants</h3>
+            <p>
+              To encourage, equip, and empower pastors, leaders, and ministry workers through
+              biblical teaching, leadership development, ministry training, and practical life skills.
+            </p>
+          </article>
+
+          <article class="ch-purpose-card">
+            <span class="ch-number">02 / VISION</span>
+            <h3>A strengthened generation</h3>
+            <p>
+              To see servants revived in spirit, renewed in calling, equipped for effective ministry,
+              strengthened in their families, and making a greater impact for the Kingdom of God.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFERENCE LOCATIONS -->
+    <section class="ch-section ch-journey" id="journey">
+      <div class="ch-container">
+        <div class="ch-journey-top">
+          <div class="ch-section-heading">
+            <span class="ch-label">The journey so far</span>
+            <h2>One gathering. Many regions.</h2>
+            <p>
+              What began with a single gathering in Tandur grew into a journey of leadership
+              training and ministry equipping across different regions.
+            </p>
+          </div>
+
+          <div class="ch-stat">
+            <strong>30+</strong>
+            <span>Conferences across South India</span>
+          </div>
+        </div>
+
+        <div class="ch-location-grid">
+
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">01</span><h3>Bhubaneswar</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">02</span><h3>Tandur</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">03</span><h3>Chandapur</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">04</span><h3>Bhimavaram</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">05</span><h3>Gudivada</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">06</span><h3>Vijayawada</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">07</span><h3>Kandukur</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">08</span><h3>Nethivaripalem</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">09</span><h3>Chilamkur</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">10</span><h3>Chinthalapudi</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">11</span><h3>Eluru</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">12</span><h3>Sathupally</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">13</span><h3>Tenali</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">14</span><h3>Kavali</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">15</span><h3>Venkatapuram</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">16</span><h3>Vikarabad</h3>
+          </article>
+          <article class="ch-location-item">
+            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="ch-location-number">17</span><h3>Mokila</h3>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR COMMITMENTS -->
+    <section class="ch-section ch-commitments">
+      <div class="ch-container">
+        <div class="ch-section-heading">
+          <span class="ch-label">What CHAYAH is committed to</span>
+          <h2>Four commitments. One calling.</h2>
+          <p>
+            A commitment to nurture servants who are spiritually alive, practically equipped,
+            and ready to fulfil their calling.
+          </p>
+        </div>
+
+        <div class="ch-commitment-grid">
+          <article class="ch-commitment">
+            <span class="ch-number">01 / COMMITMENT</span>
+            <h3>Revive</h3>
+            <p>Renewing spiritual passion and commitment to God.</p>
+          </article>
+
+          <article class="ch-commitment">
+            <span class="ch-number">02 / COMMITMENT</span>
+            <h3>Equip</h3>
+            <p>Developing ministry, leadership, and life skills.</p>
+          </article>
+
+          <article class="ch-commitment">
+            <span class="ch-number">03 / COMMITMENT</span>
+            <h3>Strengthen</h3>
+            <p>Building strong servants, healthy families, and effective ministries.</p>
+          </article>
+
+          <article class="ch-commitment">
+            <span class="ch-number">04 / COMMITMENT</span>
+            <h3>Empower</h3>
+            <p>Preparing God's people to fulfil their calling and impact their communities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="ch-closing">
+      <div class="ch-closing-inner">
+        <span class="ch-label">Be part of the CHAYAH movement</span>
+        <h2>Revived servants.<br>Strengthened churches.<br>Transformed communities.</h2>
+        <p>
+          When God's servants are revived and equipped, churches grow stronger,
+          families are strengthened, and communities are transformed.
+        </p>
+        <a class="ch-btn-primary" href="/connect/">Connect with JGM</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JGM SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__logo" href="/" aria-label="Joshua Gummalla Ministries home">
+        <picture>
+          <source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp">
+          <img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="169" height="34" loading="lazy">
+        </picture>
+      </a>
+
+      <address class="site-footer__contact" style="font-style:normal">
+        <a href="mailto:info@jgm.church">info@jgm.church</a>
+      </address>
+
+      <ul class="social" aria-label="Social media">
+        <li><a href="#" rel="noopener">YouTube</a></li>
+        <li><a href="#" rel="noopener">Instagram</a></li>
+        <li><a href="#" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+
+    <p class="site-footer__legal">
+      &copy; <span data-year>2026</span> Joshua Gummalla Ministries. All rights reserved.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
