@@ -217,3 +217,17 @@ if not DEBUG:
 
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
+# ---------------------------------------------------------------------------
+# Prayer request follow-up (both stay off until their keys are set on Render)
+# ---------------------------------------------------------------------------
+# Google Sheet: the Apps Script web app on JGM_Master_Directory
+# ("Website prayer requests" tab). See integrations/prayer-requests-sheet.gs.
+PRAYER_SHEET_WEBHOOK_URL = os.environ.get("PRAYER_SHEET_WEBHOOK_URL", "").strip()
+PRAYER_SHEET_TOKEN = os.environ.get("PRAYER_SHEET_TOKEN", "").strip()
+
+# Brevo transactional email (https://app.brevo.com → SMTP & API → API keys)
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
+BREVO_SENDER_EMAIL = os.environ.get("BREVO_SENDER_EMAIL", "info@jgm.church").strip()
+BREVO_SENDER_NAME = os.environ.get("BREVO_SENDER_NAME", "Joshua Gummalla Ministries").strip()
+# Optional: where the prayer team is told about each new request
+PRAYER_TEAM_EMAIL = os.environ.get("PRAYER_TEAM_EMAIL", "").strip()

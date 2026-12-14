@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 
+from . import followup
 from .serializers import PrayerRequestSerializer, QuestionSerializer
 
 
@@ -15,7 +16,8 @@ class PrayerRequestCreateAPIView(APIView):
         serializer = PrayerRequestSerializer(data=request.data)
 
         if serializer.is_valid():
-            serializer.save()
+            prayer = serializer.save()
+            followup.start(prayer)  # Google Sheet + Brevo emails, in the background
 
             return Response(
                 {
