@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&display=swap">
 
   <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css?v=7">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=8">
 
-  <script src="/js/main.js?v=6" defer></script>
+  <script src="/js/main.js?v=9" defer></script>
 
   <style>
     /* CHAYAH — JGM Royal Night design */
@@ -362,66 +362,6 @@
       text-transform: uppercase;
     }
 
-    .ch-location-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
-    }
-
-    .ch-location-item {
-      display: grid;
-      grid-template-columns: 36px 25px minmax(0,1fr);
-      align-items: center;
-      gap: 12px;
-      min-height: 76px;
-      padding: 14px 17px;
-      border: 1px solid var(--c-line);
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0C1F5A, #091638);
-      transition: transform .25s, border-color .25s, background .25s;
-    }
-
-    .ch-location-item:hover {
-      transform: translateY(-3px);
-      border-color: #8FA5E6;
-      background: #10245F;
-    }
-
-    .ch-location-pin {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid #526BAF;
-      border-radius: 50%;
-      color: #C9D3EE;
-    }
-
-    .ch-location-pin svg {
-      width: 16px;
-      height: 16px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ch-location-number {
-      color: #7186C4;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .06em;
-    }
-
-    .ch-location-item h3 {
-      margin: 0;
-      color: #E4E9F7;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
     /* Four commitments */
     .ch-commitments {
       background: #070F2B;
@@ -538,10 +478,6 @@
         padding-left: 22px;
       }
 
-      .ch-location-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
       .ch-commitment-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -589,15 +525,6 @@
         margin-top: 5px;
       }
 
-      .ch-location-grid {
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-
-      .ch-location-item {
-        min-height: 66px;
-      }
-
       .ch-commitment-grid {
         grid-template-columns: 1fr;
       }
@@ -617,6 +544,17 @@
       }
     }
   </style>
+  <link rel="canonical" href="https://jgm.church/programmes/chayah/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Joshua Gummalla Ministries">
+  <meta property="og:title" content="CHAYAH Conference | Joshua Gummalla Ministries">
+  <meta property="og:description" content="CHAYAH — Revived to Live. Equipped to Serve. A leadership and ministry-equipping initiative of Joshua Gummalla Ministries.">
+  <meta property="og:url" content="https://jgm.church/programmes/chayah/">
+  <meta property="og:image" content="https://jgm.church/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -796,78 +734,26 @@
           </div>
         </div>
 
-        <div class="ch-location-grid">
+        <ol class="place-list" aria-label="CHAYAH conference locations">
+          <li>Bhubaneswar</li>
+          <li>Tandur</li>
+          <li>Chandapur</li>
+          <li>Bhimavaram</li>
+          <li>Gudivada</li>
+          <li>Vijayawada</li>
+          <li>Kandukur</li>
+          <li>Nethivaripalem</li>
+          <li>Chilamkur</li>
+          <li>Chinthalapudi</li>
+          <li>Eluru</li>
+          <li>Sathupally</li>
+          <li>Tenali</li>
+          <li>Kavali</li>
+          <li>Venkatapuram</li>
+          <li>Vikarabad</li>
+          <li>Mokila</li>
+        </ol>
 
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">01</span><h3>Bhubaneswar</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">02</span><h3>Tandur</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">03</span><h3>Chandapur</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">04</span><h3>Bhimavaram</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">05</span><h3>Gudivada</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">06</span><h3>Vijayawada</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">07</span><h3>Kandukur</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">08</span><h3>Nethivaripalem</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">09</span><h3>Chilamkur</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">10</span><h3>Chinthalapudi</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">11</span><h3>Eluru</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">12</span><h3>Sathupally</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">13</span><h3>Tenali</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">14</span><h3>Kavali</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">15</span><h3>Venkatapuram</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">16</span><h3>Vikarabad</h3>
-          </article>
-          <article class="ch-location-item">
-            <span class="ch-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span class="ch-location-number">17</span><h3>Mokila</h3>
-          </article>
-
-        </div>
       </div>
     </section>
 

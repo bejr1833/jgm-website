@@ -18,7 +18,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img, svg { display: block; max-width: 100%; }
+img, svg { display: block; max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 a { color: inherit; }

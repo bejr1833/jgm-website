@@ -625,3 +625,90 @@
     padding-left: 18px;
   }
 }
+
+/* ---- Location list (LEGACY, CHAYAH): names only, minimal ---- */
+.place-list {
+  list-style: none; margin: 40px 0 0; padding: 0;
+  columns: 3 200px; column-gap: 56px;
+  counter-reset: place;
+  border-top: 1px solid rgba(220, 197, 148, .22);
+}
+.place-list li {
+  counter-increment: place; break-inside: avoid;
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(220, 197, 148, .16);
+  font: 600 1.02rem/1.4 Cinzel, Georgia, serif; letter-spacing: .05em;
+  color: #f3eee2;
+}
+.place-list li::before {
+  content: counter(place, decimal-leading-zero);
+  min-width: 22px;
+  font: 600 .7rem/1 "DM Sans", system-ui, sans-serif; letter-spacing: .14em;
+  color: #cfae72;
+}
+@media (max-width: 600px) {
+  .place-list { columns: 2; column-gap: 22px; }
+  .place-list li { gap: 12px; padding: 13px 0; font-size: .9rem; }
+}
+
+/* ---- Scripture panel ---- */
+.scripture-panel {
+  margin: 0; padding: clamp(28px, 4vw, 48px);
+  border-left: 2px solid #cfae72;
+  background: linear-gradient(145deg, rgba(23, 36, 78, .7), rgba(11, 20, 55, .7));
+}
+.scripture-panel p {
+  margin: 0; color: #f3eee2 !important;
+  font: italic 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.7 Georgia, "Times New Roman", serif;
+}
+.scripture-panel cite {
+  display: block; margin-top: 18px; font-style: normal;
+  font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #cfae72;
+}
+
+/* ---- Main Church page ---- */
+.detail-photo--img { min-height: 0; overflow: hidden; display: block; aspect-ratio: 3 / 2; margin: 0; }
+.detail-photo--img img { width: 100%; height: 100%; object-fit: cover; }
+.church-section { padding-block: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.church-band { background: #0A1438; border-block: 1px solid var(--c-line); }
+.church-band .church-section { grid-template-columns: 1fr; }
+.church-intro .t-label { display: block; margin-bottom: 14px; color: var(--c-label); }
+.church-intro h2 { margin: 0 0 18px; color: #fff; font-family: var(--f-brand); font-size: clamp(24px, 3vw, 36px); line-height: 1.25; }
+.church-intro p, .church-intro address { margin: 0 0 14px; color: var(--c-text-soft); line-height: 1.85; font-style: normal; }
+.church-facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border-top: 1px solid rgba(220, 197, 148, .22); }
+.church-facts div { padding: 22px 0; border-bottom: 1px solid rgba(220, 197, 148, .16); }
+.church-facts dt { color: #E0C58E; font-family: var(--f-brand); font-size: clamp(30px, 4vw, 44px); line-height: 1; }
+.church-facts dd { margin: 8px 0 0; color: var(--c-label); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.schedule-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(220, 197, 148, .22); }
+.schedule-list li { display: grid; grid-template-columns: 110px 100px 1fr auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(220, 197, 148, .16); }
+.schedule-list__day { color: var(--c-label); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.schedule-list__time { color: #E0C58E; font-weight: 700; }
+.schedule-list__name { color: #fff; font-family: var(--f-brand); font-size: 17px; letter-spacing: .03em; }
+.schedule-list__mode { color: var(--c-text-muted); font-size: 13px; }
+.schedule-list__mode.is-live { color: #F0DCA9; }
+.schedule-list__mode.is-live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #E5484D; vertical-align: 1px; }
+.church-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.church-actions .text-link { margin-top: 0; }
+.church-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(220, 197, 148, .22); }
+.church-links a { display: block; padding: 18px 0; border-bottom: 1px solid rgba(220, 197, 148, .16); text-decoration: none; transition: padding .2s; }
+.church-links a:hover { padding-left: 8px; }
+.church-links strong { display: block; color: #fff; font-family: var(--f-brand); font-size: 18px; letter-spacing: .03em; }
+.church-links span { display: block; margin-top: 4px; color: var(--c-text-muted); font-size: 14px; }
+.church-visit { align-items: end; grid-template-columns: 1.1fr .9fr !important; }
+@media (max-width: 900px) {
+  .church-section, .church-visit { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 600px) {
+  .schedule-list li { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .schedule-list__day { grid-column: 1; }
+  .schedule-list__time { grid-column: 2; grid-row: 1; text-align: right; }
+  .schedule-list__name { grid-column: 1; }
+  .schedule-list__mode { grid-column: 2; text-align: right; }
+}
+
+/* ---- Biography milestones (Leadership page) ---- */
+.bio-timeline { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(220, 197, 148, .22); }
+.bio-timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(220, 197, 148, .14); }
+.bio-timeline b { color: #E0C58E; font-family: var(--f-brand); font-size: 15px; letter-spacing: .04em; }
+.bio-timeline span { color: var(--c-text-soft); font-size: 14px; }

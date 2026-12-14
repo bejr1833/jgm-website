@@ -15,9 +15,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css?v=7">
-  <script src="/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=8">
+  <script src="/js/main.js?v=9" defer></script>
 
   <style>
     .programme-page {
@@ -37,7 +37,7 @@
   background:
     linear-gradient(0deg, rgba(5, 11, 35, .96) 0%, rgba(5, 11, 35, .62) 25%, rgba(5, 11, 35, .08) 72%),
     linear-gradient(90deg, rgba(5, 11, 35, .28), transparent 75%),
-    url('/assets/img/legacy1.webp') center 43% / cover no-repeat;
+    url('/assets/img/legacy-hero.webp') center 43% / cover no-repeat;
   border-bottom: 1px solid rgba(220, 197, 148, .3);
 }
 
@@ -149,117 +149,6 @@
       margin-bottom: 12px;
     }
 
-    /* =====================================
-       INFINITE LOCATION CAROUSEL
-    ===================================== */
-
-    .location-gallery {
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      margin-top: 34px;
-      padding: 5px 0 18px;
-    }
-
-    .location-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-      animation: locationMarquee var(--marquee-duration, 45s) linear infinite;
-    }
-
-    .location-group {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: stretch;
-      gap: 20px;
-      padding-right: 20px;
-    }
-
-    .location-card {
-      position: relative;
-      flex: 0 0 clamp(270px, 31vw, 350px);
-      height: 245px;
-      overflow: hidden;
-      isolation: isolate;
-      border: 1px solid rgba(220,197,148,.28);
-      border-radius: 7px;
-      background: #111d42;
-      box-shadow: 0 12px 30px rgba(0,0,0,.18);
-      transition:
-        border-color .35s ease,
-        box-shadow .35s ease;
-    }
-
-    .location-card img {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .65s ease;
-    }
-
-    .location-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        180deg,
-        rgba(7,15,51,.04) 12%,
-        rgba(7,15,51,.28) 42%,
-        rgba(7,15,51,.96) 100%
-      );
-    }
-
-    .location-card__label {
-      position: absolute;
-      left: 20px;
-      right: 16px;
-      bottom: 19px;
-      margin: 0;
-      color: #fff;
-      font: 600 clamp(1.05rem, 2vw, 1.35rem) Cinzel, Georgia, serif;
-      text-shadow: 0 2px 12px rgba(0,0,0,.45);
-    }
-
-    .location-card__label::before {
-      content: "";
-      display: block;
-      width: 34px;
-      height: 2px;
-      margin-bottom: 11px;
-      background: #d8bd86;
-      box-shadow: 0 0 12px rgba(216,189,134,.55);
-    }
-
-    .location-card:hover {
-      border-color: #e4c98f;
-      box-shadow: 0 18px 38px rgba(0,0,0,.3);
-    }
-
-    .location-card:hover img {
-      transform: scale(1.07);
-    }
-
-    @keyframes locationMarquee {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    .sample-photo-note {
-      font-size: .8rem;
-      color: #aeb5c8;
-      margin-top: 18px;
-    }
-
     /* CALL TO ACTION */
 
     .programme-cta {
@@ -305,40 +194,8 @@
       .programme-photo {
         height: 290px;
       }
-
-      .location-group {
-        gap: 14px;
-        padding-right: 14px;
-      }
-
-      .location-card {
-        flex-basis: 78vw;
-        height: 230px;
-      }
     }
 
-    /* SMALL MOBILE */
-
-    @media(max-width:480px) {
-      .location-card {
-        flex-basis: 84vw;
-        height: 225px;
-      }
-    }
-
-    /* ACCESSIBILITY */
-
-    @media(prefers-reduced-motion:reduce) {
-      .location-track {
-        animation: none;
-        transform: none;
-      }
-
-      .location-card,
-      .location-card img {
-        transition: none;
-      }
-    }
 
 /* LEGACY FOUR-WEEK COURSE OVERVIEW */
 .programme-steps {
@@ -389,6 +246,17 @@
   }
 }
 </style>
+  <link rel="canonical" href="https://jgm.church/programmes/legacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Joshua Gummalla Ministries">
+  <meta property="og:title" content="LEGACY | Discipleship &amp; Leadership Development | JGM">
+  <meta property="og:description" content="LEGACY is a discipleship and leadership development course of Joshua Gummalla Ministries. Equipping Disciples. Empowering Leaders. Building a Lasting Legacy.">
+  <meta property="og:url" content="https://jgm.church/programmes/legacy/">
+  <meta property="og:image" content="https://jgm.church/assets/img/og/legacy.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="programme-page">
@@ -511,11 +379,10 @@
         </p>
       </div>
 
-      <img
-        class="programme-photo"
-        src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1100&q=85"
-        alt="Open Bible during a time of study"
-        loading="lazy">
+      <blockquote class="scripture-panel">
+        <p>“And the things that thou hast heard of me among many witnesses, the same commit thou to faithful men, who shall be able to teach others also.”</p>
+        <cite>2 Timothy 2:2</cite>
+      </blockquote>
 
     </div>
   </section>
@@ -614,101 +481,18 @@
         The LEGACY Course has been conducted in several locations across India.
       </p>
 
-      <div class="location-gallery" aria-label="LEGACY programme locations">
-
-        <!-- JavaScript creates the duplicate group for seamless scrolling. -->
-        <div class="location-track">
-
-          <div class="location-group">
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Hyderabad"
-                loading="lazy">
-              <h3 class="location-card__label">Hyderabad</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Tandur"
-                loading="lazy">
-              <h3 class="location-card__label">Tandur</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Sathupally"
-                loading="lazy">
-              <h3 class="location-card__label">Sathupally</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Eluru"
-                loading="lazy">
-              <h3 class="location-card__label">Eluru</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Tenali"
-                loading="lazy">
-              <h3 class="location-card__label">Tenali</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Kavali"
-                loading="lazy">
-              <h3 class="location-card__label">Kavali</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Nethivaripalem"
-                loading="lazy">
-              <h3 class="location-card__label">Nethivaripalem</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Gudivada"
-                loading="lazy">
-              <h3 class="location-card__label">Gudivada</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Sarika (Visakhapatnam)"
-                loading="lazy">
-              <h3 class="location-card__label">Sarika (Visakhapatnam)</h3>
-            </article>
-
-            <article class="location-card">
-              <img
-                src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85"
-                alt="Illustrative placeholder image for LEGACY in Bhimavaram"
-                loading="lazy">
-              <h3 class="location-card__label">Bhimavaram</h3>
-            </article>
-
-          </div>
-        </div>
-      </div>
-
-      <p class="sample-photo-note">
-        Illustrative images used as temporary placeholders. Each location image can be
-        replaced with its corresponding LEGACY event photograph.
-      </p>
+      <ol class="place-list" aria-label="LEGACY course locations">
+        <li>Hyderabad</li>
+        <li>Tandur</li>
+        <li>Sathupally</li>
+        <li>Eluru</li>
+        <li>Tenali</li>
+        <li>Kavali</li>
+        <li>Nethivaripalem</li>
+        <li>Gudivada</li>
+        <li>Sarika (Visakhapatnam)</li>
+        <li>Bhimavaram</li>
+      </ol>
 
     </div>
   </section>
@@ -784,85 +568,7 @@
   </div>
 </footer>
 
-<!-- INFINITE LOCATION CAROUSEL SCRIPT -->
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const carousel = document.querySelector(".location-gallery");
-  const track = document.querySelector(".location-track");
-  const originalGroup = track?.querySelector(".location-group");
-
-  if (!carousel || !track || !originalGroup) return;
-
-  // Respect accessibility preferences.
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (reducedMotion) return;
-
-  // Prevent duplicate initialization.
-  if (track.dataset.initialized === "true") return;
-  track.dataset.initialized = "true";
-
-  // Duplicate the complete group.
-  // This makes the animation loop without a visible jump.
-  const duplicateGroup = originalGroup.cloneNode(true);
-
-  duplicateGroup.setAttribute("aria-hidden", "true");
-
-  // Avoid duplicated images being announced by screen readers.
-  duplicateGroup.querySelectorAll("img").forEach(img => {
-    img.alt = "";
-  });
-
-  track.appendChild(duplicateGroup);
-
-  // Calculate duration based on actual group width.
-  function updateMarqueeSpeed() {
-
-    const groupWidth = originalGroup.getBoundingClientRect().width;
-
-    if (!groupWidth) return;
-
-    // Pixels travelled per second.
-    // Lower number = slower movement.
-    const speed = window.innerWidth <= 760 ? 32 : 40;
-
-    const duration = groupWidth / speed;
-
-    track.style.setProperty(
-      "--marquee-duration",
-      `${duration}s`
-    );
-  }
-
-  // Wait until images and layout have loaded.
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(updateMarqueeSpeed);
-  } else {
-    updateMarqueeSpeed();
-  }
-
-  window.addEventListener("load", updateMarqueeSpeed);
-
-  let resizeTimer;
-
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-
-    resizeTimer = setTimeout(updateMarqueeSpeed, 150);
-  });
-
-  // Pause animation when browser tab is not visible.
-  document.addEventListener("visibilitychange", () => {
-    track.style.animationPlayState =
-      document.hidden ? "paused" : "running";
-  });
-
-});
-</script>
 
 </body>
 </html>
