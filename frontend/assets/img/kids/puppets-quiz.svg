@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t">
+  <title id="t">Illustration of a puppet theatre with a hand puppet and a Bible quiz card</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1C4F"/>
+      <stop offset="1" stop-color="#070F33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAD5A0"/>
+      <stop offset=".5" stop-color="#D3B172"/>
+      <stop offset="1" stop-color="#B88F4C"/>
+    </linearGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5E1730"/>
+      <stop offset=".5" stop-color="#8A2342"/>
+      <stop offset="1" stop-color="#5E1730"/>
+    </linearGradient>
+    <radialGradient id="spot" cx=".5" cy=".55" r=".5">
+      <stop offset="0" stop-color="#F3EEE2" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#F3EEE2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <!-- faint stars -->
+  <g fill="#D9BF86" opacity=".35">
+    <circle cx="150" cy="140" r="3"/><circle cx="1450" cy="120" r="3"/><circle cx="1320" cy="260" r="2"/>
+    <circle cx="260" cy="300" r="2"/><circle cx="1500" cy="420" r="2"/><circle cx="90" cy="520" r="2"/>
+  </g>
+
+  <!-- Puppet theatre -->
+  <g transform="translate(170 120)">
+    <!-- arch -->
+    <path d="M0 760 V150 Q0 40 110 40 H760 Q870 40 870 150 V760" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <path d="M28 760 V160 Q28 68 120 68 H750 Q842 68 842 160 V760" fill="none" stroke="#D9BF86" stroke-opacity=".35" stroke-width="2"/>
+    <!-- stage opening + spotlight -->
+    <rect x="70" y="110" width="730" height="460" fill="#08112F"/>
+    <ellipse cx="435" cy="420" rx="330" ry="220" fill="url(#spot)"/>
+    <!-- curtains -->
+    <path d="M70 110 H330 Q300 300 250 400 Q190 520 70 560 Z" fill="url(#curtain)"/>
+    <path d="M800 110 H540 Q570 300 620 400 Q680 520 800 560 Z" fill="url(#curtain)"/>
+    <path d="M70 110 H800 V150 Q740 190 690 150 Q640 190 590 150 Q540 190 490 150 Q435 190 380 150 Q330 190 280 150 Q230 190 180 150 Q130 190 70 150 Z" fill="#7A1F3B" stroke="url(#gold)" stroke-width="3"/>
+    <!-- tie-backs -->
+    <circle cx="232" cy="420" r="12" fill="url(#gold)"/><circle cx="638" cy="420" r="12" fill="url(#gold)"/>
+
+    <!-- hand puppet: a smiling lamb -->
+    <g transform="translate(435 400)">
+      <path d="M-70 175 Q-80 60 -60 20 H60 Q80 60 70 175 Z" fill="#3E5BB0"/>
+      <path d="M-60 20 H60" stroke="url(#gold)" stroke-width="6"/>
+      <circle cx="0" cy="-40" r="78" fill="#F3EEE2"/>
+      <g fill="#F3EEE2"><circle cx="-62" cy="-92" r="30"/><circle cx="0" cy="-118" r="32"/><circle cx="62" cy="-92" r="30"/></g>
+      <ellipse cx="-86" cy="-40" rx="34" ry="16" fill="#E7DCC6" transform="rotate(-25 -86 -40)"/>
+      <ellipse cx="86" cy="-40" rx="34" ry="16" fill="#E7DCC6" transform="rotate(25 86 -40)"/>
+      <circle cx="-26" cy="-46" r="9" fill="#0A1336"/><circle cx="26" cy="-46" r="9" fill="#0A1336"/>
+      <circle cx="-23" cy="-49" r="3" fill="#fff"/><circle cx="29" cy="-49" r="3" fill="#fff"/>
+      <ellipse cx="0" cy="-18" rx="11" ry="8" fill="#C98C8C"/>
+      <path d="M-22 4 Q0 24 22 4" fill="none" stroke="#0A1336" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-48" cy="-14" r="10" fill="#F2B8B8" opacity=".6"/><circle cx="48" cy="-14" r="10" fill="#F2B8B8" opacity=".6"/>
+    </g>
+
+    <!-- stage front -->
+    <rect x="-20" y="570" width="910" height="190" rx="6" fill="#0C1A4A" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M30 615 H840" stroke="#D9BF86" stroke-opacity=".35" stroke-width="2"/>
+    <g fill="url(#gold)"><path d="M435 640 l14 22 -14 22 -14 -22z"/><path d="M345 662 h70"/><rect x="345" y="660" width="70" height="3"/><rect x="455" y="660" width="70" height="3"/></g>
+  </g>
+
+  <!-- Quiz card -->
+  <g transform="translate(1110 250) rotate(6)">
+    <rect x="0" y="0" width="340" height="440" rx="18" fill="#F3EEE2"/>
+    <rect x="14" y="14" width="312" height="412" rx="12" fill="none" stroke="#B88F4C" stroke-width="3"/>
+    <text x="170" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#0A1336" letter-spacing="4">BIBLE QUIZ</text>
+    <path d="M60 115 H280" stroke="#B88F4C" stroke-width="2"/>
+    <!-- answer options -->
+    <g font-family="Georgia, serif" font-size="26" fill="#0A1336">
+      <circle cx="78" cy="190" r="20" fill="none" stroke="#0A1336" stroke-width="3"/><text x="70" y="199">A</text><rect x="118" y="180" width="160" height="16" rx="8" fill="#C9C1AE"/>
+      <circle cx="78" cy="262" r="20" fill="url(#gold)"/><text x="70" y="271">B</text><rect x="118" y="252" width="130" height="16" rx="8" fill="#C9C1AE"/>
+      <circle cx="78" cy="334" r="20" fill="none" stroke="#0A1336" stroke-width="3"/><text x="70" y="343">C</text><rect x="118" y="324" width="150" height="16" rx="8" fill="#C9C1AE"/>
+    </g>
+    <path d="M262 250 l14 16 28 -34" fill="none" stroke="#2E7D4F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- speech bubble with question mark -->
+  <g transform="translate(1180 120)">
+    <path d="M0 50 Q0 0 60 0 H170 Q230 0 230 50 V90 Q230 140 170 140 H90 L40 185 L55 140 Q0 135 0 90 Z" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <text x="115" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="96" font-weight="700" fill="url(#gold)">?</text>
+  </g>
+</svg>

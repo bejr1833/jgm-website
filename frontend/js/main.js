@@ -321,19 +321,60 @@
       return;
     }
 
-    stopCountdown();
-    currentStartTime = null;
-    setStatus('Live status temporarily unavailable');
-    if (headline) headline.textContent = 'Sunday services';
-    if (countdownEl) countdownEl.textContent = '';
-    renderSchedule(data.schedule);
+    showFallback();
+  }
+
+  // Streamed Sunday services (India time). Used only while the API is
+  // waking up (Render's free plan sleeps when idle), so visitors never see
+  // an error: they get a countdown to the next streamed service instead.
+  const FALLBACK_STREAMS = [
+    { name: 'Second Service', start_time: '08:00', end_time: '09:45', is_streamed: true },
+    { name: 'Evening Service', start_time: '18:00', end_time: '20:00', is_streamed: true }
+  ];
+  const FALLBACK_SCHEDULE = [
+    { name: 'First Service', start_time: '06:00', is_streamed: false },
+    FALLBACK_STREAMS[0],
+    { name: 'Third Service', start_time: '10:00', is_streamed: false },
+    FALLBACK_STREAMS[1]
+  ];
+  const IST_OFFSET_MIN = 330;
+
+  function fallbackNext(now = new Date()) {
+    const ist = new Date(now.getTime() + IST_OFFSET_MIN * 60000); // read with UTC getters
+    for (let d = 0; d < 8; d += 1) {
+      const day = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + d));
+      if (day.getUTCDay() !== 0) continue;
+      for (const s of FALLBACK_STREAMS) {
+        const [h, m] = s.start_time.split(':').map(Number);
+        const startsAt = new Date(day.getTime() + (h * 60 + m - IST_OFFSET_MIN) * 60000);
+        if (startsAt > now) return { ...s, starts_at: startsAt.toISOString() };
+      }
+    }
+    return null;
+  }
+
+  let hasLiveData = false;
+  let retryTimer = null;
+  let retryDelay = 4000;
+
+  function showFallback() {
+    setPlayer('');
+    setButton(youtubeBtn, '');
+    setStatus('Next Sunday');
+    const next = fallbackNext();
+    renderNext(next, next ? `Next: ${next.name}` : 'Next Sunday');
+    renderSchedule(FALLBACK_SCHEDULE, [], next && next.name);
   }
 
   async function updateLiveTracker() {
+    clearTimeout(retryTimer);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(`${API_BASE_URL}/api/live-tracker/`, {
         headers: { Accept: 'application/json' },
-        cache: 'no-store'
+        cache: 'no-store',
+        signal: controller.signal
       });
 
       if (!response.ok) throw new Error(`API returned ${response.status}`);
@@ -341,15 +382,17 @@
       const data = await response.json();
       if (!data.success) throw new Error('Invalid live tracker response');
 
+      hasLiveData = true;
+      retryDelay = 4000;
       render(data);
     } catch (error) {
-      console.error('JGM Stream Tracker error:', error);
-      stopCountdown();
-      currentStartTime = null;
-      setPlayer('');
-      setStatus('Live status temporarily unavailable');
-      if (headline) headline.textContent = 'Sunday services';
-      if (countdownEl) countdownEl.textContent = '';
+      // Keep what is on screen if we already had real data; otherwise
+      // show the local schedule. Retry sooner while the server wakes up.
+      if (!hasLiveData) showFallback();
+      retryTimer = setTimeout(updateLiveTracker, retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 30000);
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
