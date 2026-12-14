@@ -1,4 +1,5 @@
-﻿from django.db import models
+from django.db import models
+from django.utils import timezone
 
 
 class Programme(models.Model):
@@ -71,3 +72,54 @@ class Event(models.Model):
     def __str__(self):
         return self.title
 
+
+
+class Update(models.Model):
+    """A highlight or news update shown on the homepage."""
+
+    KIND_HIGHLIGHT = "highlight"
+    KIND_UPDATE = "update"
+    KIND_ANNOUNCEMENT = "announcement"
+    KINDS = [
+        (KIND_HIGHLIGHT, "Highlight"),
+        (KIND_UPDATE, "Update"),
+        (KIND_ANNOUNCEMENT, "Announcement"),
+    ]
+
+    title = models.CharField(max_length=200)
+    kind = models.CharField(max_length=20, choices=KINDS, default=KIND_UPDATE)
+    summary = models.TextField(
+        max_length=400,
+        help_text="One or two sentences shown on the homepage card.",
+    )
+    video_url = models.URLField(
+        blank=True,
+        help_text="Optional YouTube link (e.g. a sermon highlight). Its thumbnail is used automatically.",
+    )
+    image_url = models.URLField(
+        blank=True,
+        help_text="Optional image link. Used when there is no video.",
+    )
+    link_url = models.URLField(
+        blank=True,
+        help_text="Optional 'Read more' link. Defaults to the video when there is one.",
+    )
+    published_at = models.DateTimeField(
+        default=timezone.now,
+        help_text="Newest first. A future date keeps it hidden until then.",
+    )
+    is_published = models.BooleanField(default=True)
+    is_pinned = models.BooleanField(
+        default=False,
+        help_text="Pinned updates always appear first.",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-is_pinned", "-published_at"]
+        verbose_name = "Highlight / update"
+        verbose_name_plural = "Highlights & updates"
+
+    def __str__(self):
+        return self.title

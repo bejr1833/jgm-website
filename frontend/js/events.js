@@ -1,0 +1,101 @@
+/* ==========================================================================
+   JGM: Events page
+   Shows published upcoming events from the backend (/api/events/).
+   With none, the "we'll announce upcoming events here" notice stays visible.
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const list = document.querySelector('[data-events-list]');
+  const notice = document.querySelector('[data-events-empty]');
+  const API_BASE_URL = window.JGM_CONFIG && window.JGM_CONFIG.API_BASE_URL;
+
+  if (!list || !API_BASE_URL) return;
+
+  const safeUrl = (url) => {
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === 'https:' ? parsed.href : '';
+    } catch {
+      return '';
+    }
+  };
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  const tz = { timeZone: 'Asia/Kolkata' };
+
+  function when(startIso, endIso) {
+    const start = new Date(startIso);
+    const date = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const time = start.toLocaleTimeString('en-IN', { ...tz, hour: 'numeric', minute: '2-digit' });
+    let text = `${date} · ${time}`;
+
+    if (endIso) {
+      const end = new Date(endIso);
+      const sameDay = end.toDateString() === start.toDateString();
+      text += sameDay
+        ? ` to ${end.toLocaleTimeString('en-IN', { ...tz, hour: 'numeric', minute: '2-digit' })}`
+        : ` to ${end.toLocaleDateString('en-IN', { ...tz, day: 'numeric', month: 'long' })}`;
+    }
+    return text;
+  }
+
+  function card(event) {
+    const start = new Date(event.event_date);
+    const li = el('li');
+    const article = el('article', 'event-card');
+
+    const date = el('div', 'event-card__date');
+    date.append(
+      el('span', 'event-card__day', start.toLocaleDateString('en-IN', { ...tz, day: 'numeric' })),
+      el('span', 'event-card__month', start.toLocaleDateString('en-IN', { ...tz, month: 'short' }))
+    );
+
+    const body = el('div');
+    body.append(
+      el('h2', 't-h4 event-card__title', event.title),
+      el('p', 'event-card__when', [when(event.event_date, event.end_date), event.location].filter(Boolean).join(' · ')),
+      el('p', 'event-card__desc', event.description)
+    );
+
+    const register = safeUrl(event.registration_url);
+    if (register) {
+      const button = el('a', 'btn btn--light', 'Register');
+      button.href = register;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+      body.append(button);
+    }
+
+    article.append(date, body);
+    li.append(article);
+    return li;
+  }
+
+  async function load() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/events/`, {
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error(`API returned ${response.status}`);
+
+      const data = await response.json();
+      const events = (data && data.results) || [];
+
+      list.replaceChildren(...events.map(card));
+      if (notice) notice.hidden = events.length > 0;
+    } catch (error) {
+      console.error('JGM events error:', error);
+      if (notice) notice.hidden = false;
+    }
+  }
+
+  load();
+})();

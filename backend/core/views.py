@@ -5,7 +5,31 @@ from django.core.cache import cache
 from django.http import JsonResponse
 from django.utils import timezone
 
-from .models import ServiceSchedule
+from . import youtube
+from .models import ServiceSchedule, StreamSettings
+
+from .models import LIVE_TRACKER_CACHE_KEY as CACHE_KEY
+
+
+def _serialize(service, settings, start=None):
+    """Public JSON for one service, including a ready-to-embed player URL."""
+    embed_url = (
+        youtube.embed_url_for_video(service.stream_url)
+        or youtube.embed_url_for_channel_live(settings.youtube_channel_id)
+    )
+    watch_url = service.stream_url or settings.youtube_channel_url
+
+    data = {
+        "id": service.id,
+        "name": service.name,
+        "start_time": service.start_time.strftime("%H:%M"),
+        "end_time": service.end_time.strftime("%H:%M"),
+        "stream_url": watch_url,
+        "embed_url": embed_url,
+    }
+    if start is not None:
+        data["starts_at"] = start.isoformat()
+    return data
 
 
 def live_tracker(request):
@@ -17,19 +41,21 @@ def live_tracker(request):
     - live: The scheduled service window is active,
             or an administrator has manually marked it live.
     - ended: All Sunday services have finished.
+    - unavailable: No services are set up.
 
-    Cached in Redis for 15 seconds.
+    Also returns the full Sunday schedule and the YouTube channel details.
+    Cached for 15 seconds.
     """
 
-    cache_key = "jgm_live_tracker"
-
-    cached_data = cache.get(cache_key)
+    cached_data = cache.get(CACHE_KEY)
 
     if cached_data is not None:
         return JsonResponse(cached_data)
 
     now = timezone.localtime(timezone.now())
     today = now.date()
+
+    settings = StreamSettings.load()
 
     services = list(
         ServiceSchedule.objects.filter(
@@ -46,11 +72,23 @@ def live_tracker(request):
         "current_service": None,
         "next_service": None,
         "ended_service": None,
+        "schedule": [
+            {
+                "name": s.name,
+                "start_time": s.start_time.strftime("%H:%M"),
+                "end_time": s.end_time.strftime("%H:%M"),
+            }
+            for s in sorted(services, key=lambda s: s.start_time)
+        ],
+        "youtube": {
+            "channel_url": settings.youtube_channel_url,
+            "live_embed_url": youtube.embed_url_for_channel_live(settings.youtube_channel_id),
+        },
         "server_time": now.isoformat(),
     }
 
     if not services:
-        cache.set(cache_key, data, timeout=15)
+        cache.set(CACHE_KEY, data, timeout=15)
         return JsonResponse(data)
 
     # Sunday = 6 in Python's weekday() convention.
@@ -81,24 +119,12 @@ def live_tracker(request):
         })
 
     # 1. Check whether any service is currently live.
-    live_services = []
-
-    for item in service_instances:
-        service = item["service"]
-
-        scheduled_live = (
-            item["start"] <= now < item["end"]
-        )
-
+    live_services = [
+        _serialize(item["service"], settings)
+        for item in service_instances
         # Manual admin override OR scheduled live window.
-        if service.is_live or scheduled_live:
-            live_services.append({
-                "id": service.id,
-                "name": service.name,
-                "start_time": service.start_time.strftime("%H:%M"),
-                "end_time": service.end_time.strftime("%H:%M"),
-                "stream_url": service.stream_url,
-            })
+        if item["service"].is_live or item["start"] <= now < item["end"]
+    ]
 
     if live_services:
         data.update({
@@ -108,7 +134,7 @@ def live_tracker(request):
             "current_service": live_services[0],
         })
 
-        cache.set(cache_key, data, timeout=15)
+        cache.set(CACHE_KEY, data, timeout=15)
         return JsonResponse(data)
 
     # 2. Find the next upcoming service.
@@ -126,26 +152,12 @@ def live_tracker(request):
         ]
 
         if ended:
-            last_service = max(
-                ended,
-                key=lambda item: item["end"],
-            )
-
-            service = last_service["service"]
+            last_service = max(ended, key=lambda item: item["end"])
 
             data.update({
                 "status": "ended",
-                "ended_service": {
-                    "id": service.id,
-                    "name": service.name,
-                    "start_time": service.start_time.strftime("%H:%M"),
-                    "end_time": service.end_time.strftime("%H:%M"),
-                    "stream_url": service.stream_url,
-                },
+                "ended_service": _serialize(last_service["service"], settings),
             })
-
-            cache.set(cache_key, data, timeout=15)
-            return JsonResponse(data)
 
     # On other days, or when today's services have finished,
     # calculate the next Sunday's schedule.
@@ -163,25 +175,13 @@ def live_tracker(request):
                 "start": start_datetime,
             })
 
-    next_item = min(
-        upcoming,
-        key=lambda item: item["start"],
-    )
+    next_item = min(upcoming, key=lambda item: item["start"])
 
-    next_service = next_item["service"]
+    if data["status"] != "ended":
+        data["status"] = "upcoming"
 
-    data.update({
-        "status": "upcoming",
-        "next_service": {
-            "id": next_service.id,
-            "name": next_service.name,
-            "start_time": next_service.start_time.strftime("%H:%M"),
-            "end_time": next_service.end_time.strftime("%H:%M"),
-            "starts_at": next_item["start"].isoformat(),
-            "stream_url": next_service.stream_url,
-        },
-    })
+    data["next_service"] = _serialize(next_item["service"], settings, next_item["start"])
 
-    cache.set(cache_key, data, timeout=15)
+    cache.set(CACHE_KEY, data, timeout=15)
 
     return JsonResponse(data)

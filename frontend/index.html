@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css?v=6">
   <link rel="stylesheet" href="/css/tv-programmes.css?v=1">
+  <link rel="stylesheet" href="/css/live.css?v=1">
 
   <!-- Preload the hero images -->
   <link rel="preload" as="image" href="/assets/img/logo-jgm-dark.webp" type="image/webp">
@@ -55,8 +56,9 @@
   }
   </script>
 
-  <script src="/js/config.js?v=1" defer></script>
-  <script src="/js/main.js?v=6" defer></script>
+  <script src="/js/config.js?v=2" defer></script>
+  <script src="/js/main.js?v=7" defer></script>
+  <script src="/js/updates.js?v=1" defer></script>
 </head>
 
 <body>
@@ -185,7 +187,7 @@
       <!-- HERO BUTTONS -->
       <div class="hero__actions" hidden>
         <a class="btn btn--light" href="/connect/#visit">Join us this Sunday</a>
-        <a class="btn btn--outline" href="#" data-live-link>Watch live</a>
+        <a class="btn btn--outline" href="#live" data-live-link>Watch live</a>
       </div>
     </div>
 
@@ -213,6 +215,62 @@
     </div>
   </section>
 
+  <!-- SUNDAY LIVE STREAM -->
+  <section class="live-section" id="live" aria-labelledby="live-title">
+    <div class="container live">
+      <div class="live__player">
+        <iframe
+          hidden
+          data-live-frame
+          title="Joshua Gummalla Ministries Sunday live stream"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+        <div class="live__placeholder" data-live-placeholder>
+          <span class="live__badge" data-live-badge>
+            <span class="pulse is-offline" data-live-badge-dot aria-hidden="true"></span>
+            <span data-live-badge-text>Offline</span>
+          </span>
+          <p class="live__headline" data-live-headline>Next Sunday</p>
+          <p class="live__countdown" data-live-countdown aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="live__info">
+        <span class="t-label">Sunday Live Stream</span>
+        <h2 class="t-h2" id="live-title">Worship with us, wherever you are</h2>
+        <p>Every Sunday all four services are streamed live on YouTube. Watch them right here when we go live.</p>
+
+        <ul class="live__schedule" data-live-schedule>
+          <li class="live__slot"><span class="live__slot-time">6:00 AM</span><span class="live__slot-name">First Service</span></li>
+          <li class="live__slot"><span class="live__slot-time">8:00 AM</span><span class="live__slot-name">Second Service</span></li>
+          <li class="live__slot"><span class="live__slot-time">10:00 AM</span><span class="live__slot-name">Third Service</span></li>
+          <li class="live__slot"><span class="live__slot-time">6:00 PM</span><span class="live__slot-name">Evening Service</span></li>
+        </ul>
+
+        <div class="live__actions">
+          <a class="btn btn--light" href="#" data-live-youtube target="_blank" rel="noopener noreferrer" hidden>Open in YouTube</a>
+          <a class="btn btn--outline" href="#" data-live-subscribe target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS & UPDATES -->
+  <section class="container section updates" id="updates" aria-labelledby="updates-title">
+    <div class="updates__head">
+      <span class="t-label">From the church</span>
+      <h2 class="t-h2" id="updates-title">Highlights &amp; Updates</h2>
+      <p>Sermon highlights, news and announcements from Joshua Gummalla Ministries.</p>
+    </div>
+
+    <ul class="updates__grid" data-updates-list></ul>
+
+    <div class="notice-card" data-updates-empty hidden>
+      <h3 class="t-h4 notice-card__title">Highlights are on their way</h3>
+      <p>Highlights from our Sunday services and news from the church will be shared here soon.</p>
+    </div>
+  </section>
 
   <!-- STATISTICS -->
   <section class="stats" aria-label="Our ministry in numbers">
