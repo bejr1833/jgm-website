@@ -57,6 +57,11 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Render sets this to the service's own address (e.g. jgm-backend.onrender.com)
+RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 # Frontend CORS configuration
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
