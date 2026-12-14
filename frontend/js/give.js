@@ -84,12 +84,12 @@
       email: String(data.get('email') || '').trim(),
       phone: String(data.get('phone') || '').trim(),
       message: String(data.get('message') || '').trim(),
-      consent_to_contact: data.get('consent_to_contact') === 'on'
+      consent_to_contact: data.get('consent_to_contact') === 'on',
       website: String(data.get('website') || '').trim()
     };
 
     submit.disabled = true;
-    submitLabel.textContent = 'Sendingâ€¦';
+    submitLabel.textContent = 'Sending…';
 
     try {
       const response = await fetch(`${window.JGM_CONFIG.API_BASE_URL}/api/giving/enquiries/`, {

@@ -376,9 +376,9 @@
   text-decoration: none;
   transition: transform .3s var(--ease);
 }
-.ministry-card::before {            /* keeps text readable once photos are added */
+.ministry-card::before {            /* keeps text readable over the photo */
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(5, 11, 34, 0) 30%, rgba(5, 11, 34, .92) 100%);
+  background: linear-gradient(180deg, rgba(5, 11, 34, .15) 0%, rgba(5, 11, 34, .35) 40%, rgba(5, 11, 34, .94) 100%);
 }
 .ministry-card:hover { transform: translateY(-4px); }
 .ministry-card__num  { color: var(--c-accent); }
@@ -430,9 +430,9 @@
 .programmes__intro .t-h2 { max-width: 440px; }
 .programmes__list .programme:last-child { border-bottom: 1px solid var(--c-line); }
 .ministry-card { border: 1px solid rgba(190, 204, 245, .12); box-shadow: var(--shadow-panel); }
-.ministries__grid li:nth-child(1) .ministry-card { background-image: radial-gradient(ellipse at 78% 18%, rgba(89,111,183,.35), transparent 42%), linear-gradient(145deg,#101e4a,#08112f 72%); }
-.ministries__grid li:nth-child(2) .ministry-card { background-image: radial-gradient(ellipse at 30% 18%, rgba(120,105,170,.34), transparent 42%), linear-gradient(145deg,#211d4b,#08112f 72%); }
-.ministries__grid li:nth-child(3) .ministry-card { background-image: radial-gradient(ellipse at 70% 18%, rgba(174,146,103,.24), transparent 42%), linear-gradient(145deg,#292849,#0a1230 72%); }
+.ministries__grid li:nth-child(1) .ministry-card { background-image: url("/assets/img/ministries/main-church.webp"); }
+.ministries__grid li:nth-child(2) .ministry-card { background-image: url("/assets/img/ministries/plug-youth.webp"); }
+.ministries__grid li:nth-child(3) .ministry-card { background-image: url("/assets/img/ministries/kids-church.webp"); }
 .ministry-card__more { margin-top: 18px; color: #D9C38D; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
 .ministry-card__more span { display: inline-block; transition: transform .25s var(--ease); }
 .ministry-card:hover .ministry-card__more span { transform: translate(3px,-3px); }
