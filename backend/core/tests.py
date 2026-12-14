@@ -88,3 +88,26 @@ class TrackerTests(TestCase):
         self.assertEqual(d["next_service"]["name"], "6 PM Live Service")
         self.assertEqual(d["next_service"]["thumbnail_url"], "")
         self.assertIn("live_stream?channel=", d["next_service"]["embed_url"])
+
+
+class RecentServicesTests(TestCase):
+    def setUp(self):
+        s = StreamSettings.load()
+        s.youtube_channel_id = "UC3Luqv5blbhS7QtIDxNDSaA"
+        s.save()
+
+    def get(self, when):
+        aware = timezone.make_aware(when, timezone.get_current_timezone())
+        with mock.patch("core.youtube.channel_feed", return_value=FEED), \
+             mock.patch("django.utils.timezone.now", return_value=aware):
+            return self.client.get("/api/recent-services/").json()["results"]
+
+    def test_lists_last_sunday_newest_first(self):
+        r = self.get(datetime(2026, 12, 16, 12, 0))
+        self.assertEqual([(v["name"], v["video_id"]) for v in r],
+                         [("6 PM Live Service", "YqvHooGN9hs"), ("8 AM Live Service", "4awi34tcMp4")])
+        self.assertEqual(r[0]["date"], "2026-12-13")
+
+    def test_skips_services_not_yet_held(self):
+        r = self.get(datetime(2026, 12, 20, 7, 0))  # before 8 AM on the 20th
+        self.assertEqual(r[0]["date"], "2026-12-13")

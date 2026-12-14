@@ -178,3 +178,19 @@
 }
 .live__placeholder.has-thumb .live__headline { font-size: clamp(14px, 1.5vw, 17px); border-left: 2px solid var(--gold, #D9BF86); }
 .live__placeholder.has-thumb .live__countdown { font-size: 13px; color: #E6EAF7; }
+
+/* ---- "Missed a Sunday service?" -------------------------------------- */
+.missed { margin-bottom: 44px; }
+.missed[hidden] { display: none; }
+.missed__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 20px; }
+.missed__title { margin: 0; color: var(--gold, #D9BF86); font-family: var(--f-brand); letter-spacing: .02em; }
+.missed__head p { margin: 0; color: var(--c-text-muted); }
+.update-card--service { border-color: rgba(217, 191, 134, .22); }
+.update-card--service:hover { border-color: rgba(217, 191, 134, .5); }
+.update-card__summary--clamp {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 14px;
+}
+/* keep card media 16:9 (YouTube's hqdefault is 4:3 with black bars) */
+.update-card__media { overflow: hidden; }
+.update-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

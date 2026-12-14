@@ -236,3 +236,35 @@ def live_tracker(request):
     cache.set(CACHE_KEY, data, timeout=15)
 
     return JsonResponse(data)
+
+
+def recent_services(request):
+    """
+    The latest finished Sunday service streams on YouTube (newest first),
+    for the homepage's "Missed Sunday service? Watch it" cards.
+    Found from the channel feed by the date and time in each video title.
+    """
+    settings = StreamSettings.load()
+    feed = youtube.channel_feed(settings.youtube_channel_id)
+    now = timezone.localtime(timezone.now())
+    today = now.date()
+    sunday = today - timedelta(days=(today.weekday() + 1) % 7)  # this or last Sunday
+
+    streamed = ServiceSchedule.objects.filter(is_active=True, is_streamed=True)
+    results = []
+    for weeks_back in range(0, 4):
+        day = sunday - timedelta(days=7 * weeks_back)
+        for service in sorted(streamed, key=lambda s: s.start_time, reverse=True):
+            start = timezone.make_aware(datetime.combine(day, service.start_time),
+                                        timezone.get_current_timezone())
+            if start >= now:
+                continue
+            video = _feed_video(feed, service, start)
+            if video:
+                results.append({**video, "name": service.name, "date": day.isoformat()})
+        if len(results) >= 4:
+            break
+
+    response = JsonResponse({"results": results[:4]})
+    response["Cache-Control"] = "public, max-age=300"
+    return response
