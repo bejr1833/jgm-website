@@ -30,8 +30,9 @@ class ServiceSchedule(models.Model):
 
     stream_url = models.URLField(
         blank=True,
-        help_text="Optional: this week's YouTube link for this service (watch, youtu.be or "
-                  "/live/ link). Leave blank to show the channel's current live stream.",
+        help_text="Usually leave blank: the website finds this service's stream on YouTube by "
+                  "itself when the video title has the date and time, e.g. '20.12.2026 | 8AM'. "
+                  "Paste a link only to override that.",
     )
 
     display_order = models.PositiveSmallIntegerField(

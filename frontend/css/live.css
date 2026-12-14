@@ -155,3 +155,26 @@
 
 /* ---- In-person-only services in the live schedule ----------------------- */
 .live__slot.is-offline-only .live__slot-tag { color: var(--c-text-muted); }
+
+/* ---- YouTube thumbnail behind the countdown -------------------------- */
+.live__thumb {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.live__thumb[hidden] { display: none; }
+.live__placeholder { isolation: isolate; }
+/* Scheduled stream: thumbnail fills the frame, a small glass label
+   in the corner carries the countdown so the artwork stays visible */
+.live__placeholder.has-thumb {
+  align-items: flex-start; justify-content: flex-end; gap: 6px;
+  padding: clamp(10px, 2vw, 18px); text-align: left;
+}
+.live__placeholder.has-thumb .live__badge { display: none; }
+.live__placeholder.has-thumb .live__headline,
+.live__placeholder.has-thumb .live__countdown {
+  margin: 0; padding: 6px 12px; border-radius: 8px;
+  background: rgba(5, 11, 34, .78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.live__placeholder.has-thumb .live__headline { font-size: clamp(14px, 1.5vw, 17px); border-left: 2px solid var(--gold, #D9BF86); }
+.live__placeholder.has-thumb .live__countdown { font-size: 13px; color: #E6EAF7; }

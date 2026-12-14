@@ -55,3 +55,100 @@ def embed_url_for_channel_live(channel_id):
 def thumbnail_for_video(url):
     vid = video_id(url)
     return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else ""
+
+
+# ---------------------------------------------------------------------------
+# Channel feed: finds each Sunday service's YouTube stream automatically.
+#
+# YouTube's public channel feed lists the latest ~15 videos, including live
+# streams that have been scheduled but not started yet. Service titles carry
+# the date and time, e.g. "... ఆదివారం ఆరాధన | 13.12.2026 | 8AM | JGM",
+# so each service is matched by its Sunday date and start time. No API key.
+# ---------------------------------------------------------------------------
+
+import logging  # noqa: E402
+import xml.etree.ElementTree as ET  # noqa: E402
+from urllib.request import Request, urlopen  # noqa: E402
+
+from django.core.cache import cache  # noqa: E402
+
+log = logging.getLogger(__name__)
+
+FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
+FEED_CACHE_KEY = "jgm_youtube_feed"
+_NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+}
+
+
+def _parse_feed(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    entries = []
+    for entry in root.findall("atom:entry", _NS):
+        vid = entry.findtext("yt:videoId", default="", namespaces=_NS)
+        if not _VIDEO_ID.match(vid or ""):
+            continue
+        entries.append({
+            "video_id": vid,
+            "title": entry.findtext("atom:title", default="", namespaces=_NS),
+            "published": entry.findtext("atom:published", default="", namespaces=_NS),
+        })
+    return entries
+
+
+def channel_feed(channel_id):
+    """Latest videos of the channel, cached for 10 minutes ([] on failure)."""
+    if not is_channel_id(channel_id):
+        return []
+    key = f"{FEED_CACHE_KEY}:{channel_id.strip()}"
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    try:
+        req = Request(FEED_URL.format(channel_id.strip()),
+                      headers={"User-Agent": "Mozilla/5.0 (compatible; JGM website)"})
+        with urlopen(req, timeout=6) as resp:
+            entries = _parse_feed(resp.read())
+        cache.set(key, entries, timeout=600)
+    except Exception as exc:  # network trouble must never break the tracker
+        log.warning("YouTube feed unavailable: %s", exc)
+        entries = []
+        cache.set(key, entries, timeout=120)
+    return entries
+
+
+def _time_pattern(start_time):
+    """8:00 -> matches '8AM', '8 AM', '8:00 AM', '08.00am' (not '18AM')."""
+    hour = start_time.hour % 12 or 12
+    suffix = "AM" if start_time.hour < 12 else "PM"
+    minutes = f"(?:[:.]{start_time.minute:02d})?" if start_time.minute == 0 else f"[:.]{start_time.minute:02d}"
+    return re.compile(rf"(?<!\d)0?{hour}{minutes}\s*{suffix}\b", re.IGNORECASE)
+
+
+def _date_pattern(day):
+    """Matches 13.12.2026, 13-12-2026, 13/12/2026, 13.12.26."""
+    return re.compile(
+        rf"(?<!\d)0?{day.day}[./-]0?{day.month}[./-](?:{day.year}|{day.year % 100:02d})(?!\d)"
+    )
+
+
+def find_service_video(entries, day, start_time):
+    """The newest feed video whose title names this date and start time."""
+    date_re, time_re = _date_pattern(day), _time_pattern(start_time)
+    matches = [e for e in entries if date_re.search(e["title"]) and time_re.search(e["title"])]
+    if not matches:
+        return None
+    return max(matches, key=lambda e: e["published"])
+
+
+def video_details(entry):
+    """Public fields for a matched feed video."""
+    vid = entry["video_id"]
+    return {
+        "video_id": vid,
+        "title": entry["title"],
+        "watch_url": f"https://www.youtube.com/watch?v={vid}",
+        "embed_url": f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&modestbranding=1",
+        "thumbnail_url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+    }

@@ -89,6 +89,7 @@
 
   const frame = document.querySelector('[data-live-frame]');
   const placeholder = document.querySelector('[data-live-placeholder]');
+  const thumb = document.querySelector('[data-live-thumb]');
   const badge = document.querySelector('[data-live-badge]');
   const badgeDot = document.querySelector('[data-live-badge-dot]');
   const badgeText = document.querySelector('[data-live-badge-text]');
@@ -123,11 +124,23 @@
     return `${hour}:${String(m || 0).padStart(2, '0')} ${suffix}`;
   };
 
-  function setButton(button, url) {
+  function setButton(button, url, label) {
     if (!button) return;
     const href = safeUrl(url);
     button.hidden = !href;
     if (href) button.href = href;
+    if (label) button.textContent = label;
+  }
+
+  // YouTube thumbnail behind the countdown (scheduled stream or last service)
+  function setThumb(url, alt = '') {
+    if (!thumb) return;
+    const src = /^https:\/\/i\.ytimg\.com\//.test(url || '') ? safeUrl(url) : '';
+    thumb.hidden = !src;
+    if (src && thumb.src !== src) thumb.src = src;
+    if (!src) thumb.removeAttribute('src');
+    thumb.alt = src ? alt : '';
+    if (placeholder) placeholder.classList.toggle('has-thumb', Boolean(src));
   }
 
   function setStatus(message, isLive = false) {
@@ -287,17 +300,32 @@
       if (headline) headline.textContent = `${current.name || 'Sunday service'} is live`;
       if (countdownEl) countdownEl.textContent = 'Starting any moment. Open it in YouTube if the player is blank.';
 
+      setThumb('');
       setPlayer(current.embed_url || youtube.live_embed_url);
-      setButton(youtubeBtn, current.stream_url || youtube.channel_url);
+      setButton(youtubeBtn, current.stream_url || youtube.channel_url, 'Open in YouTube');
       renderSchedule(data.schedule, names);
       return;
     }
 
     setPlayer('');
     setButton(youtubeBtn, '');
+    setThumb('');
 
     if (data.status === 'upcoming' || data.status === 'ended') {
       const next = data.next_service;
+      const last = data.last_service_video;
+      const ended = data.ended_service;
+
+      // Scheduled on YouTube: show its thumbnail and a link to set a reminder.
+      // Not scheduled yet: show the most recent service so visitors can watch it.
+      if (next && next.thumbnail_url) {
+        setThumb(next.thumbnail_url, next.video_title || next.name);
+        setButton(youtubeBtn, next.stream_url, 'Get a reminder on YouTube');
+      } else if (data.status === 'ended' && ended && /watch\?v=/.test(ended.stream_url || '')) {
+        setButton(youtubeBtn, ended.stream_url, `Watch the ${ended.name}`);
+      } else if (last && last.watch_url) {
+        setButton(youtubeBtn, last.watch_url, 'Watch the last service');
+      }
       setStatus('Next Sunday');
 
       if (data.status === 'ended') {
@@ -328,13 +356,13 @@
   // waking up (Render's free plan sleeps when idle), so visitors never see
   // an error: they get a countdown to the next streamed service instead.
   const FALLBACK_STREAMS = [
-    { name: 'Second Service', start_time: '08:00', end_time: '09:45', is_streamed: true },
-    { name: 'Evening Service', start_time: '18:00', end_time: '20:00', is_streamed: true }
+    { name: '8 AM Live Service', start_time: '08:00', end_time: '09:45', is_streamed: true },
+    { name: '6 PM Live Service', start_time: '18:00', end_time: '20:00', is_streamed: true }
   ];
   const FALLBACK_SCHEDULE = [
-    { name: 'First Service', start_time: '06:00', is_streamed: false },
+    { name: '6 AM Service', start_time: '06:00', is_streamed: false },
     FALLBACK_STREAMS[0],
-    { name: 'Third Service', start_time: '10:00', is_streamed: false },
+    { name: '10 AM Service', start_time: '10:00', is_streamed: false },
     FALLBACK_STREAMS[1]
   ];
   const IST_OFFSET_MIN = 330;

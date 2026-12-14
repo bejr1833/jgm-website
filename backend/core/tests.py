@@ -1,3 +1,90 @@
-from django.test import TestCase
+from datetime import date, datetime, time
+from unittest import mock
 
-# Create your tests here.
+from django.core.cache import cache
+from django.test import TestCase
+from django.utils import timezone
+
+from . import youtube
+from .models import ServiceSchedule, StreamSettings
+
+FEED = [
+    {"video_id": "SHGwOXofFpA", "published": "2026-12-14T04:31:00+00:00",
+     "title": "LIVE: SUNDAY WORSHIP SERVICE ఆదివారం ఆరాధన| 13.12.2026| 6PM| By Ps. Joshua Deeven| JGM|PGC"},
+    {"video_id": "YqvHooGN9hs", "published": "2026-12-14T09:18:00+00:00",
+     "title": "LIVE: SUNDAY WORSHIP SERVICE ఆదివారం ఆరాధన| 13.12.2026| 6PM| By Ps. Joshua Deeven| JGM|PGC"},
+    {"video_id": "4awi34tcMp4", "published": "2026-12-13T19:39:00+00:00",
+     "title": "రక్షకుని పని | The Mission of the Saviour | ఆదివారం ఆరాధన| 13.12.2026| 8AM| JGM | PGC"},
+    {"video_id": "wx1LM8MfKoQ", "published": "2026-12-13T23:30:00+00:00",
+     "title": "LIVE: Prayer Warfare | Man of God. Joshua Gummalla | 14.12.2026 | 5AM | PGC JGM."},
+    {"video_id": "AAAAAAAAAAA", "published": "2026-12-18T10:00:00+00:00",
+     "title": "Sunday Worship | 20.12.2026 | 8 AM | JGM"},
+]
+
+
+class FeedMatchingTests(TestCase):
+    def test_matches_date_and_time(self):
+        v = youtube.find_service_video(FEED, date(2026, 12, 13), time(8, 0))
+        self.assertEqual(v["video_id"], "4awi34tcMp4")
+
+    def test_newest_of_duplicates_wins(self):
+        v = youtube.find_service_video(FEED, date(2026, 12, 13), time(18, 0))
+        self.assertEqual(v["video_id"], "YqvHooGN9hs")
+
+    def test_8am_does_not_match_18_or_other_dates(self):
+        self.assertIsNone(youtube.find_service_video(FEED, date(2026, 12, 6), time(8, 0)))
+        self.assertIsNone(youtube.find_service_video(FEED, date(2026, 12, 14), time(8, 0)))
+
+    def test_spaced_time_and_details(self):
+        v = youtube.video_details(youtube.find_service_video(FEED, date(2026, 12, 20), time(8, 0)))
+        self.assertEqual(v["thumbnail_url"], "https://i.ytimg.com/vi/AAAAAAAAAAA/hqdefault.jpg")
+        self.assertIn("/embed/AAAAAAAAAAA", v["embed_url"])
+
+    def test_parse_feed(self):
+        xml = b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+        <entry><yt:videoId>4awi34tcMp4</yt:videoId><title>x | 13.12.2026 | 8AM</title>
+        <published>2026-12-13T19:39:00+00:00</published></entry></feed>"""
+        self.assertEqual(youtube._parse_feed(xml)[0]["video_id"], "4awi34tcMp4")
+
+
+class TrackerTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        s = StreamSettings.load()
+        s.youtube_channel_id = "UC3Luqv5blbhS7QtIDxNDSaA"
+        s.youtube_channel_url = "https://www.youtube.com/@jgmpgc"
+        s.save()
+
+    def get(self, when):
+        cache.clear()
+        aware = timezone.make_aware(when, timezone.get_current_timezone())
+        with mock.patch("core.youtube.channel_feed", return_value=FEED), \
+             mock.patch("django.utils.timezone.now", return_value=aware):
+            return self.client.get("/api/live-tracker/").json()
+
+    def test_services_named_by_time(self):
+        names = [s["name"] for s in self.get(datetime(2026, 12, 16, 12, 0))["schedule"]]
+        self.assertEqual(names, ["6 AM Service", "8 AM Live Service", "10 AM Service", "6 PM Live Service"])
+
+    def test_next_scheduled_stream_has_thumbnail(self):
+        d = self.get(datetime(2026, 12, 16, 12, 0))  # Wednesday
+        self.assertEqual(d["next_service"]["name"], "8 AM Live Service")
+        self.assertIn("AAAAAAAAAAA", d["next_service"]["thumbnail_url"])
+        self.assertEqual(d["next_service"]["stream_url"], "https://www.youtube.com/watch?v=AAAAAAAAAAA")
+        self.assertEqual(d["last_service_video"]["video_id"], "YqvHooGN9hs")
+
+    def test_after_8am_moves_to_6pm(self):
+        d = self.get(datetime(2026, 12, 13, 10, 0))  # Sunday, 8 AM service over
+        self.assertEqual(d["next_service"]["name"], "6 PM Live Service")
+        self.assertIn("YqvHooGN9hs", d["next_service"]["thumbnail_url"])
+
+    def test_live_uses_matched_video(self):
+        d = self.get(datetime(2026, 12, 13, 8, 30))
+        self.assertEqual(d["status"], "live")
+        self.assertIn("/embed/4awi34tcMp4", d["current_service"]["embed_url"])
+
+    def test_unscheduled_falls_back_to_channel(self):
+        d = self.get(datetime(2026, 12, 20, 12, 0))  # 6 PM on 20th not in feed
+        self.assertEqual(d["next_service"]["name"], "6 PM Live Service")
+        self.assertEqual(d["next_service"]["thumbnail_url"], "")
+        self.assertIn("live_stream?channel=", d["next_service"]["embed_url"])
