@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css?v=6">
   <link rel="stylesheet" href="/css/tv-programmes.css?v=1">
-  <link rel="stylesheet" href="/css/live.css?v=1">
+  <link rel="stylesheet" href="/css/live.css?v=2">
 
   <!-- Preload the hero images -->
   <link rel="preload" as="image" href="/assets/img/logo-jgm-dark.webp" type="image/webp">
@@ -67,7 +67,7 @@
   </script>
 
   <script src="/js/config.js?v=2" defer></script>
-  <script src="/js/main.js?v=7" defer></script>
+  <script src="/js/main.js?v=8" defer></script>
   <script src="/js/updates.js?v=1" defer></script>
 </head>
 
@@ -249,12 +249,12 @@
       <div class="live__info">
         <span class="t-label">Sunday Live Stream</span>
         <h2 class="t-h2" id="live-title">Worship with us, wherever you are</h2>
-        <p>Every Sunday all four services are streamed live on YouTube. Watch them right here when we go live.</p>
+        <p>Every Sunday the 8 AM and 6 PM services are streamed live on YouTube. Watch them right here when we go live. The 6 AM and 10 AM services are in person only.</p>
 
         <ul class="live__schedule" data-live-schedule>
-          <li class="live__slot"><span class="live__slot-time">6:00 AM</span><span class="live__slot-name">First Service</span></li>
+          <li class="live__slot is-offline-only"><span class="live__slot-time">6:00 AM</span><span class="live__slot-name">First Service</span><span class="live__slot-tag">In person only</span></li>
           <li class="live__slot"><span class="live__slot-time">8:00 AM</span><span class="live__slot-name">Second Service</span></li>
-          <li class="live__slot"><span class="live__slot-time">10:00 AM</span><span class="live__slot-name">Third Service</span></li>
+          <li class="live__slot is-offline-only"><span class="live__slot-time">10:00 AM</span><span class="live__slot-name">Third Service</span><span class="live__slot-tag">In person only</span></li>
           <li class="live__slot"><span class="live__slot-time">6:00 PM</span><span class="live__slot-name">Evening Service</span></li>
         </ul>
 
@@ -399,7 +399,7 @@
 
     <ul class="ministries__grid">
       <li>
-        <a class="ministry-card" href="/ministries/church/">
+        <a class="ministry-card" href="/ministries/main/">
           <span class="t-stat ministry-card__num">01</span>
           <span class="t-h3 ministry-card__name">Main Church</span>
           <span class="ministry-card__line">Penuel Gospel Church</span>

@@ -77,6 +77,7 @@ def live_tracker(request):
                 "name": s.name,
                 "start_time": s.start_time.strftime("%H:%M"),
                 "end_time": s.end_time.strftime("%H:%M"),
+                "is_streamed": s.is_streamed,
             }
             for s in sorted(services, key=lambda s: s.start_time)
         ],
@@ -86,6 +87,10 @@ def live_tracker(request):
         },
         "server_time": now.isoformat(),
     }
+
+    # Only streamed services go live automatically or count as "next stream";
+    # in-person-only services are listed in the schedule but never streamed.
+    streamed = [s for s in services if s.is_streamed]
 
     if not services:
         cache.set(CACHE_KEY, data, timeout=15)
@@ -122,8 +127,9 @@ def live_tracker(request):
     live_services = [
         _serialize(item["service"], settings)
         for item in service_instances
-        # Manual admin override OR scheduled live window.
-        if item["service"].is_live or item["start"] <= now < item["end"]
+        # Manual admin override OR scheduled window of a streamed service.
+        if item["service"].is_live
+        or (item["service"].is_streamed and item["start"] <= now < item["end"])
     ]
 
     if live_services:
@@ -140,7 +146,7 @@ def live_tracker(request):
     # 2. Find the next upcoming service.
     upcoming = [
         item for item in service_instances
-        if item["start"] > now
+        if item["service"].is_streamed and item["start"] > now
     ]
 
     # If today is Sunday and all services have finished,
@@ -148,7 +154,7 @@ def live_tracker(request):
     if today.weekday() == 6 and not upcoming:
         ended = [
             item for item in service_instances
-            if item["end"] <= now
+            if item["service"].is_streamed and item["end"] <= now
         ]
 
         if ended:
@@ -164,7 +170,7 @@ def live_tracker(request):
     if not upcoming:
         next_sunday = sunday + timedelta(days=7)
 
-        for service in services:
+        for service in streamed:
             start_datetime = timezone.make_aware(
                 datetime.combine(next_sunday, service.start_time),
                 timezone.get_current_timezone(),
@@ -174,6 +180,10 @@ def live_tracker(request):
                 "service": service,
                 "start": start_datetime,
             })
+
+    if not upcoming:  # nothing is streamed at all
+        cache.set(CACHE_KEY, data, timeout=15)
+        return JsonResponse(data)
 
     next_item = min(upcoming, key=lambda item: item["start"])
 

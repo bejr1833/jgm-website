@@ -152,3 +152,15 @@
   .event-card__day { font-size: 24px; }
   .event-card__month { margin-top: 0; }
 }
+
+/* ---- Ministry card photos (homepage) ------------------------------------ */
+.ministries__grid li:nth-child(1) .ministry-card { background-image: url("/assets/img/ministries/main-church.webp"); }
+.ministries__grid li:nth-child(2) .ministry-card { background-image: url("/assets/img/ministries/plug-youth.webp"); }
+.ministries__grid li:nth-child(3) .ministry-card { background-image: url("/assets/img/ministries/kids-church.webp"); }
+.ministries__grid .ministry-card { background-position: center; background-size: cover; }
+.ministries__grid .ministry-card::before {
+  background: linear-gradient(180deg, rgba(5, 11, 34, .15) 0%, rgba(5, 11, 34, .35) 40%, rgba(5, 11, 34, .94) 100%);
+}
+
+/* ---- In-person-only services in the live schedule ----------------------- */
+.live__slot.is-offline-only .live__slot-tag { color: var(--c-text-muted); }

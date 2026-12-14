@@ -23,6 +23,11 @@ class ServiceSchedule(models.Model):
         help_text="Disable this service if it should not appear in the tracker.",
     )
 
+    is_streamed = models.BooleanField(
+        default=True,
+        help_text="Untick for services that are in person only (not streamed on YouTube).",
+    )
+
     stream_url = models.URLField(
         blank=True,
         help_text="Optional: this week's YouTube link for this service (watch, youtu.be or "

@@ -10,18 +10,21 @@ class ServiceScheduleAdmin(admin.ModelAdmin):
         "name",
         "start_time",
         "end_time",
+        "is_streamed",
         "is_live",
         "is_active",
         "stream_url",
     )
 
     list_editable = (
+        "is_streamed",
         "is_live",
         "is_active",
         "stream_url",
     )
 
     list_filter = (
+        "is_streamed",
         "is_live",
         "is_active",
     )

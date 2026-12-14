@@ -190,6 +190,9 @@
       } else if (service.name === nextName) {
         li.classList.add('is-next');
         tag = 'Up next';
+      } else if (service.is_streamed === false) {
+        li.classList.add('is-offline-only');
+        tag = 'In person only';
       }
 
       if (tag) {
