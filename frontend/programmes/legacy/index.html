@@ -43,7 +43,7 @@
 
 .programme-hero__inner {
   width: 100%;
-  padding: 100px 0 76px;
+  padding-block: 100px 76px;
 }
 
     .programme-kicker,
@@ -242,8 +242,32 @@
   }
 
   .programme-hero__inner {
-    padding: 80px 0 48px;
+    padding-block: 80px 48px;   /* keep the container's side margins */
   }
+}
+
+/* Readable text over the photo: blur and darken the part behind the words,
+   keep the top of the photo sharp */
+.programme-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5, 11, 35, .6) 0%, rgba(5, 11, 35, .3) 50%, rgba(5, 11, 35, 0) 100%);
+  -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 52%, transparent 80%);
+          mask-image: linear-gradient(0deg, #000 0%, #000 52%, transparent 80%);
+}
+.programme-kicker { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.7); }
+.programme-hero__tagline, .programme-hero__intro { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.75); }
+/* Phones: the whole photo, sharp, on top; the words below it on navy */
+@media (max-width: 600px) {
+  .programme-hero {
+    min-height: 0;
+    background:
+      linear-gradient(0deg, #050b23 0%, rgba(5, 11, 35, .85) calc(100% - 66.6vw), rgba(5, 11, 35, 0) calc(100% - 66.6vw + 90px)),
+      url('/assets/img/legacy-hero.webp') top center / 100% auto no-repeat,
+      #050b23;
+  }
+  .programme-hero::after { display: none; }
+  .programme-hero__inner { padding-block: calc(66.6vw - 10px) 48px; }
 }
 </style>
   <link rel="canonical" href="https://jgm.church/programmes/legacy/">
