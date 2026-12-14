@@ -1,7 +1,7 @@
 # Render Blueprint for the whole JGM site.
 # In Render: New + -> Blueprint -> pick this repo. It creates:
 #   jgm-website  static site (frontend/)       -> https://jgm-website.onrender.com
-#   jgm-backend  Django API (backend/)        -> https://jgm-backend.onrender.com
+#   jgm-backend  Django API (backend/)        -> https://jgm-backend-4zss.onrender.com
 #   jgm-db       Postgres database
 # If Render assigns different addresses, update frontend/js/config.js and the CORS values below.
 
