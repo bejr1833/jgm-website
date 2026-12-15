@@ -87,7 +87,8 @@
 
 /* Mobile navigation */
 @media (max-width: 900px) {
-  .site-header__inner { flex-wrap: wrap; }
+  .site-header__inner, .sub-header__inner { flex-wrap: wrap; }
+  .sub-header__inner { gap: 0 24px; padding-block: 14px; }
   .nav-toggle { display: block; }
   .site-header__give { display: none; }
   .nav {
@@ -348,11 +349,12 @@
 .programmes__intro p { color: var(--c-text-muted); }
 .programmes__list { flex: 2 1 520px; margin: 0; padding: 0; list-style: none; }
 .programme {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   padding: 22px 0; border-top: 1px solid var(--c-line);
 }
-.programme__name { flex: 1 1 220px; color: #FFFFFF; }
+.programme__name { flex: 1 1 auto; min-width: 0; color: #FFFFFF; }
 .programme__when {
+  flex: none; white-space: nowrap;
   padding: 6px 14px;
   border: 1px solid var(--c-line-strong); border-radius: var(--radius-pill);
   color: var(--c-pill-text); font-size: 14px; font-weight: 600;
@@ -875,4 +877,15 @@
 .info-cell:last-child .info-cell__value {
   font-family: var(--f-body, 'DM Sans', system-ui, sans-serif); font-weight: 600; letter-spacing: 0;
   font-variant-numeric: tabular-nums; font-size: clamp(16px, 1.4vw, 19px);
+}
+
+/* Weekly gatherings: name and time stay on one line on phones */
+@media (max-width: 600px) {
+  .programme { gap: 10px; padding: 18px 0; }
+  .programme__name { font-size: 15px; letter-spacing: .01em; }
+  .programme__when { padding: 5px 10px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .programme__name { font-size: 13.5px; }
+  .programme__when { padding: 4px 8px; font-size: 11px; }
 }
