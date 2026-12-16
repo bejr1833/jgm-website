@@ -55,10 +55,6 @@ body.home::before {
   box-shadow: 0 30px 70px -35px rgba(0,0,0,.85);
   transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
 }
-.home .cta-card--give {
-  background: radial-gradient(ellipse at 85% 0, rgba(217,191,134,.16), transparent 55%), linear-gradient(160deg, rgba(20,40,110,.8), rgba(10,20,64,.85));
-}
-.home .cta-card--give::before { border-radius: 20px; }
 .home .site-footer { background: rgba(3,7,24,.72); }
 
 /* ---- Hover: lift and glow (mouse and trackpad only) ---------------------- */
@@ -103,3 +99,22 @@ body.home::before {
 @media (prefers-reduced-motion: reduce) {
   .home .glass-panel, .home .cta-card { transition: none; }
 }
+
+/* ---- Mission and vision -------------------------------------------------- */
+.home .mv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.home .mv .t-h2 { margin: 12px 0 16px; color: #fff; font-size: clamp(28px, 3.2vw, 44px); }
+.home .mv p { color: var(--c-text-muted); }
+.home .mv__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.home .mv__list li { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--gold-hair); border-radius: 16px; background: rgba(255,255,255,.03); transition: transform .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease); }
+.home .mv__list strong { color: var(--gold); font-family: var(--f-brand); font-size: 20px; letter-spacing: .04em; }
+.home .mv__list span { color: var(--c-text-soft); font-size: 15px; line-height: 1.5; }
+@media (hover: hover) and (pointer: fine) {
+  .home .mv__list li:hover { transform: translateY(-4px); border-color: var(--gold-line); background-color: rgba(217,191,134,.06); }
+}
+@media (max-width: 900px) { .home .mv { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .home .mv__list { grid-template-columns: 1fr; } }
+
+/* ---- Give and Connect: two matching cards -------------------------------- */
+.home .cta-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--gold-line); }
+.home .cta-card .t-h2 { margin-bottom: 14px; }
+.home .cta-card p { flex: 1; margin-bottom: 26px; color: var(--c-text-muted); }
