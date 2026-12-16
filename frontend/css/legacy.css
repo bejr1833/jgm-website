@@ -1,29 +1,29 @@
 /* Page styles: programmes/legacy/ */
 .programme-page { background:#070f33; color:#f8f7f4; overflow-x:clip }
-.programme-hero { position:relative; isolation:isolate; min-height:clamp(580px,72vw,820px); display:flex; align-items:flex-end; background:linear-gradient(0deg,rgba(5,11,35,.96)0,rgba(5,11,35,.62) 25%,rgba(5,11,35,.08) 72%),linear-gradient(90deg,rgba(5,11,35,.28),transparent 75%),url(/assets/img/legacy-hero.webp)center 43%/cover no-repeat; border-bottom:1px solid rgba(220,197,148,.3) }
-.programme-hero__inner { width:100%; padding-block:100px 76px }
+.programme-hero { position:relative; isolation:isolate; min-height:clamp(464px,72vw,656px); display:flex; align-items:flex-end; background:linear-gradient(0deg,rgba(5,11,35,.96)0,rgba(5,11,35,.62) 25%,rgba(5,11,35,.08) 72%),linear-gradient(90deg,rgba(5,11,35,.28),transparent 75%),url(/assets/img/legacy-hero.webp)center 43%/cover no-repeat; border-bottom:1px solid rgba(220,197,148,.3) }
+.programme-hero__inner { width:100%; padding-block:70px 53px }
 .programme-kicker, .section-kicker { color:#d8bd86; letter-spacing:.2em; text-transform:uppercase; font-size:.76rem; font-weight:700 }
 .programme-hero h1 { font:700 clamp(3.3rem,9vw,7rem) Cinzel,Georgia,serif; color:#fff; margin:22px 0; font-size:clamp(3.5rem,9vw,7.5rem); letter-spacing:.06em; text-shadow:0 4px 30px rgba(0,0,0,.45) }
 .programme-hero__tagline { font:500 clamp(1.25rem,2.5vw,2rem) var(--f-body); color:#e6d4ad; max-width:720px; line-height:1.5 }
 .programme-hero__intro { max-width:680px; color:#d0d4e1; line-height:1.9 }
-.programme-section { padding:85px 0 }
+.programme-section { padding:59px 0 }
 .programme-section h2 { font:600 clamp(1.8rem,4vw,2.8rem) Cinzel,Georgia,serif; color:#fff; margin:12px 0 22px }
 .programme-section p { color:#c8ccda; line-height:1.9 }
-.programme-two-col { display:grid; grid-template-columns:1.05fr .95fr; gap:55px; align-items:center }
+.programme-two-col { display:grid; grid-template-columns:1.05fr .95fr; gap:47px; align-items:center }
 .programme-stat { border:1px solid rgba(220,197,148,.3); padding:30px; background:linear-gradient(145deg,#14204a,#0b1437); text-align:center }
 .programme-stat strong { display:block; font:700 clamp(3rem,7vw,5rem) Cinzel,Georgia,serif; color:#e0c58e }
 .programme-stat span { color:#d1d4df; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem }
 .programme-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:35px }
 .programme-step { padding:26px; border:1px solid rgba(220,197,148,.22); background:#101b40 }
 .programme-step b { color:#dfc58f; display:block; margin-bottom:12px }
-.programme-cta { text-align:center; padding:75px 25px; background:linear-gradient(145deg,#17244e,#0b1437); border-top:1px solid rgba(220,197,148,.25) }
+.programme-cta { text-align:center; padding:52px 25px; background:linear-gradient(145deg,#17244e,#0b1437); border-top:1px solid rgba(220,197,148,.25) }
 .programme-cta h2 { font-family:Cinzel,Georgia,serif; color:#fff }
 .programme-cta p { color:#c8ccda; line-height:1.8 }
 .programme-back { display:inline-block; color:#e1c58c; margin-top:22px; text-decoration:none }
 @media (max-width:760px) {
-  .programme-hero { min-height:520px }
+  .programme-hero { min-height:416px }
   .programme-steps, .programme-two-col { grid-template-columns:1fr }
-  .programme-section { padding:60px 0 }
+  .programme-section { padding:42px 0 }
 }
 .programme-steps { grid-template-columns:repeat(4,minmax(0,1fr)) }
 .programme-step p { font-size:1.15rem; font-weight:600; color:#fff; margin-bottom:0 }
@@ -34,8 +34,8 @@
   .programme-steps { grid-template-columns:1fr }
 }
 @media (max-width:600px) {
-  .programme-hero { min-height:620px; background-position:center 42% }
-  .programme-hero__inner { padding-block:80px 48px }
+  .programme-hero { min-height:496px; background-position:center 42% }
+  .programme-hero__inner { padding-block:56px 41px }
 }
 .programme-hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(0deg,rgba(5,11,35,.6)0,rgba(5,11,35,.3) 50%,rgba(5,11,35,0) 100%); -webkit-backdrop-filter:blur(2.5px); backdrop-filter:blur(2.5px); -webkit-mask-image:linear-gradient(0deg,#000 0,#000 52%,transparent 80%); mask-image:linear-gradient(0deg,#000 0,#000 52%,transparent 80%) }
 .programme-kicker { text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7) }
@@ -43,5 +43,5 @@
 @media (max-width:600px) {
   .programme-hero { min-height:0; background:linear-gradient(0deg,#050b23 0,rgba(5,11,35,.85) calc(100% - 66.6vw),rgba(5,11,35,0) calc(100% - 66.6vw + 90px)),url(/assets/img/legacy-hero.webp)top center/100%auto no-repeat,#050b23 }
   .programme-hero::after { display:none }
-  .programme-hero__inner { padding-block:calc(66.6vw - 10px) 48px }
+  .programme-hero__inner { padding-block:calc(66.6vw - 10px) 41px }
 }

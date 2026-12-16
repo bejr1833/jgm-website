@@ -32,8 +32,8 @@ body.home::before {
   position: relative;
   width: calc(100% - 2 * var(--panel-gap));
   max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: clamp(20px, 4vw, 40px) auto;
-  padding: clamp(28px, 5vw, 60px) clamp(20px, 4.5vw, 60px);
+  margin: clamp(20px, 4vw, 34px) auto;
+  padding: clamp(28px, 5vw, 42px) clamp(20px, 4.5vw, 42px);
   border: 1px solid var(--gold-hair);
   border-radius: 26px;
   background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
@@ -43,12 +43,12 @@ body.home::before {
 .home .glass-panel > .container { max-width: none; padding-inline: 0; }
 .home .glass-panel.section,
 .home .glass-panel.live-section,
-.home .glass-panel.tv-programmes { padding-block: clamp(32px, 5vw, 60px); }
+.home .glass-panel.tv-programmes { padding-block: clamp(32px, 5vw, 42px); }
 .home .glass-panel.stats { padding-block: 0; overflow: hidden; }
-.home .programmes { gap: clamp(28px, 5vw, 64px); }
+.home .programmes { gap: clamp(28px, 5vw, 45px); }
 
 /* Give and Connect stay two separate floating cards */
-.home .cta-pair { padding-block: clamp(20px, 4vw, 40px) clamp(48px, 7vw, 88px); }
+.home .cta-pair { padding-block: clamp(20px, 4vw, 34px) clamp(41px, 7vw, 62px); }
 .home .cta-card {
   background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
   border-radius: 26px;
@@ -101,7 +101,7 @@ body.home::before {
 }
 
 /* ---- Mission and vision -------------------------------------------------- */
-.home .mv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.home .mv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 50px); align-items: start; }
 .home .mv .t-h2 { margin: 12px 0 16px; color: #fff; font-size: clamp(28px, 3.2vw, 44px); }
 .home .mv p { color: var(--c-text-muted); }
 .home .mv__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
