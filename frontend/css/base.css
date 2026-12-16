@@ -33,3 +33,7 @@ button { font:inherit }
   @view-transition { navigation: none; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+/* Headings and sub-headings use DM Sans on every page, like the homepage */
+body:not(.home) :is(h1, h2, h3, h4, h5, h6), body:not(.home) :is(h1, h2, h3, h4, h5, h6) * { font-family: var(--f-body) !important; font-weight: 600 !important; font-variant: normal !important; letter-spacing: -.02em !important; }
+body:not(.home) h1 { letter-spacing: -.035em !important; }
+body:not(.home) .ra-pillar h3 { letter-spacing: .12em !important; }
