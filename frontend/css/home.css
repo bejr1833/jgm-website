@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Homepage: one fixed backdrop, every section floats over it as a glass panel.
+   The backdrop is pre-blurred (assets/img/home-backdrop.webp), so panels need
+   no backdrop-filter and scrolling stays smooth on phones.
+   ========================================================================== */
+body.home { background: #050B22; }
+body.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(217,191,134,.10), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 10% 90%, rgba(79,103,196,.16), transparent 70%),
+    linear-gradient(180deg, rgba(5,11,34,.35), rgba(5,11,34,.6)),
+    url("/assets/img/home-backdrop.webp") center / cover no-repeat;
+}
+
+/* The hero photo layer is drawn 5px wider than the hero; keep it from widening the page */
+.home .hero { overflow-x: clip; }
+
+/* Sections keep only the backdrop behind them */
+.home .stats,
+.home .tv-programmes { background: none; border: 0; }
+.home .tv-programmes::before,
+.home .tv-programmes::after { display: none; }
+
+/* ---- Glass panels -------------------------------------------------------- */
+.home .glass-panel {
+  --panel-gap: clamp(12px, 3vw, 28px);
+  position: relative;
+  width: calc(100% - 2 * var(--panel-gap));
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  margin: clamp(20px, 4vw, 40px) auto;
+  padding: clamp(28px, 5vw, 60px) clamp(20px, 4.5vw, 60px);
+  border: 1px solid var(--gold-hair);
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 70px -35px rgba(0,0,0,.85);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+}
+.home .glass-panel > .container { max-width: none; padding-inline: 0; }
+.home .glass-panel.section,
+.home .glass-panel.live-section,
+.home .glass-panel.tv-programmes { padding-block: clamp(32px, 5vw, 60px); }
+.home .glass-panel.stats { padding-block: 0; overflow: hidden; }
+.home .programmes { gap: clamp(28px, 5vw, 64px); }
+
+/* Give and Connect stay two separate floating cards */
+.home .cta-pair { padding-block: clamp(20px, 4vw, 40px) clamp(48px, 7vw, 88px); }
+.home .cta-card {
+  background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
+  border-radius: 26px;
+  box-shadow: 0 30px 70px -35px rgba(0,0,0,.85);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+}
+.home .cta-card--give {
+  background: radial-gradient(ellipse at 85% 0, rgba(217,191,134,.16), transparent 55%), linear-gradient(160deg, rgba(20,40,110,.8), rgba(10,20,64,.85));
+}
+.home .cta-card--give::before { border-radius: 20px; }
+.home .site-footer { background: rgba(3,7,24,.72); }
+
+/* ---- Hover: lift and glow (mouse and trackpad only) ---------------------- */
+.home .live__slot,
+.home .programme,
+.home .stat,
+.home .update-card,
+.home .notice-card,
+.home .tv-channel { transition: transform .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .home .glass-panel:hover,
+  .home .cta-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-line);
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 44px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(217,191,134,.08);
+  }
+  .home .live__slot:hover { transform: translateY(-3px); border-color: var(--gold-line); background-color: rgba(217,191,134,.07); }
+  .home .programme:hover { transform: translateX(6px); }
+  .home .programme:hover .programme__when { border-color: var(--gold); background: rgba(217,191,134,.14); }
+  .home .stat:hover { transform: translateY(-4px); background-color: rgba(217,191,134,.05); }
+  .home .update-card:hover,
+  .home .notice-card:hover { transform: translateY(-4px); border-color: var(--gold-line); }
+  .home .ministry-card:hover { transform: translateY(-8px); box-shadow: 0 40px 80px -36px rgba(0,0,0,.95); }
+}
+
+/* ---- Touch: a gentle press instead of hover ------------------------------ */
+@media (hover: none) {
+  .home .ministry-card:active,
+  .home .cta-card:active,
+  .home .live__slot:active,
+  .home .tv-channel:active,
+  .home .update-card:active { transform: scale(.98); }
+}
+
+@media (max-width: 600px) {
+  .home .glass-panel { border-radius: 20px; }
+  .home .cta-card { border-radius: 20px; }
+  .home .cta-pair { padding-inline: var(--panel-gap, 12px); width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .glass-panel, .home .cta-card { transition: none; }
+}

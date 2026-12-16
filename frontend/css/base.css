@@ -24,3 +24,12 @@ button { font:inherit }
 @media (prefers-reduced-motion:reduce) {
   *, ::after, ::before { animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important }
 }
+/* Motion: pages cross-fade, content rises in as it scrolls into view (js/layout.js adds .reveal) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: var(--ease); }
+.reveal { opacity: 0 !important; transform: translateY(28px) !important; transition: opacity .8s var(--ease), transform .8s var(--ease) !important; transition-delay: var(--reveal-delay, 0s) !important; }
+.reveal.is-in { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

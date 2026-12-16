@@ -34,9 +34,9 @@ frontend/
 Every page includes the shared menu and footer from `js/layout.js`:
 
 ```html
-<script src="/js/layout.js?v=1"></script>                    <!-- menu (inner pages) -->
-<script src="/js/layout.js?v=1" data-header="site"></script> <!-- menu (pages with a photo hero) -->
-<script src="/js/layout.js?v=1" data-part="footer"></script> <!-- footer -->
+<script src="/js/layout.js?v=2"></script>                    <!-- menu (inner pages) -->
+<script src="/js/layout.js?v=2" data-header="site"></script> <!-- menu (pages with a photo hero) -->
+<script src="/js/layout.js?v=2" data-part="footer"></script> <!-- footer -->
 ```
 
 To add a page to the menu or change the footer, edit `js/layout.js` once, then raise `?v=` on every page

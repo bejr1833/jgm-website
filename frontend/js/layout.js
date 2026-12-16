@@ -1,10 +1,11 @@
 /* ==========================================================================
    JGM — shared header and footer
    One copy of the menu and footer for every page. A page includes:
-     <script src="/js/layout.js?v=1"></script>                    header (inner pages)
-     <script src="/js/layout.js?v=1" data-header="site"></script> header (pages with a photo hero)
-     <script src="/js/layout.js?v=1" data-part="footer"></script> footer
+     <script src="/js/layout.js?v=2"></script>                    header (inner pages)
+     <script src="/js/layout.js?v=2" data-header="site"></script> header (pages with a photo hero)
+     <script src="/js/layout.js?v=2" data-part="footer"></script> footer
    The script writes the markup in place, before the page is painted.
+   The footer call also starts the scroll-reveal animation for the page.
    ========================================================================== */
 (() => {
   'use strict';
@@ -47,4 +48,39 @@ ${logo('site-footer__logo', 169, 34, true)}
 </div><p class="site-footer__legal">&copy; <span data-year>${new Date().getFullYear()}</span> Joshua Gummalla Ministries&reg;. All rights reserved.</p></footer>`;
 
   me.insertAdjacentHTML('beforebegin', me.dataset.part === 'footer' ? footer : header(me.dataset.header === 'site' ? 'site' : 'sub'));
+  if (me.dataset.part === 'footer') reveal();
+
+  /* Content below the first screen rises in as it is scrolled to. Anything
+     already on screen is left alone, so the page never flashes or waits. */
+  function reveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const groups = 'ul, ol, [class*="grid"], [class*="list"], [class*="slots"], [class*="channels"]';
+    const targets = new Set();
+    document.querySelectorAll('section').forEach((section) => {
+      if (section.closest('header, footer, .hero, [class*="-hero"]') || section.parentElement.closest('section')) return;
+      let blocks = [...section.children];
+      if (blocks.length === 1 && blocks[0].children.length) blocks = [...blocks[0].children];
+      blocks.forEach((el) => {
+        if (el.matches(groups) && el.children.length > 1) [...el.children].forEach((child, i) => {
+          child.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 80}ms`);
+          targets.add(child);
+        });
+        else targets.add(el);
+      });
+    });
+    const fold = innerHeight;
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      io.unobserve(el);
+      el.classList.add('is-in');
+      // Hand control back to the element's own hover transitions once it has arrived.
+      setTimeout(() => { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--reveal-delay'); }, 1400);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((el) => {
+      if (el.matches('script, style, .mp-fade') || el.getBoundingClientRect().top < fold) return;
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 })();
