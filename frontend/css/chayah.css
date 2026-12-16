@@ -1,0 +1,83 @@
+/* Page styles: programmes/chayah/ */
+.ch-page { overflow:clip; background:var(--c-bg) }
+.ch-hero { position:relative; min-height:690px; display:flex; flex-direction:column; justify-content:space-between; overflow:visible; background:radial-gradient(ellipse at 50% 55%,rgba(40,65,139,.28),transparent 52%),radial-gradient(ellipse at 85% 12%,rgba(68,88,155,.16),transparent 38%),linear-gradient(135deg,#070f33 0,#050b22 65%,#0b1d55 100%); border-bottom:1px solid var(--c-line) }
+.ch-hero::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.16; background-image:linear-gradient(rgba(175,192,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(175,192,245,.08) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(to bottom,#000,transparent 85%) }
+.ch-hero__content { position:relative; z-index:2; width:min(100% - 40px,1160px); margin:auto; padding:100px 0 125px; text-align:center }
+.ch-eyebrow, .ch-label { display:inline-block; color:var(--c-label); font-size:11px; font-weight:700; letter-spacing:.2em; line-height:1.7; text-transform:uppercase }
+.ch-hero h1 { margin:24px 0 10px; color:#fff; font-family:var(--f-brand); font-size:clamp(54px,10vw,112px); font-weight:700; letter-spacing:.075em; line-height:1.08; text-shadow:0 8px 45px rgba(0,0,0,.32) }
+.ch-hero h1 span { color:#afc0f5 }
+.ch-hero__tagline { color:#dce4fa; font-size:clamp(17px,2.5vw,25px); font-weight:500; letter-spacing:.035em; margin:20px 0 }
+.ch-hero__rule { display:flex; align-items:center; justify-content:center; gap:13px; width:min(270px,65%); margin:30px auto }
+.ch-hero__rule span:not(.ch-diamond) { height:1px; flex:1; background:linear-gradient(90deg,transparent,#8fa5e6) }
+.ch-hero__rule span:last-child { transform:rotate(180deg) }
+.ch-diamond { width:7px; height:7px; flex:none; background:#dce4fa; transform:rotate(45deg) }
+.ch-hero__copy { max-width:700px; margin:0 auto; color:var(--c-text-muted); font-size:17px; line-height:1.85 }
+.ch-hero__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:34px }
+.ch-btn-primary, .ch-btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:14px 28px; border-radius:var(--radius-pill); font-size:13px }
+.ch-btn-primary { border:1px solid #dce4fa; background:#e9eefb; color:#0b1d55; font-weight:700; letter-spacing:.04em; transition:transform .25s,background .25s }
+.ch-btn-primary:hover { transform:translateY(-2px); background:#fff }
+.ch-btn-secondary { border:1px solid var(--c-outline); color:#fff; font-weight:600; transition:background .25s,border-color .25s }
+.ch-btn-secondary:hover { background:rgba(143,165,230,.12); border-color:#fff }
+.ch-section { padding:var(--section-y)0 }
+.ch-container { width:min(var(--container),calc(100% - 2*var(--gutter))); margin-inline:auto }
+.ch-section-heading { max-width:760px; margin-bottom:42px }
+.ch-intro h2, .ch-section-heading h2 { font-size:var(--fs-h2); line-height:1.2 }
+.ch-section-heading h2 { margin:14px 0; color:var(--c-text-strong) }
+.ch-section-heading p { max-width:720px; color:var(--c-text-muted); font-size:var(--fs-lead); line-height:1.8 }
+.ch-intro { background:radial-gradient(ellipse at 10% 30%,rgba(35,57,119,.22),transparent 45%),var(--c-bg) }
+.ch-intro-grid { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:clamp(40px,8vw,110px) }
+.ch-hebrew { margin:22px 0; color:#dce4fa; font-family:Georgia,serif; font-size:clamp(48px,7vw,76px); line-height:1.35 }
+.ch-intro h2 { margin:0; color:#fff }
+.ch-intro-copy { padding-left:clamp(20px,4vw,45px); border-left:1px solid var(--c-line-strong) }
+.ch-intro-copy blockquote { margin:18px 0 24px; color:#dce4fa; font-size:clamp(23px,3vw,34px); font-weight:500; line-height:1.45 }
+.ch-intro-copy p { color:var(--c-text-muted); font-size:16px; line-height:1.9; margin:0 0 17px }
+.ch-purpose { background:#070f2b; border-top:1px solid var(--c-line); border-bottom:1px solid var(--c-line) }
+.ch-purpose-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+.ch-purpose-card { position:relative; min-height:260px; padding:clamp(26px,4vw,42px); overflow:hidden; border:1px solid var(--c-line-strong); border-radius:var(--radius-md); background:radial-gradient(ellipse at 100%0,rgba(75,100,177,.2),transparent 52%),linear-gradient(145deg,#0c1f5a,#08143b); box-shadow:var(--shadow-panel) }
+.ch-purpose-card::after { content:""; position:absolute; right:-28px; bottom:-65px; width:170px; height:170px; border:1px solid rgba(175,192,245,.12); border-radius:50%; box-shadow:0 0 0 20px rgba(175,192,245,.025),0 0 0 42px rgba(175,192,245,.02) }
+.ch-number { color:#8c9fd6; font-size:11px; font-weight:700; letter-spacing:.16em }
+.ch-purpose-card h3 { margin:28px 0 14px; color:#fff; font-size:var(--fs-h3); line-height:1.25 }
+.ch-purpose-card p { max-width:500px; margin:0; color:var(--c-text-muted); line-height:1.85 }
+.ch-journey { background:radial-gradient(ellipse at 90% 10%,rgba(30,53,116,.22),transparent 40%),var(--c-bg) }
+.ch-journey-top { display:flex; align-items:end; justify-content:space-between; gap:32px; margin-bottom:42px }
+.ch-journey-top .ch-section-heading { margin:0 }
+.ch-stat { flex:none; padding:8px 0 8px 25px; border-left:1px solid var(--c-line-strong) }
+.ch-stat strong { display:block; font-size:clamp(42px,5vw,60px); line-height:1 }
+.ch-stat span { display:block; max-width:145px; margin-top:10px; color:var(--c-label); font-size:10px; font-weight:700; letter-spacing:.12em; line-height:1.6; text-transform:uppercase }
+.ch-commitments { background:#070f2b; border-top:1px solid var(--c-line); border-bottom:1px solid var(--c-line) }
+.ch-commitment-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.ch-commitment { min-height:245px; padding:27px 23px; border:1px solid var(--c-line); border-radius:var(--radius-md); background:linear-gradient(155deg,#0c1f5a,#081333); transition:transform .25s,border-color .25s }
+.ch-commitment:hover { transform:translateY(-4px); border-color:#7186c4 }
+.ch-commitment .ch-number { display:block; padding-bottom:20px; border-bottom:1px solid var(--c-line-strong) }
+.ch-closing h2, .ch-commitment h3, .ch-stat strong { color:#fff; font-family:var(--f-brand) }
+.ch-commitment h3 { margin:23px 0 12px; font-size:22px }
+.ch-closing p, .ch-commitment p { margin:0; color:var(--c-text-muted); font-size:14px; line-height:1.8 }
+.ch-closing { position:relative; overflow:hidden; padding:clamp(75px,10vw,125px) 20px; text-align:center; background:radial-gradient(ellipse at 50% 100%,rgba(49,73,145,.28),transparent 58%),linear-gradient(145deg,#070f33,#050b22) }
+.ch-closing::after, .ch-closing::before { content:""; position:absolute; width:280px; height:280px; border:1px solid rgba(175,192,245,.09); border-radius:50%; pointer-events:none }
+.ch-closing::before { top:-190px; left:-100px }
+.ch-closing::after { right:-100px; bottom:-200px }
+.ch-closing-inner { position:relative; z-index:1; max-width:850px; margin:auto }
+.ch-closing h2 { margin:22px 0; font-size:clamp(30px,5vw,54px); line-height:1.35 }
+.ch-closing p { max-width:680px; margin:0 auto 30px; font-size:16px; line-height:1.85 }
+.ch-page .site-footer { background:#050b22 }
+@media (max-width:900px) {
+  .ch-intro-grid { grid-template-columns:1fr; gap:35px }
+  .ch-intro-copy { padding-left:22px }
+  .ch-commitment-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:600px) {
+  .ch-hero { min-height:620px }
+  .ch-hero__content { width:calc(100% - 36px); padding:85px 0 95px }
+  .ch-hero__copy { font-size:15px }
+  .ch-hero__actions { flex-direction:column; align-items:stretch; max-width:290px; margin-inline:auto }
+  .ch-section-heading p { font-size:16px }
+  .ch-purpose-grid { grid-template-columns:1fr }
+  .ch-purpose-card { min-height:auto }
+  .ch-journey-top { align-items:flex-start; flex-direction:column }
+  .ch-stat { margin-top:5px }
+  .ch-commitment-grid { grid-template-columns:1fr }
+  .ch-commitment { min-height:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ch-page *, .ch-page ::after, .ch-page ::before { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important }
+}
