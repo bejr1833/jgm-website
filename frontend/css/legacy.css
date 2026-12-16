@@ -4,7 +4,7 @@
 .programme-hero__inner { width:100%; padding-block:100px 76px }
 .programme-kicker, .section-kicker { color:#d8bd86; letter-spacing:.2em; text-transform:uppercase; font-size:.76rem; font-weight:700 }
 .programme-hero h1 { font:700 clamp(3.3rem,9vw,7rem) Cinzel,Georgia,serif; color:#fff; margin:22px 0; font-size:clamp(3.5rem,9vw,7.5rem); letter-spacing:.06em; text-shadow:0 4px 30px rgba(0,0,0,.45) }
-.programme-hero__tagline { font:clamp(1.25rem,2.5vw,2rem) Georgia,serif; color:#e6d4ad; max-width:720px; line-height:1.5 }
+.programme-hero__tagline { font:500 clamp(1.25rem,2.5vw,2rem) var(--f-body); color:#e6d4ad; max-width:720px; line-height:1.5 }
 .programme-hero__intro { max-width:680px; color:#d0d4e1; line-height:1.9 }
 .programme-section { padding:85px 0 }
 .programme-section h2 { font:600 clamp(1.8rem,4vw,2.8rem) Cinzel,Georgia,serif; color:#fff; margin:12px 0 22px }

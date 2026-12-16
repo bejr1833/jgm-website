@@ -10,7 +10,7 @@
 .programme-card__number { color:#c9ad78; font-size:.78rem; letter-spacing:.18em }
 .programme-card__name { margin:35px 0 8px; font-family:Cinzel,Georgia,serif; font-size:clamp(2.3rem,5vw,3.5rem); letter-spacing:.07em }
 .programme-card__type { color:#d6bd8e; font-size:.78rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase }
-.programme-card__tagline { max-width:390px; margin:22px 0; color:#fff; font-family:Georgia,serif; font-size:clamp(1.15rem,2vw,1.45rem); line-height:1.55 }
+.programme-card__tagline { max-width:390px; margin:22px 0; color:#fff; font-family:var(--f-body); font-weight:500; font-size:clamp(1.15rem,2vw,1.45rem); line-height:1.55 }
 .programme-card__description { max-width:440px; color:#c3c8d7; line-height:1.8 }
 .programme-card__bottom { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:auto; padding-top:32px; color:#dfc58f; font-size:.9rem }
 .programme-card__arrow { font-size:1.5rem; transition:transform .25s ease }
