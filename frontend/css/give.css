@@ -1,6 +1,6 @@
 /* JGM Giving enquiry page — Royal Night */
 .give-page { min-height:100vh; background:var(--c-bg) }
-.give-hero { position:relative; overflow:hidden; isolation:isolate; padding:clamp(76px,10vw,132px)0 clamp(82px,10vw,126px); background:radial-gradient(ellipse at 78% 18%,rgba(65,94,185,.3),transparent 42%),linear-gradient(135deg,#070f33 0,#0b1d55 58%,#050b22 100%); border-bottom:1px solid rgba(175,192,245,.14) }
+.give-hero { position:relative; overflow:hidden; isolation:isolate; padding:clamp(53px,10vw,92px)0 clamp(57px,10vw,88px); background:radial-gradient(ellipse at 78% 18%,rgba(65,94,185,.3),transparent 42%),linear-gradient(135deg,#070f33 0,#0b1d55 58%,#050b22 100%); border-bottom:1px solid rgba(175,192,245,.14) }
 .give-hero::after { content:""; position:absolute; z-index:-1; width:460px; height:460px; right:-140px; bottom:-280px; border:1px solid rgba(175,192,245,.17); border-radius:50%; box-shadow:0 0 0 48px rgba(175,192,245,.025),0 0 0 96px rgba(175,192,245,.02) }
 .give-hero__inner { max-width:920px }
 .give-eyebrow, .give-section-label { color:var(--c-accent) }
@@ -10,7 +10,7 @@
 .give-title span { color:#afc0f5; font-family:var(--f-brand); font-size:.72em; letter-spacing:-.025em }
 .give-lead { max-width:640px; margin-top:24px; color:var(--c-text-muted); font-size:clamp(17px,2vw,20px); line-height:1.7 }
 .give-hero .btn { margin-top:32px; gap:14px }
-.give-content { display:grid; grid-template-columns:minmax(0,.9fr) minmax(380px,1.1fr); gap:clamp(42px,7vw,100px); padding-block:clamp(68px,9vw,112px); align-items:start }
+.give-content { display:grid; grid-template-columns:minmax(0,.9fr) minmax(380px,1.1fr); gap:clamp(36px,7vw,70px); padding-block:clamp(48px,9vw,78px); align-items:start }
 .give-intro { padding-top:12px }
 .give-intro h2 { margin-top:18px; color:#fff; max-width:520px }
 .give-intro>p:not(.give-section-label) { margin-top:22px; color:var(--c-text-muted); line-height:1.8 }
@@ -21,7 +21,7 @@
 .give-note strong { color:#fff }
 .give-contact-line { margin-top:24px }
 .give-contact-line a { color:#dce4fa; text-underline-offset:4px }
-.give-form-card { padding:clamp(24px,4vw,42px); border:1px solid var(--c-line-strong); border-radius:var(--radius-lg); background:linear-gradient(150deg,rgba(12,31,90,.94),rgba(7,15,51,.96)); box-shadow:var(--shadow-panel) }
+.give-form-card { padding:clamp(24px,4vw,36px); border:1px solid var(--c-line-strong); border-radius:var(--radius-lg); background:linear-gradient(150deg,rgba(12,31,90,.94),rgba(7,15,51,.96)); box-shadow:var(--shadow-panel) }
 .give-form-card__head { margin-bottom:28px }
 .give-form-card__head h2 { margin-top:10px; color:#fff }
 .give-form-card__head>p:last-child { margin-top:10px; color:var(--c-text-muted); font-size:14px }
@@ -52,9 +52,9 @@
   .give-intro { max-width:680px }
 }
 @media (max-width:600px) {
-  .give-hero { padding-block:72px 78px }
+  .give-hero { padding-block:50px 55px }
   .give-hero__eyebrow { font-size:9px; letter-spacing:.12em }
   .give-title { font-size:clamp(40px,12vw,58px) }
-  .give-content { padding-block:58px 76px }
+  .give-content { padding-block:41px 53px }
   .give-form-card { border-radius:20px }
 }

@@ -3,17 +3,17 @@
    Uses the existing Royal Night design system
 ========================================= */
 .connect-page { overflow:hidden }
-.connect-hero { padding:clamp(76px,11vw,132px)0 clamp(64px,8vw,96px); background:radial-gradient(ellipse at 80% 20%,rgba(127,155,234,.13),transparent 45%),var(--c-bg-hero); text-align:center }
+.connect-hero { padding:clamp(53px,11vw,92px)0 clamp(45px,8vw,67px); background:radial-gradient(ellipse at 80% 20%,rgba(127,155,234,.13),transparent 45%),var(--c-bg-hero); text-align:center }
 .connect-hero .container { max-width:850px }
 .connect-card .t-label, .connect-hero .t-label, .connect-intro .t-label { display:inline-block; margin-bottom:18px }
 .connect-hero .t-display { margin-bottom:20px }
 .connect-hero .t-lead { max-width:680px; margin:0 auto; color:var(--c-text-muted) }
-.connect-content { padding-top:clamp(64px,8vw,100px); padding-bottom:clamp(72px,9vw,112px) }
-.connect-intro { max-width:680px; margin:0 auto 48px; text-align:center }
+.connect-content { padding-top:clamp(45px,8vw,70px); padding-bottom:clamp(50px,9vw,78px) }
+.connect-intro { max-width:680px; margin:0 auto 41px; text-align:center }
 .connect-intro .t-h2 { margin-bottom:16px }
 .connect-intro p { color:var(--c-text-muted); line-height:1.8 }
 .connect-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; align-items:start }
-.connect-card { min-width:0; padding:clamp(24px,4vw,40px); background:var(--c-bg-card); border:1px solid var(--c-line); border-radius:var(--r-lg, 16px); box-shadow:var(--shadow-card, none) }
+.connect-card { min-width:0; padding:clamp(24px,4vw,34px); background:var(--c-bg-card); border:1px solid var(--c-line); border-radius:var(--r-lg, 16px); box-shadow:var(--shadow-card, none) }
 .connect-card .t-h3 { margin-bottom:12px }
 .connect-card__description { margin-bottom:30px; color:var(--c-text-muted); line-height:1.7 }
 .form-field { margin-bottom:22px }

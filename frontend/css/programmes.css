@@ -1,11 +1,11 @@
 /* Page styles: programmes/ */
 .programmes-page { background:#070f33; color:#f8f7f4 }
-.programmes-hero { padding:clamp(76px,11vw,140px)0 70px; text-align:center }
+.programmes-hero { padding:clamp(53px,11vw,98px)0 49px; text-align:center }
 .programmes-hero .t-label { color:#d8bd86; letter-spacing:.2em }
 .programmes-hero h1 { max-width:900px; margin:22px auto; color:#fff }
 .programmes-hero__lead { max-width:690px; margin:0 auto; color:#c4c7d3; line-height:1.85 }
-.programme-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding-bottom:100px }
-.programme-card { position:relative; display:flex; flex-direction:column; min-height:430px; padding:clamp(26px,4vw,44px); overflow:hidden; border:1px solid rgba(220,197,148,.25); border-radius:5px; background:linear-gradient(145deg,#111d49,#0b1437 75%); color:#fff; text-decoration:none; transition:transform .3s ease,border-color .3s ease,background .3s ease }
+.programme-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding-bottom:70px }
+.programme-card { position:relative; display:flex; flex-direction:column; min-height:344px; padding:clamp(26px,4vw,37px); overflow:hidden; border:1px solid rgba(220,197,148,.25); border-radius:5px; background:linear-gradient(145deg,#111d49,#0b1437 75%); color:#fff; text-decoration:none; transition:transform .3s ease,border-color .3s ease,background .3s ease }
 .programme-card:hover { transform:translateY(-6px); border-color:#c9ad78; background:linear-gradient(145deg,#192653,#101a40 75%) }
 .programme-card__number { color:#c9ad78; font-size:.78rem; letter-spacing:.18em }
 .programme-card__name { margin:35px 0 8px; font-family:Cinzel,Georgia,serif; font-size:clamp(2.3rem,5vw,3.5rem); letter-spacing:.07em }
@@ -15,14 +15,14 @@
 .programme-card__bottom { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:auto; padding-top:32px; color:#dfc58f; font-size:.9rem }
 .programme-card__arrow { font-size:1.5rem; transition:transform .25s ease }
 .programme-card:hover .programme-card__arrow { transform:translateX(5px) }
-.programme-note { max-width:760px; margin:0 auto 100px; padding:34px 25px; border-top:1px solid rgba(220,197,148,.3); text-align:center }
+.programme-note { max-width:760px; margin:0 auto 70px; padding:34px 25px; border-top:1px solid rgba(220,197,148,.3); text-align:center }
 .programme-note h2 { color:#fff; font-family:Cinzel,Georgia,serif; font-size:clamp(1.35rem,3vw,1.8rem) }
 .programme-note p { color:#c4c7d3; line-height:1.85 }
 @media (max-width:700px) {
-  .programmes-hero { padding-top:76px }
-  .programme-cards { grid-template-columns:1fr; gap:18px; padding-bottom:65px }
-  .programme-card { min-height:390px }
-  .programme-note { margin-bottom:65px }
+  .programmes-hero { padding-top:53px }
+  .programme-cards { grid-template-columns:1fr; gap:18px; padding-bottom:46px }
+  .programme-card { min-height:312px }
+  .programme-note { margin-bottom:46px }
 }
 @media (prefers-reduced-motion:reduce) {
   .programme-card, .programme-card__arrow { transition:none }
