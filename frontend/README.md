@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies. Netlify serves i
 ## Folder structure
 
 ```
-jgm-website/
+frontend/
 ├── index.html               Homepage (Royal Night)
 ├── 404.html                 "Page not found" page (Netlify uses it automatically)
 ├── css/
