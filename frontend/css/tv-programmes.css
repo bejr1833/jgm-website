@@ -1,213 +1,39 @@
 /* =========================================
    JGM TELEVISION PROGRAMMES
    ========================================= */
-
-.tv-programmes {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(64px, 8vw, 112px) 0;
-  background:
-    radial-gradient(ellipse at 12% 15%, rgba(103, 75, 170, 0.13), transparent 42%),
-    linear-gradient(145deg, #080f2e 0%, #10183d 55%, #090f2d 100%);
-  color: #fff;
+.tv-programmes { position:relative; overflow:hidden; padding:clamp(64px,8vw,112px)0; background:radial-gradient(ellipse at 12% 15%,rgba(103,75,170,.13),transparent 42%),linear-gradient(145deg,#080f2e 0,#10183d 55%,#090f2d 100%); color:#fff }
+.tv-programmes__inner { position:relative; z-index:1 }
+.tv-programmes__intro { max-width:680px; margin:0 auto 42px; text-align:center }
+.tv-programmes__eyebrow, .tv-programmes__intro .t-label { color:#d7bd82; letter-spacing:.16em; font-size:.72rem; font-weight:700 }
+.tv-programmes__intro .t-h2 { margin:12px 0; color:#fff }
+.tv-programmes__details>p, .tv-programmes__intro p { color:rgba(255,255,255,.72); line-height:1.7 }
+.tv-programmes__feature { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(28px,5vw,64px); align-items:center }
+.tv-programmes__art { overflow:hidden; border:1px solid rgba(218,190,132,.35); border-radius:16px; background:#fff; box-shadow:0 24px 70px rgba(0,0,0,.3) }
+.tv-channel__logo img, .tv-programmes__art img { display:block; width:100%; height:auto }
+.tv-programmes__details h3 { margin:12px 0; color:#fff; font-family:inherit; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.2 }
+.tv-programmes__channels { display:grid; gap:14px; margin-top:28px }
+.tv-channel { display:grid; grid-template-columns:112px minmax(0,1fr); gap:18px; align-items:center; padding:18px; border:1px solid rgba(218,190,132,.22); border-radius:14px; background:rgba(255,255,255,.055); transition:border-color 220ms ease,transform 220ms ease,background 220ms ease }
+.tv-channel:hover { transform:translateY(-3px); border-color:rgba(218,190,132,.65); background:rgba(255,255,255,.085) }
+.tv-channel__logo { display:grid; place-items:center; width:112px; height:94px; padding:8px; overflow:hidden; border-radius:10px; background:#fff }
+.tv-channel__logo img { max-width:100%; max-height:100%; width:auto; object-fit:contain }
+.tv-channel__logo--olieva img { width:100% }
+.tv-channel__info h4 { margin:0 0 7px; color:#fff; font-size:1.08rem }
+.tv-channel__frequency { color:#d7bd82; font-size:.68rem; font-weight:700; letter-spacing:.12em }
+.tv-channel__time { margin:7px 0 0; color:#fff; font-size:1.3rem; font-weight:700 }
+.tv-channel__time span { color:#d7bd82; font-size:.7rem; letter-spacing:.08em }
+.tv-channel__times { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px }
+.tv-channel__times span { padding:6px 9px; border:1px solid rgba(218,190,132,.35); border-radius:6px; color:#fff; font-size:.83rem; font-weight:600 }
+.tv-channel__timezone { display:block; margin-top:7px; color:rgba(255,255,255,.55); font-size:.7rem }
+@media (max-width:760px) {
+  .tv-programmes { padding:64px 0 }
+  .tv-programmes__feature { grid-template-columns:1fr; gap:28px }
+  .tv-programmes__intro { margin-bottom:30px }
+  .tv-programmes__art { border-radius:12px }
+  .tv-channel { grid-template-columns:88px minmax(0,1fr); gap:13px; padding:13px }
+  .tv-channel__logo { width:88px; height:82px }
+  .tv-channel__time { font-size:1.15rem }
 }
-
-.tv-programmes__inner {
-  position: relative;
-  z-index: 1;
-}
-
-.tv-programmes__intro {
-  max-width: 680px;
-  margin: 0 auto 42px;
-  text-align: center;
-}
-
-.tv-programmes__intro .t-label,
-.tv-programmes__eyebrow {
-  color: #d7bd82;
-  letter-spacing: 0.16em;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.tv-programmes__intro .t-h2 {
-  margin: 12px 0;
-  color: #fff;
-}
-
-.tv-programmes__intro p,
-.tv-programmes__details > p {
-  color: rgba(255,255,255,0.72);
-  line-height: 1.7;
-}
-
-.tv-programmes__feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
-}
-
-.tv-programmes__art {
-  overflow: hidden;
-  border: 1px solid rgba(218, 190, 132, 0.35);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.3);
-}
-
-.tv-programmes__art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.tv-programmes__details h3 {
-  margin: 12px 0;
-  color: #fff;
-  font-family: inherit;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  line-height: 1.2;
-}
-
-.tv-programmes__channels {
-  display: grid;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.tv-channel {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-  padding: 18px;
-  border: 1px solid rgba(218, 190, 132, 0.22);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.055);
-  transition: border-color 220ms ease, transform 220ms ease, background 220ms ease;
-}
-
-.tv-channel:hover {
-  transform: translateY(-3px);
-  border-color: rgba(218, 190, 132, 0.65);
-  background: rgba(255,255,255,0.085);
-}
-
-.tv-channel__logo {
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 94px;
-  padding: 8px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.tv-channel__logo img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.tv-channel__logo--olieva img {
-  width: 100%;
-}
-
-.tv-channel__info h4 {
-  margin: 0 0 7px;
-  color: #fff;
-  font-size: 1.08rem;
-}
-
-.tv-channel__frequency {
-  color: #d7bd82;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.tv-channel__time {
-  margin: 7px 0 0;
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.tv-channel__time span {
-  color: #d7bd82;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-}
-
-.tv-channel__times {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 9px;
-}
-
-.tv-channel__times span {
-  padding: 6px 9px;
-  border: 1px solid rgba(218, 190, 132, 0.35);
-  border-radius: 6px;
-  color: #fff;
-  font-size: 0.83rem;
-  font-weight: 600;
-}
-
-.tv-channel__timezone {
-  display: block;
-  margin-top: 7px;
-  color: rgba(255,255,255,0.55);
-  font-size: 0.7rem;
-}
-
-@media (max-width: 760px) {
-  .tv-programmes {
-    padding: 64px 0;
-  }
-
-  .tv-programmes__feature {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .tv-programmes__intro {
-    margin-bottom: 30px;
-  }
-
-  .tv-programmes__art {
-    border-radius: 12px;
-  }
-
-  .tv-channel {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 13px;
-    padding: 13px;
-  }
-
-  .tv-channel__logo {
-    width: 88px;
-    height: 82px;
-  }
-
-  .tv-channel__time {
-    font-size: 1.15rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tv-channel {
-    transition: none;
-  }
-
-  .tv-channel:hover {
-    transform: none;
-  }
+@media (prefers-reduced-motion:reduce) {
+  .tv-channel { transition:none }
+  .tv-channel:hover { transform:none }
 }
