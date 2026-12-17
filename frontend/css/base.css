@@ -37,3 +37,29 @@ button { font:inherit }
 body:not(.home) :is(h1, h2, h3, h4, h5, h6), body:not(.home) :is(h1, h2, h3, h4, h5, h6) * { font-family: var(--f-body) !important; font-weight: 600 !important; font-variant: normal !important; letter-spacing: -.02em !important; }
 body:not(.home) h1 { letter-spacing: -.035em !important; }
 body:not(.home) .ra-pillar h3 { letter-spacing: .12em !important; }
+
+/* ---- Page-open animation: hero text rises in, one line after another ---- */
+@keyframes rise-in { from { opacity:0; translate:0 22px } to { opacity:1; translate:none } }
+@keyframes hero-zoom { from { scale:1.08 } to { scale:1 } }
+@keyframes menu-drop { from { opacity:0; translate:0 -10px } to { opacity:1; translate:none } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > * { animation:rise-in .9s cubic-bezier(.2,.7,.2,1) both }
+  :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(2) { animation-delay:.12s }
+  :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(3) { animation-delay:.24s }
+  :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(n+4) { animation-delay:.36s }
+  .info-strip { animation:rise-in .9s .45s cubic-bezier(.2,.7,.2,1) both }
+  .hero::after { animation:hero-zoom 9s cubic-bezier(.2,.7,.2,1) both }
+  /* Mobile menu slides open; its links follow one by one */
+  .nav.is-open { animation:menu-drop .35s cubic-bezier(.2,.7,.2,1) both }
+  .nav.is-open .nav__list > li, .nav.is-open .nav__give { animation:rise-in .45s cubic-bezier(.2,.7,.2,1) both }
+  .nav.is-open .nav__list > li:nth-child(2) { animation-delay:.04s }
+  .nav.is-open .nav__list > li:nth-child(3) { animation-delay:.08s }
+  .nav.is-open .nav__list > li:nth-child(4) { animation-delay:.12s }
+  .nav.is-open .nav__list > li:nth-child(5) { animation-delay:.16s }
+  .nav.is-open .nav__give { animation-delay:.2s }
+}
+/* Touch screens: buttons and cards press in when tapped */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .btn, [class*="card"]:is(a, button), .text-link { transition:scale .15s ease, transform .2s ease, background-color .2s ease, border-color .2s ease }
+  .btn:active, [class*="card"]:is(a, button):active, .text-link:active { scale:.96 }
+}

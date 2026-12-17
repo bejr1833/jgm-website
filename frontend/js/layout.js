@@ -44,7 +44,7 @@ ${menu.map((m) => (m[2] ? dropdown(m) : link(m))).join('\n')}
   const ext = 'target="_blank" rel="noopener noreferrer"';
   const footer = `<footer class="site-footer"><div class="site-footer__inner">
 ${logo('site-footer__logo', 169, 34, true)}
-<address class="site-footer__contact" style="font-style:normal"><a href="https://maps.app.goo.gl/nMNhdSjjKDjgYb9k7" ${ext}>Penuel Gospel Church, Himagiri Nagar, Gandhamguda, Hyderabad, Telangana 500091</a> &middot; <a href="tel:+917095709709">+91 70957 09709</a> &middot; <a href="mailto:info@jgm.church">info@jgm.church</a></address>
+<address class="site-footer__contact" style="font-style:normal"><a href="https://www.google.com/maps/search/?api=1&amp;query=Penuel+Gospel+Church%2C+Himagiri+Nagar%2C+Gandhamguda%2C+Hyderabad+500091" ${ext}>Penuel Gospel Church, Himagiri Nagar, Gandhamguda, Hyderabad, Telangana 500091</a> &middot; <a href="tel:+917095709709">+91 70957 09709</a> &middot; <a href="mailto:info@jgm.church">info@jgm.church</a></address>
 <ul class="social" aria-label="Social media"><li><a href="https://www.youtube.com/@jgmpgc" ${ext}>YouTube</a></li><li><a href="https://www.instagram.com/jgmpgc/" ${ext}>Instagram</a></li><li><a href="https://www.facebook.com/share/1CjPTy7SgH/" ${ext}>Facebook</a></li></ul>
 </div><p class="site-footer__legal">&copy; <span data-year>${new Date().getFullYear()}</span> Joshua Gummalla Ministries&reg;. All rights reserved.</p></footer>`;
 

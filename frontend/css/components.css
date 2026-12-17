@@ -266,10 +266,10 @@
 .stat__value { font-family:var(--f-brand); font-weight:700; letter-spacing:.02em; background:var(--gold-fill); -webkit-background-clip:text; background-clip:text; color:transparent }
 .stat__label { color:var(--c-label); font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase }
 @media (max-width:640px) {
-  .stats__grid { grid-template-columns:repeat(2,1fr) }
-  .stat { padding:30px 8px }
-  .stat:nth-child(3)::before { display:none }
-  .stat:nth-child(n+3) { border-top:1px solid var(--gold-hair) }
+  .stats__grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .stat { padding:18px 2px }
+  .stat .t-stat { font-size:clamp(19px,6.2vw,28px) }
+  .stat__label { margin-top:6px; font-size:8.5px; letter-spacing:.1em }
 }
 .programme { border-top-color:var(--gold-hair) }
 .programmes__list .programme:last-child { border-bottom-color:var(--gold-hair) }
@@ -295,4 +295,13 @@
 @media (max-width:360px) {
   .programme__name { font-size:13.5px }
   .programme__when { padding:4px 8px; font-size:11px }
+}
+
+/* Button colours win over page rules like ".about-page a { color:inherit }" */
+.btn.btn--give { color:var(--c-btn-ink) }
+.btn.btn--connect { color:#fff }
+/* Watch live / YouTube buttons stay side by side on phones */
+.live__actions { flex-wrap:nowrap }
+@media (max-width:600px) {
+  .live__actions .btn { flex:1 1 0; min-width:0; padding:12px 10px; font-size:13px; text-align:center }
 }
