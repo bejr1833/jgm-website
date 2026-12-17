@@ -49,14 +49,12 @@ a.mp-activity { display:block; color:inherit; text-decoration:none }
 .mp-closing { text-align:center; padding:42px 20px 10px; color:rgba(255,255,255,.8); font-size:1.1rem; font-style:italic }
 .mp-fade { animation:mpFadeUp .8s ease both }
 @media (max-width:900px) {
-  .mp-time-grid--4 { grid-template-columns:repeat(2,1fr) }
 }
 @media (max-width:700px) {
   .mp-hero { min-height:432px }
   .mp-hero::before { background:linear-gradient(90deg,rgba(7,15,51,.91),rgba(7,15,51,.56)),var(--mp-hero) center/cover }
   .mp-hero__content { padding-top:59px; padding-bottom:52px }
   .mp-time-grid { grid-template-columns:1fr; gap:14px }
-  .mp-time-grid--4 { grid-template-columns:repeat(2,1fr) }
   .mp-time-card { padding:16px 14px }
   .mp-time-grid--pairs { grid-template-columns:repeat(2,1fr); gap:10px }
   .mp-time-grid--pairs .mp-time-card { padding:14px 10px }
@@ -73,3 +71,18 @@ a.mp-activity { display:block; color:inherit; text-decoration:none }
   .mp-activity, .mp-time-card { transition:none }
 }
 .mp-copy+.mp-copy { margin-top:14px }
+
+/* Four statistics always in one row */
+.mp-time-grid--4 { grid-template-columns:repeat(4,minmax(0,1fr)) }
+@media (max-width:760px) {
+  .mp-time-grid--4 { gap:8px }
+  .mp-time-grid--4 .mp-time-card { padding:14px 4px }
+  .mp-time-grid--4 .mp-time-card strong { font-size:clamp(1.05rem,5.4vw,1.5rem) }
+  .mp-time-grid--4 .mp-time-card span { margin-top:4px; font-size:.68rem; line-height:1.3 }
+}
+/* Button and link stay on one line on phones */
+@media (max-width:600px) {
+  .mp-actions { flex-wrap:nowrap; gap:12px 16px }
+  .mp-actions .btn { flex:none; padding:12px 18px; font-size:14px }
+  .mp-actions .text-link { font-size:14px; white-space:nowrap }
+}
