@@ -26,8 +26,9 @@
     ['/ministries/', 'Ministries', [['/ministries/main/', 'Main Church'], ['/ministries/youth/', 'PLUG Youth Ministry'], ['/ministries/children/', 'Penuel Kids Church'], ['/ministries/our-churches/', 'JGM Branch Churches']]],
     ['/programmes/', 'Programmes', [['/programmes/legacy/', 'LEGACY'], ['/programmes/chayah/', 'CHAYAH Conference']]],
     ['/events/', 'Events'],
-    ['/connect/', 'Connect'],
   ];
+
+  const actions = (cls) => `<a class="btn btn--give btn--connect ${cls}" href="/connect/"${current('/connect/')}>Connect</a><a class="btn btn--give ${cls}" href="/give/"${current('/give/')}>Give</a>`;
 
   const logo = (cls, w, h, lazy) => `<a class="${cls}" href="/" aria-label="Joshua Gummalla Ministries, home"><picture><source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp"><img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}></picture></a>`;
 
@@ -36,8 +37,8 @@ ${logo('site-header__logo', 189, 38)}
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
 <nav class="nav" id="site-nav" aria-label="Main"><ul class="nav__list">
 ${menu.map((m) => (m[2] ? dropdown(m) : link(m))).join('\n')}
-</ul><a class="btn btn--give nav__give" href="/give/">Give</a></nav>
-<a class="btn btn--give site-header__give" href="/give/">Give</a>
+</ul>${actions('nav__give')}</nav>
+<div class="site-header__actions">${actions('site-header__give')}</div>
 </div></header>`;
 
   const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -48,7 +49,34 @@ ${logo('site-footer__logo', 169, 34, true)}
 </div><p class="site-footer__legal">&copy; <span data-year>${new Date().getFullYear()}</span> Joshua Gummalla Ministries&reg;. All rights reserved.</p></footer>`;
 
   me.insertAdjacentHTML('beforebegin', me.dataset.part === 'footer' ? footer : header(me.dataset.header === 'site' ? 'site' : 'sub'));
-  if (me.dataset.part === 'footer') reveal();
+  if (me.dataset.part === 'footer') { reveal(); counters(); }
+
+  /* Numbers marked data-count count up from a lower value when they come into view.
+     Years start 40 below their value; other numbers start from 0. */
+  function counters() {
+    const els = document.querySelectorAll('[data-count]');
+    if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, final = el.dataset.final, m = final.match(/^([\d,]+)(.*)$/);
+      const end = +m[1].replace(/,/g, ''), comma = m[1].includes(','), suffix = m[2];
+      const start = end > 1900 && end < 2100 ? end - 40 : 0, t0 = performance.now(), dur = 1600;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur), v = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3)));
+        el.textContent = (comma ? v.toLocaleString('en-US') : v) + suffix;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.4 });
+    els.forEach((el) => {
+      const final = el.textContent.trim(), m = final.match(/^([\d,]+)(.*)$/);
+      if (!m) return;
+      el.dataset.final = final;
+      el.style.fontVariantNumeric = 'tabular-nums';
+      io.observe(el);
+    });
+  }
 
   /* Content below the first screen rises in as it is scrolled to. Anything
      already on screen is left alone, so the page never flashes or waits. */

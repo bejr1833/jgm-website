@@ -18,6 +18,9 @@
 .btn--outline { border:1.5px solid var(--c-outline) }
 .btn--outline:hover { border-color:#fff }
 .btn--give { min-height:42px; padding:10px 26px; background:var(--c-btn-light); color:var(--c-btn-ink); font-size:13px; letter-spacing:.14em; text-transform:uppercase; box-shadow:var(--shadow-float) }
+.btn--connect { background:transparent; color:#fff; border:1.5px solid var(--gold-line, rgba(217,191,134,.55)); box-shadow:none }
+.btn--connect:hover, .btn--connect[aria-current=page] { border-color:var(--gold, #D9BF86); background:rgba(217,191,134,.12) }
+.site-header__actions { display:flex; flex:none; gap:10px }
 .diamond { display:inline-block; flex:none; width:6px; height:6px; background:var(--c-diamond); transform:rotate(45deg) }
 .diamond--sm { width:4px; height:4px; background:var(--c-diamond-soft) }
 .diamond--glow { box-shadow:0 0 8px rgba(150,185,255,.55) }
@@ -40,11 +43,11 @@
   .site-header__inner, .sub-header__inner { flex-wrap:wrap }
   .sub-header__inner { gap:0 24px; padding-block:14px }
   .nav-toggle, .nav.is-open { display:block }
-  .nav, .nav__link::after, .site-header__give { display:none }
+  .nav, .nav__link::after, .site-header__actions { display:none }
   .nav { order:3; flex-basis:100%; padding:8px 0 12px }
   .nav__list { flex-direction:column; gap:0; font-size:17px }
   .nav__link { display:block; padding:14px 4px; border-bottom:1px solid rgba(175,192,245,.1) }
-  .nav__give { display:flex; width:100%; margin-top:16px }
+  .nav__give { display:flex; width:100%; margin-top:12px }
 }
 @media (min-width:901px) {
   .nav__give { display:none }
