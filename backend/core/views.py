@@ -252,6 +252,8 @@ def recent_services(request):
 
     streamed = ServiceSchedule.objects.filter(is_active=True, is_streamed=True)
     results = []
+    # Only the most recent Sunday that has finished services: once this Sunday's
+    # streams are on YouTube they replace last Sunday's.
     for weeks_back in range(0, 4):
         day = sunday - timedelta(days=7 * weeks_back)
         for service in sorted(streamed, key=lambda s: s.start_time, reverse=True):
@@ -262,9 +264,9 @@ def recent_services(request):
             video = _feed_video(feed, service, start)
             if video:
                 results.append({**video, "name": service.name, "date": day.isoformat()})
-        if len(results) >= 4:
+        if results:
             break
 
-    response = JsonResponse({"results": results[:4]})
+    response = JsonResponse({"results": results})
     response["Cache-Control"] = "public, max-age=300"
     return response
