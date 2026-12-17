@@ -111,3 +111,7 @@ class RecentServicesTests(TestCase):
     def test_skips_services_not_yet_held(self):
         r = self.get(datetime(2026, 12, 20, 7, 0))  # before 8 AM on the 20th
         self.assertEqual(r[0]["date"], "2026-12-13")
+
+    def test_new_sunday_replaces_last_sunday(self):
+        r = self.get(datetime(2026, 12, 20, 22, 0))  # 20th's services are over
+        self.assertEqual([(v["date"], v["video_id"]) for v in r], [("2026-12-20", "AAAAAAAAAAA")])

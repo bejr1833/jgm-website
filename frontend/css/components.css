@@ -305,3 +305,5 @@
 @media (max-width:600px) {
   .live__actions .btn { flex:1 1 0; min-width:0; padding:12px 10px; font-size:13px; text-align:center }
 }
+/* Watch / Subscribe side by side at every width */
+.live__actions .btn { flex:1 1 0; min-width:0; padding-inline:14px; text-align:center }

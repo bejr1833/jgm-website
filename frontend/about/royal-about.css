@@ -87,3 +87,5 @@
 @media (max-width:600px) {
   .ra-team .ra-person__photo { height:320px; max-height:none }
 }
+/* Leader photos: taller box, aligned to the top so no head is cut */
+.ra-team .ra-person__photo { height:auto !important; max-height:none; aspect-ratio:4/5; object-position:center top }
