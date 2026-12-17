@@ -16,14 +16,6 @@
 .live__info .t-label { color:var(--c-label) }
 .live__info .t-h2 { margin:10px 0 14px; color:#fff }
 .live__countdown, .live__info>p, .updates__head p { color:var(--c-text-muted) }
-.live__schedule { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:24px 0 28px; padding:0; list-style:none }
-.live__slot { display:flex; flex-direction:column; gap:2px; padding:14px 16px; border:1px solid var(--c-line-strong); border-radius:var(--radius-sm); background:rgba(12,31,90,.35) }
-.live__slot-time { color:#fff; font-size:20px; font-weight:700; letter-spacing:-.01em }
-.live__slot-name { color:var(--c-text-muted); font-size:14px }
-.live__slot-tag { margin-top:4px; color:#d9c38d; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase }
-.live__slot.is-next { border-color:rgba(205,185,133,.55) }
-.live__slot.is-live { border-color:rgba(255,90,110,.7); background:rgba(255,90,110,.08) }
-.live__slot.is-live .live__slot-tag { color:#ffb3be }
 .live__actions { display:flex; flex-wrap:wrap; gap:12px }
 .live__actions .btn[hidden] { display:none }
 .updates__head { max-width:720px; margin-bottom:36px }
@@ -60,13 +52,11 @@
   .live { grid-template-columns:1fr }
 }
 @media (max-width:520px) {
-  .live__schedule { grid-template-columns:1fr 1fr }
   .event-card { grid-template-columns:1fr }
   .event-card__date { flex-direction:row; gap:10px; justify-self:start; padding:8px 14px }
   .event-card__day { font-size:24px }
   .event-card__month { margin-top:0 }
 }
-.live__slot.is-offline-only .live__slot-tag { color:var(--c-text-muted) }
 .live__thumb { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover }
 .live__placeholder.has-thumb .live__badge, .live__thumb[hidden] { display:none }
 .live__placeholder { isolation:isolate }
