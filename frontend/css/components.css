@@ -256,7 +256,6 @@
 .live__info .t-label, .ministries>.t-label, .programmes__intro .t-label, .tv-programmes__intro .t-label, .updates__head .t-label { display:inline-flex; align-items:center; gap:12px; color:var(--gold)!important }
 .live__info .t-label::before, .ministries>.t-label::before, .programmes__intro .t-label::before, .tv-programmes__intro .t-label::before, .updates__head .t-label::before { content:""; width:28px; height:1px; background:var(--gold) }
 .live__player { border:1px solid var(--gold-line)!important; box-shadow:0 0 0 6px rgba(6,12,38,.9),0 0 0 7px var(--gold-hair),0 40px 80px -40px rgba(0,0,0,.9)!important }
-.live__slot-time { font-family:var(--f-brand); color:var(--gold); letter-spacing:.04em }
 .stats { background:radial-gradient(ellipse at 50%0,rgba(217,191,134,.08),transparent 60%),#081333; border-block:1px solid var(--gold-hair) }
 .stats__grid { column-gap:0 }
 .stat { position:relative; padding:39px 12px; text-align:center }

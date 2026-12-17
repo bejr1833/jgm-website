@@ -32,8 +32,8 @@ body.home::before {
   position: relative;
   width: calc(100% - 2 * var(--panel-gap));
   max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: clamp(20px, 4vw, 34px) auto;
-  padding: clamp(28px, 5vw, 42px) clamp(20px, 4.5vw, 42px);
+  margin: clamp(10px, 1.8vw, 16px) auto;
+  padding: clamp(22px, 3.4vw, 32px) clamp(18px, 3.4vw, 34px);
   border: 1px solid var(--gold-hair);
   border-radius: 26px;
   background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
@@ -43,12 +43,12 @@ body.home::before {
 .home .glass-panel > .container { max-width: none; padding-inline: 0; }
 .home .glass-panel.section,
 .home .glass-panel.live-section,
-.home .glass-panel.tv-programmes { padding-block: clamp(32px, 5vw, 42px); }
+.home .glass-panel.tv-programmes { padding-block: clamp(24px, 3.4vw, 32px); }
 .home .glass-panel.stats { padding-block: 0; overflow: hidden; }
 .home .programmes { gap: clamp(28px, 5vw, 45px); }
 
 /* Give and Connect stay two separate floating cards */
-.home .cta-pair { padding-block: clamp(20px, 4vw, 34px) clamp(41px, 7vw, 62px); }
+.home .cta-pair { padding-block: clamp(10px, 1.8vw, 16px); }
 .home .cta-card {
   background: linear-gradient(160deg, rgba(16,30,78,.62), rgba(7,14,42,.72));
   border-radius: 26px;
@@ -58,7 +58,6 @@ body.home::before {
 .home .site-footer { background: rgba(3,7,24,.72); }
 
 /* ---- Hover: lift and glow (mouse and trackpad only) ---------------------- */
-.home .live__slot,
 .home .programme,
 .home .stat,
 .home .update-card,
@@ -72,7 +71,6 @@ body.home::before {
     border-color: var(--gold-line);
     box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 44px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(217,191,134,.08);
   }
-  .home .live__slot:hover { transform: translateY(-3px); border-color: var(--gold-line); background-color: rgba(217,191,134,.07); }
   .home .programme:hover { transform: translateX(6px); }
   .home .programme:hover .programme__when { border-color: var(--gold); background: rgba(217,191,134,.14); }
   .home .stat:hover { transform: translateY(-4px); background-color: rgba(217,191,134,.05); }
@@ -85,7 +83,6 @@ body.home::before {
 @media (hover: none) {
   .home .ministry-card:active,
   .home .cta-card:active,
-  .home .live__slot:active,
   .home .tv-channel:active,
   .home .update-card:active { transform: scale(.98); }
 }
@@ -118,3 +115,28 @@ body.home::before {
 .home .cta-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--gold-line); }
 .home .cta-card .t-h2 { margin-bottom: 14px; }
 .home .cta-card p { flex: 1; margin-bottom: 26px; color: var(--c-text-muted); }
+
+/* ---- Thin gold line between the boxes ------------------------------------ */
+.home .panel-divider { position: relative; display: block; width: min(520px, 56%); height: 1px; margin: 0 auto; border: 0; background: linear-gradient(90deg, transparent, var(--gold-line), transparent); overflow: visible; }
+.home .panel-divider::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: 1px solid var(--gold-line); background: #0a1440; transform: translate(-50%, -50%) rotate(45deg); }
+.home .stats { margin-bottom: clamp(28px, 4vw, 44px); }
+
+/* ---- Compact boxes ------------------------------------------------------- */
+.home .live__info .t-h2 { margin: 8px 0 10px; }
+.home .live__actions { margin-top: 18px; }
+.home .ministries .t-h2 { margin: 8px 0 20px; }
+.home .ministry-card { min-height: 240px; padding: 22px; }
+.home .mv .t-h2 { margin: 8px 0 12px; }
+.home .mv__list li { padding: 14px 16px; gap: 4px; }
+.home .updates__head { margin-bottom: 20px; }
+.home .programme { padding: 14px 0; }
+.home .tv-programmes__intro { margin-bottom: 24px; }
+.home .tv-programmes__channels { margin-top: 16px; gap: 10px; }
+.home .tv-channel { padding: 12px; }
+.home .stat { padding: 24px 12px; }
+.home .cta-card { padding: clamp(22px, 3vw, 30px); }
+.home .cta-card .t-h2 { margin-bottom: 8px; }
+.home .cta-card p { margin-bottom: 18px; }
+.home .ministries__grid li { display: flex; }
+.home .ministry-card { flex: 1; }
+@media (max-width: 600px) { .home .ministry-card { min-height: 190px; padding: 18px; } }
