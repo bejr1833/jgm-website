@@ -33,6 +33,11 @@ function setup() {
   }
 }
 
+/** Opening the web app URL in a browser just confirms it is running. */
+function doGet() {
+  return reply({ ok: true, status: 'JGM prayer request receiver is running' });
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
