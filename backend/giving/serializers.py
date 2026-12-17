@@ -1,4 +1,5 @@
-﻿from rest_framework import serializers
+from django.conf import settings
+from rest_framework import serializers
 from .models import DonationEnquiry
 
 
@@ -26,6 +27,11 @@ class DonationEnquirySerializer(serializers.ModelSerializer):
 
     def validate_message(self, value):
         value = value.strip()
+
+        if len(value) > settings.MAX_FORM_TEXT:
+            raise serializers.ValidationError(
+                "Please keep this under 5,000 characters."
+            )
 
         if len(value) < 10:
             raise serializers.ValidationError(

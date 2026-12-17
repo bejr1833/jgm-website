@@ -1,0 +1,5 @@
+# How to report a security problem with jgm.church
+Contact: mailto:info@jgm.church
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, te
+Canonical: https://jgm.church/.well-known/security.txt

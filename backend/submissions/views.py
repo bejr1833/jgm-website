@@ -2,6 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
+from rest_framework.throttling import ScopedRateThrottle
 
 from . import followup
 from .serializers import PrayerRequestSerializer, QuestionSerializer
@@ -10,6 +11,8 @@ from .serializers import PrayerRequestSerializer, QuestionSerializer
 
 class PrayerRequestCreateAPIView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "submission"
     http_method_names = ["post", "options"]
 
     def post(self, request):
@@ -39,6 +42,8 @@ class PrayerRequestCreateAPIView(APIView):
         )
 class QuestionCreateAPIView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "submission"
     http_method_names = ["post", "options"]
 
     def post(self, request):
