@@ -201,10 +201,17 @@ else:
     }
 
 REST_FRAMEWORK = {
+    # Every visitor gets a generous limit; the forms get a strict one (anti-spam)
+    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {
+        "anon": "1000/hour",
         "donation_enquiry": "5/hour",
+        "submission": "10/hour",
     },
 }
+if not DEBUG:
+    # Plain JSON only in production (no browsable API pages)
+    REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = ["rest_framework.renderers.JSONRenderer"]
 
 # Production security settings
 if not DEBUG:
@@ -217,6 +224,17 @@ if not DEBUG:
 
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
+
+    # Browsers must always use HTTPS for the API and admin
+    SECURE_HSTS_SECONDS = 63072000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    CSRF_COOKIE_SAMESITE = "Lax"
+
+# Longest text accepted from the public forms
+MAX_FORM_TEXT = 5000
 # ---------------------------------------------------------------------------
 # Prayer request follow-up (both stay off until their keys are set on Render)
 # ---------------------------------------------------------------------------
