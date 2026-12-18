@@ -178,6 +178,51 @@
     syncEmpty();
   }
 
-  load();
-  loadMissed();
+  /* Turn a list of cards into a horizontal row that moves on by itself.
+     It pauses while the reader hovers, focuses or touches it, and stays
+     still for people who ask for reduced motion. */
+  function carousel(ul) {
+    if (!ul || ul.dataset.carousel) return;
+    ul.dataset.carousel = '1';
+    ul.classList.add('is-carousel');
+    ul.setAttribute('tabindex', '0');
+    ul.setAttribute('aria-label', 'Scroll sideways for more');
+    const nav = el('div', 'carousel-nav');
+    const prev = el('button', '', '←'), next = el('button', '', '→');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Previous');
+    next.setAttribute('aria-label', 'Next');
+    nav.append(prev, next);
+    ul.after(nav);
+    const step = () => (ul.firstElementChild ? ul.firstElementChild.getBoundingClientRect().width + 14 : ul.clientWidth);
+    const atEnd = () => ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 4;
+    const go = (dir) => {
+      if (dir > 0 && atEnd()) ul.scrollTo({ left: 0 });
+      else if (dir < 0 && ul.scrollLeft <= 4) ul.scrollTo({ left: ul.scrollWidth });
+      else ul.scrollBy({ left: dir * step() });
+    };
+    const fits = () => { nav.hidden = ul.scrollWidth <= ul.clientWidth + 4; return !nav.hidden; };
+    let paused = false, resumeAt = 0;
+    const hold = (ms = 8000) => { resumeAt = Date.now() + ms; };
+    prev.addEventListener('click', () => { hold(); go(-1); });
+    next.addEventListener('click', () => { hold(); go(1); });
+    ul.addEventListener('mouseenter', () => { paused = true; });
+    ul.addEventListener('mouseleave', () => { paused = false; });
+    ul.addEventListener('focusin', () => { paused = true; });
+    ul.addEventListener('focusout', () => { paused = false; });
+    ul.addEventListener('touchstart', () => hold(), { passive: true });
+    ul.addEventListener('wheel', () => hold(), { passive: true });
+    addEventListener('resize', fits);
+    fits();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(ul);
+    setInterval(() => {
+      if (paused || !visible || document.hidden || Date.now() < resumeAt || !fits()) return;
+      go(1);
+    }, 4000);
+  }
+
+  load().then(() => { if (hasUpdates) carousel(list); });
+  loadMissed().then(() => { if (hasMissed) carousel(missedList); });
 })();

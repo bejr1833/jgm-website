@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css?v=2">
   <link rel="stylesheet" href="/css/base.css?v=5">
-  <link rel="stylesheet" href="/css/components.css?v=15">
-  <link rel="stylesheet" href="/css/give.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=20">
+  <link rel="stylesheet" href="/css/give.css?v=3">
   <script src="/js/config.js?v=1" defer></script>
   <script src="/js/give.js?v=2" defer></script>
   <meta property="og:type" content="website">
@@ -34,7 +34,7 @@
 <body class="give-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <script src="/js/layout.js?v=5" data-header="site"></script>
+  <script src="/js/layout.js?v=8" data-header="site"></script>
 
   <main id="main">
     <section class="give-hero">
@@ -47,6 +47,28 @@
       </div>
     </section>
 
+    <section class="container give-offering" id="offering" aria-labelledby="offering-title">
+      <h2 class="visually-hidden" id="offering-title">Give your offerings online</h2>
+      <figure class="give-offering__art">
+        <img src="/assets/img/give-offering-online.webp" srcset="/assets/img/give-offering-online-1080.webp 1080w, /assets/img/give-offering-online.webp 1920w, /assets/img/give-offering-online-2880.webp 2880w" sizes="(max-width: 1240px) calc(100vw - 40px), 1180px" width="1920" height="1080" alt="God loves a cheerful giver, 2 Corinthians 9:7. Give your offerings online. Phone +91 98498 55760. Bank of Baroda, Joshua Gummalla Ministries, account number 80980200000235, IFSC BARB0VJBUND. Scan the BHIM Baroda Pay QR code with any UPI app: joshu98498235@barodampay." decoding="async" fetchpriority="high">
+      </figure>
+      <div class="give-bank">
+        <div class="give-bank__details">
+          <p class="t-label give-section-label">Partner with this ministry</p>
+          <dl>
+            <div><dt>Account name</dt><dd>JOSHUA GUMMALLA MINISTRIES</dd></div>
+            <div><dt>Bank</dt><dd>Bank of Baroda</dd></div>
+            <div><dt>A/C number</dt><dd>80980200000235</dd></div>
+            <div><dt>IFSC code</dt><dd>BARB0VJBUND</dd></div>
+            <div><dt>UPI ID</dt><dd>joshu98498235@barodampay</dd></div>
+          </dl>
+        </div>
+        <figure class="give-bank__qr">
+          <img src="/assets/img/give-upi-qr.webp" width="650" height="650" alt="UPI QR code for Joshua Gummalla Ministries" loading="lazy" decoding="async">
+          <figcaption>Scan with any UPI app</figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="container give-content" aria-label="Giving information">
       <div class="give-intro">
         <p class="t-label give-section-label">Your generosity matters</p>
@@ -54,7 +76,7 @@
         <p>We are grateful for every person who wants to come alongside the ministry. If you would like information about supporting Joshua Gummalla Ministries, please send an enquiry using the form.</p>
         <div class="give-note">
           <span class="give-note__mark" aria-hidden="true">✦</span>
-          <p><strong>Giving enquiries only</strong><br>This page does not accept or process payments. Our team will contact you with further information.</p>
+          <p><strong>Questions about giving?</strong><br>Use the bank details or UPI QR code above to give. For anything else, send us an enquiry and our team will contact you.</p>
         </div>
         <p class="give-contact-line">You may also write to <a href="mailto:info@jgm.church">info@jgm.church</a>.</p>
       </div>
@@ -114,6 +136,6 @@
     </section>
   </main>
 
-  <script src="/js/layout.js?v=5" data-part="footer"></script>
+  <script src="/js/layout.js?v=8" data-part="footer"></script>
 </body>
 </html>
