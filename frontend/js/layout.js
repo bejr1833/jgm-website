@@ -52,7 +52,7 @@ ${menu.map((m) => (m[2] ? dropdown(m) : link(m))).join('\n')}
     facebook: svg('<circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.4h2.8l.4-3.3h-3.2v-2.1c0-.9.3-1.6 1.6-1.6h1.7V5.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.3v3.3h2.8V24h3.3Z"/>'),
   };
   const contact = (href, ico, text, extra = '') => `<li><a class="footer-contact" href="${href}"${extra}><span class="footer-contact__icon">${ico}</span><span>${text}</span></a></li>`;
-  const social = (href, ico, name) => `<li><a class="social__link social__link--${name.toLowerCase()}" href="${href}" ${ext} aria-label="${name}">${ico}<span>${name}</span></a></li>`;
+  const social = (href, ico, name) => `<li><a class="social__link social__link--${name.toLowerCase()}" href="${href}" ${ext} aria-label="${name}">${ico}</a></li>`;
   const footLinks = `<nav class="footer-nav" aria-label="Footer">${[
     ...menu.filter((m) => m[2]),
     ['/', 'Explore', [['/', 'Home'], ['/events/', 'Events'], ['/connect/', 'Connect'], ['/give/', 'Give']]],
@@ -74,9 +74,9 @@ ${contact('mailto:info@jgm.church', icon.mail, 'info@jgm.church')}
   function extras() {
     const line = (d) => svg(`<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`);
     const rail = [
-      ['https://www.youtube.com/@jgmpgc', 'YouTube', line('M2.5 8.2c.2-1.6 1.3-2.7 2.9-2.8C7.4 5.2 9.7 5 12 5s4.6.2 6.6.4c1.6.1 2.7 1.2 2.9 2.8.2 1.3.3 2.5.3 3.8s-.1 2.5-.3 3.8c-.2 1.6-1.3 2.7-2.9 2.8-2 .2-4.3.4-6.6.4s-4.6-.2-6.6-.4c-1.6-.1-2.7-1.2-2.9-2.8C2.3 14.5 2.2 13.3 2.2 12s.1-2.5.3-3.8ZM10 9.2v5.6l4.8-2.8L10 9.2Z')],
-      ['https://www.instagram.com/jgmpgc/', 'Instagram', line('M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3ZM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6ZM17.2 6.8h.01')],
-      ['https://www.facebook.com/share/1CjPTy7SgH/', 'Facebook', line('M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21')],
+      ['https://www.youtube.com/@jgmpgc', 'YouTube', icon.youtube],
+      ['https://www.instagram.com/jgmpgc/', 'Instagram', icon.instagram.replace(/ig-g/g, 'ig-r')],
+      ['https://www.facebook.com/share/1CjPTy7SgH/', 'Facebook', icon.facebook],
     ];
     document.body.insertAdjacentHTML('beforeend', `<div class="scroll-progress" aria-hidden="true"><span></span></div>
 <ul class="social-rail" aria-label="Follow us">${rail.map(([h, n, i]) => `<li><a class="social-rail__link social-rail__link--${n.toLowerCase()}" href="${h}" ${ext} aria-label="${n}" data-tip="${n}">${i}</a></li>`).join('')}</ul>
