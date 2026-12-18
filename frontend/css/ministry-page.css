@@ -46,6 +46,39 @@ a.mp-activity { display:block; color:inherit; text-decoration:none }
 .mp-scripture { max-width:850px; margin:auto; text-align:center; padding:clamp(35px,6vw,46px); background:#111b43; border:1px solid rgba(216,189,131,.35); border-radius:20px }
 .mp-scripture blockquote { color:#f4e6c8; font-size:clamp(1.2rem,2.5vw,1.8rem); line-height:1.7; margin:25px 0 }
 .mp-scripture cite { color:#d8bd83; font-style:normal; font-weight:700 }
+.mp-visit { display:grid; grid-template-columns:1.2fr 1fr; max-width:980px; margin:auto; border:1px solid rgba(216,189,131,.35); border-radius:20px; background:linear-gradient(135deg,#18234e,#111832); overflow:hidden }
+.mp-visit__plan { padding:clamp(24px,3.5vw,34px) }
+.mp-visit__lead { margin:10px 0 0; color:#f4e6c8; font-size:clamp(1.15rem,2vw,1.4rem); line-height:1.45 }
+.mp-visit address { margin-top:12px; color:rgba(255,255,255,.8); font-size:.95rem; font-style:normal; line-height:1.7 }
+.mp-visit address a { color:#e4c990; text-decoration:none }
+.mp-visit__actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:18px }
+.mp-visit__actions .text-link { margin-top:0 }
+.mp-visit__verse { display:flex; flex-direction:column; justify-content:center; margin:0; padding:clamp(24px,3.5vw,34px); border-left:1px solid rgba(216,189,131,.25); background:rgba(255,255,255,.03) }
+.mp-visit__verse blockquote { margin:0; color:#f4e6c8; font-size:clamp(1.1rem,1.8vw,1.35rem); font-style:italic; line-height:1.6 }
+.mp-visit__verse figcaption { margin-top:12px; color:#d8bd83; font-size:.9rem; font-weight:700 }
+@media (max-width:700px) {
+  .mp-visit { grid-template-columns:1fr }
+  .mp-visit__verse { border-left:0; border-top:1px solid rgba(216,189,131,.25) }
+}
+.mp-videos { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:20px 16px; margin-top:32px }
+.mp-videos--two { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:860px; margin-inline:auto }
+.mp-video { display:flex; flex-direction:column; color:#fff; text-decoration:none }
+.mp-video__thumb { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border:1px solid rgba(216,189,131,.28); border-radius:14px; background:#111b43 }
+.mp-video__thumb img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease }
+.mp-video__play { position:absolute; left:50%; top:50%; width:54px; height:38px; translate:-50% -50%; border-radius:11px; background:#c4161c; box-shadow:0 8px 24px rgba(0,0,0,.45); transition:transform .25s ease }
+.mp-video__play::after { content:""; position:absolute; left:22px; top:11px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff }
+.mp-video:hover .mp-video__thumb img { transform:scale(1.04) }
+.mp-video:hover .mp-video__play { transform:scale(1.1) }
+.mp-video__meta { margin-top:10px; color:#d8bd83; font-size:.85rem; font-weight:700 }
+.mp-video__title { margin-top:3px; font-weight:600; line-height:1.4 }
+.mp-videos__more { margin-top:28px; text-align:center }
+@media (max-width:700px) {
+  .mp-videos { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px }
+  .mp-video__play { width:44px; height:31px }
+  .mp-video__play::after { left:18px; top:8px; border-width:7px 0 7px 11px }
+  .mp-video__title { font-size:.92rem }
+}
+@media (prefers-reduced-motion:reduce) { .mp-video__thumb img, .mp-video__play { transition:none } }
 .mp-closing { text-align:center; padding:42px 20px 10px; color:rgba(255,255,255,.8); font-size:1.1rem; font-style:italic }
 .mp-fade { animation:mpFadeUp .8s ease both }
 @media (max-width:900px) {
@@ -56,10 +89,6 @@ a.mp-activity { display:block; color:inherit; text-decoration:none }
   .mp-hero__content { padding-top:59px; padding-bottom:52px }
   .mp-time-grid { grid-template-columns:1fr; gap:14px }
   .mp-time-card { padding:16px 14px }
-  .mp-time-grid--pairs { grid-template-columns:repeat(2,1fr); gap:10px }
-  .mp-time-grid--pairs .mp-time-card { padding:14px 10px }
-  .mp-time-grid--pairs .mp-time-card strong { font-size:1.45rem }
-  .mp-time-grid--pairs .mp-time-card span { font-size:.88rem; margin-top:4px }
   .mp-time-grid--times { grid-template-columns:repeat(3,1fr); gap:8px }
   .mp-time-grid--times .mp-time-card { padding:14px 4px }
   .mp-time-grid--times .mp-time-card strong { font-size:1.1rem }
