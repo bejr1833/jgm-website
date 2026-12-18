@@ -3,11 +3,7 @@
    Uses the existing Royal Night design system
 ========================================= */
 .connect-page { overflow:hidden }
-.connect-hero { padding:clamp(53px,11vw,92px)0 clamp(45px,8vw,67px); background:radial-gradient(ellipse at 80% 20%,rgba(127,155,234,.13),transparent 45%),var(--c-bg-hero); text-align:center }
-.connect-hero .container { max-width:850px }
-.connect-card .t-label, .connect-hero .t-label, .connect-intro .t-label { display:inline-block; margin-bottom:18px }
-.connect-hero .t-display { margin-bottom:20px }
-.connect-hero .t-lead { max-width:680px; margin:0 auto; color:var(--c-text-muted) }
+.connect-card .t-label, .connect-intro .t-label { display:inline-block; margin-bottom:18px }
 .connect-content { padding-top:clamp(45px,8vw,70px); padding-bottom:clamp(50px,9vw,78px) }
 .connect-intro { max-width:680px; margin:0 auto 41px; text-align:center }
 .connect-intro .t-h2 { margin-bottom:16px }
@@ -37,8 +33,6 @@
   .connect-intro { margin-bottom:34px }
 }
 @media (max-width:480px) {
-  .connect-hero { text-align:left }
-  .connect-hero .t-lead { margin-left:0 }
   .connect-card { padding:23px 19px }
 }
 #question-form button.form-submit.btn { color:#0b1d55!important; background-color:#e9eefb!important; border:1px solid #e9eefb!important; font-weight:700; opacity:1 }

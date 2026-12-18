@@ -33,9 +33,11 @@ button { font:inherit }
   @view-transition { navigation: none; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
-/* Headings and sub-headings use DM Sans on every page, like the homepage */
-body:not(.home) :is(h1, h2, h3, h4, h5, h6), body:not(.home) :is(h1, h2, h3, h4, h5, h6) * { font-family: var(--f-body) !important; font-weight: 600 !important; font-variant: normal !important; letter-spacing: -.02em !important; }
+/* Headings and sub-headings use DM Sans on every page, like the homepage (except .t-brand) */
+body:not(.home) :is(h1, h2, h3, h4, h5, h6):not(.t-brand), body:not(.home) :is(h1, h2, h3, h4, h5, h6):not(.t-brand) * { font-family: var(--f-body) !important; font-weight: 600 !important; font-variant: normal !important; letter-spacing: -.02em !important; }
 body:not(.home) h1 { letter-spacing: -.035em !important; }
+/* Opt-in brand serif for a heading, matching the homepage ministry cards */
+.t-brand { font-family: var(--f-brand); font-weight: 600; letter-spacing: .02em; }
 body:not(.home) .ra-pillar h3 { letter-spacing: .01em !important; }
 
 /* ---- Page-open animation: hero text rises in, one line after another ---- */

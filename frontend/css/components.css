@@ -125,7 +125,8 @@
 .directory-hero { padding:clamp(53px,11vw,101px)0 41px; background:radial-gradient(ellipse at 82% 0%,rgba(43,65,130,.32),transparent 45%),var(--c-bg) }
 .directory-hero h1 { color:#fff; margin:18px 0 20px }
 .directory-hero p { max-width:650px; color:var(--c-text-muted) }
-.directory-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding-bottom:var(--section-y) }
+.directory-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:20px; padding-bottom:calc(var(--section-y) + 48px) }
+.directory-grid > .directory-card:nth-child(even) { margin-top:48px }
 .directory-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--c-line-strong); border-radius:var(--radius-lg); background:linear-gradient(160deg,rgba(17,32,78,.94),rgba(7,15,43,.98)); text-decoration:none; box-shadow:var(--shadow-panel); transition:transform .3s var(--ease),border-color .3s var(--ease) }
 .directory-card:hover { transform:translateY(-6px); border-color:rgba(205,185,133,.65) }
 .directory-card__visual { min-height:216px; display:flex; align-items:flex-end; padding:22px; background:radial-gradient(ellipse at 72% 24%,rgba(132,151,210,.28),transparent 42%),linear-gradient(135deg,#172956,#08112e 72%) }
@@ -156,7 +157,8 @@
 }
 @media (max-width:600px) {
   .sub-header__inner { min-height:72px }
-  .directory-grid { grid-template-columns:1fr; gap:16px }
+  .directory-grid { grid-template-columns:1fr; gap:16px; padding-bottom:var(--section-y) }
+  .directory-grid > .directory-card:nth-child(even) { margin-top:0 }
   .directory-card__visual { min-height:176px }
   .directory-card__body { padding:22px }
   .detail-photo { min-height:184px }
@@ -297,8 +299,8 @@
 @media print { .social-rail, .to-top, .scroll-progress { display:none } }
 
 /* ---- Service-times ticker under the menu (homepage and Main Church) ------ */
-.ticker { display:flex; align-items:stretch; border-top:1px solid rgba(217,191,134,.28); background:rgba(5,11,34,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); font-size:13.5px; line-height:1 }
-.ticker__tag { flex:none; display:flex; align-items:center; padding:0 16px 0 max(16px, calc((100vw - var(--container)) / 2 + var(--gutter))); background:linear-gradient(90deg,#0a1640 70%,rgba(10,22,64,0)); color:var(--gold); font-weight:700; white-space:nowrap; position:relative; z-index:1 }
+.ticker { display:flex; align-items:stretch; border-top:1px solid rgba(217,191,134,.22); background:transparent; font-size:13.5px; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 12px rgba(0,0,0,.5) }
+.ticker__tag { flex:none; display:flex; align-items:center; padding:0 16px 0 max(16px, calc((100vw - var(--container)) / 2 + var(--gutter))); color:var(--gold); font-weight:700; white-space:nowrap; position:relative; z-index:1 }
 .ticker__track { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) }
 .ticker__move { display:flex; width:max-content; animation:ticker 48s linear infinite }
 .ticker:hover .ticker__move, .ticker:focus-within .ticker__move { animation-play-state:paused }
@@ -334,7 +336,7 @@
 
 /* ---- Footer: logo on the left; address, phone, email and icons stacked beside it ---- */
 .site-footer__inner { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-items:start; gap:14px clamp(20px,3vw,40px); max-width:var(--container); margin-inline:auto; padding:28px var(--gutter); font-size:15px; color:var(--c-label) }
-.site-footer__logo { grid-row:span 2 }
+.site-footer__logo { grid-row:span 2; align-self:center }
 .site-footer__contact { font-style:normal }
 .site-footer__contact ul { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:0; padding:0; list-style:none }
 .footer-contact { display:inline-flex; align-items:center; gap:10px; color:var(--c-text-soft); font-size:14px; line-height:1.45; text-decoration:none }

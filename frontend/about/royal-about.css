@@ -72,8 +72,8 @@
 /* Leader photos: taller box, aligned to the top so no head is cut */
 .ra-team .ra-person__photo { height:auto !important; max-height:none; aspect-ratio:4/5; object-position:center top }
 /* Mission & Vision: the mission steps climb to the vision at the summit */
-.ra-mstatement { max-width:860px; margin-top:34px; padding:26px 0 0; border-top:1px solid var(--ra-line) }
-.ra-mstatement h2 { margin:10px 0 12px; font:500 clamp(22px,2.6vw,32px)/1.3 var(--f-brand) }
+.ra-mstatement { max-width:860px }
+.ra-mstatement h2 { margin:10px 0 12px; color:#fff; font:500 clamp(22px,2.6vw,32px)/1.3 var(--f-brand) }
 .ra-mstatement p { max-width:700px; color:var(--ra-muted); font-size:15px; line-height:1.9 }
 .ra-climb { position:relative; margin-top:44px; padding-top:8px; border-bottom:2px solid rgba(217,191,134,.45) }
 .ra-climb__steps { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr); align-items:end; gap:0 12px; margin:0; padding:0; list-style:none }
@@ -92,12 +92,25 @@
 .ra-climb__peak { position:relative; height:262px; background:linear-gradient(180deg,#2a5bb5,#0f2a66 60%,#081633); clip-path:polygon(50% 0,100% 100%,0 100%) }
 .ra-climb__summit { position:relative }
 .ra-climb__flag { position:absolute; left:50%; bottom:256px; width:34px; height:40px; translate:-4px 0 }
+.ra-climb__riser::after { content:none }
 @media (max-width:900px) {
-  .ra-climb { border-bottom:0 }
-  .ra-climb__steps { display:flex; flex-direction:column-reverse; gap:12px }
-  .ra-climb__step { position:relative; padding-left:26px; border-left:3px solid #d9bf86; margin-left:calc(var(--rise) / 4) }
-  .ra-climb__step::before { content:""; position:absolute; left:-9px; top:20px; width:15px; height:15px; border-radius:50%; background:#d9bf86; box-shadow:0 0 0 4px rgba(217,191,134,.2) }
-  .ra-climb__card { padding:10px 0 }
-  .ra-climb__riser, .ra-climb__peak, .ra-climb__flag { display:none }
-  .ra-climb__card--vision { margin:0 0 6px; padding:20px }
+  .ra-climb { margin-top:30px; border-bottom:0 }
+  .ra-climb__steps { grid-template-columns:repeat(10,minmax(0,1fr)); grid-template-rows:auto 172px auto auto; gap:0 6px; padding-bottom:2px }
+  .ra-climb__step, .ra-climb__summit { display:contents }
+  .ra-climb__card--vision { grid-row:1; grid-column:1/-1; margin:0 0 18px; padding:18px }
+  .ra-climb__riser { grid-row:2; align-self:end; border-bottom:2px solid rgba(217,191,134,.45); height:calc(var(--rise) * .62); display:flex; align-items:flex-start; justify-content:center; padding-top:6px }
+  .ra-climb__riser::after { content:attr(data-word); color:#f3e2b8; font-size:11.5px; font-weight:700 }
+  .ra-climb__step:nth-child(1) .ra-climb__riser { grid-column:1/3 }
+  .ra-climb__step:nth-child(2) .ra-climb__riser { grid-column:3/5 }
+  .ra-climb__step:nth-child(3) .ra-climb__riser { grid-column:5/7 }
+  .ra-climb__step:nth-child(4) .ra-climb__riser { grid-column:7/9 }
+  .ra-climb__peak { grid-row:2; grid-column:9/11; align-self:end; height:140px }
+  .ra-climb__flag { position:static; grid-row:2; grid-column:9/11; align-self:start; justify-self:center; width:26px; height:32px; translate:3px 0 }
+  .ra-climb__step .ra-climb__card { align-self:stretch; margin-top:12px; padding:12px; border:1px solid var(--ra-line); border-radius:12px; background:rgba(255,255,255,.03) }
+  .ra-climb__step:nth-child(1) .ra-climb__card { grid-row:3; grid-column:1/6; margin-right:3px }
+  .ra-climb__step:nth-child(2) .ra-climb__card { grid-row:3; grid-column:6/11; margin-left:3px }
+  .ra-climb__step:nth-child(3) .ra-climb__card { grid-row:4; grid-column:1/6; margin-right:3px }
+  .ra-climb__step:nth-child(4) .ra-climb__card { grid-row:4; grid-column:6/11; margin-left:3px }
+  .ra-climb__card h3 { font-size:15px }
+  .ra-climb__card p { font-size:12.5px; line-height:1.55 }
 }
