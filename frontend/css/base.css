@@ -47,7 +47,6 @@ body:not(.home) .ra-pillar h3 { letter-spacing: .01em !important; }
   :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(2) { animation-delay:.12s }
   :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(3) { animation-delay:.24s }
   :is(.hero__content, .mp-hero__content, .branches-hero__inner, .directory-hero > .container, .connect-hero > .container, .detail-hero__copy, .programmes-hero > .container, .ch-hero__content, .programme-hero__inner, .ra-hero__inner, .ab-hero__content, .story-hero__content, .give-hero__inner) > :nth-child(n+4) { animation-delay:.36s }
-  .info-strip { animation:rise-in .9s .45s cubic-bezier(.2,.7,.2,1) both }
   .hero::after { animation:hero-zoom 9s cubic-bezier(.2,.7,.2,1) both }
   /* Mobile menu slides open; its links follow one by one */
   .nav.is-open { animation:menu-drop .35s cubic-bezier(.2,.7,.2,1) both }

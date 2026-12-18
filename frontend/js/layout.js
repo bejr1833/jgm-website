@@ -32,6 +32,18 @@
 
   const logo = (cls, w, h, lazy) => `<a class="${cls}" href="/" aria-label="Joshua Gummalla Ministries, home"><picture><source srcset="/assets/img/logo-jgm-dark.webp" type="image/webp"><img src="/assets/img/logo-jgm-dark.png" alt="Joshua Gummalla Ministries" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}></picture></a>`;
 
+  /* Service times as a slow news scroller under the menu (homepage and Main Church). */
+  const times = [
+    ['Sunday', '6:00 AM', 'First service', 'In person'],
+    ['Sunday', '8:00 AM', 'Second service', 'In person &amp; live'],
+    ['Sunday', '10:00 AM', 'Third service', 'In person'],
+    ['Sunday', '6:00 PM', 'Evening service', 'In person &amp; live'],
+    ['Mon – Sat', '5:00 AM', 'Prayer Warfare', 'Live on YouTube'],
+    ['Friday', '6:00 PM', 'Fasting prayer', 'Live on YouTube'],
+  ];
+  const tickItems = (hidden) => `<ul class="ticker__list"${hidden ? ' aria-hidden="true"' : ''}>${times.map(([d, t, n, w]) => `<li class="ticker__item"><b>${d} ${t}</b> ${n} <span>${w}</span></li>`).join('')}<li class="ticker__item"><b>Penuel Gospel Church</b> Himagiri Nagar, Gandhamguda, Hyderabad</li></ul>`;
+  const ticker = `<div class="ticker" role="region" aria-label="Service times"><span class="ticker__tag">Service times</span><div class="ticker__track"><div class="ticker__move">${tickItems(false)}${tickItems(true)}</div></div></div>`;
+
   const header = (type) => `<header class="${type}-header"><div class="${type}-header__inner">
 ${logo('site-header__logo', 189, 38)}
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
@@ -39,7 +51,7 @@ ${logo('site-header__logo', 189, 38)}
 ${menu.map((m) => (m[2] ? dropdown(m) : link(m))).join('\n')}
 </ul>${actions('nav__give')}</nav>
 <div class="site-header__actions">${actions('site-header__give')}</div>
-</div></header>`;
+</div>${me.hasAttribute('data-ticker') ? ticker : ''}</header>`;
 
   const ext = 'target="_blank" rel="noopener noreferrer"';
   const svg = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" width="20" height="20" aria-hidden="true" focusable="false">${d}</svg>`;
