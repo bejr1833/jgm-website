@@ -2,6 +2,22 @@
 (() => {
   'use strict';
 
+  // Copy buttons for the account number, IFSC code and UPI ID
+  const copyStatus = document.querySelector('.give-copy__status');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+        button.classList.add('is-done');
+        if (copyStatus) copyStatus.textContent = `Copied ${button.dataset.copy}`;
+        setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('is-done'); }, 2000);
+      } catch {
+        if (copyStatus) copyStatus.textContent = 'Please copy it by hand.';
+      }
+    });
+  });
+
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('site-nav');
 
