@@ -229,7 +229,7 @@
 .ministry-card { border-color:var(--gold-hair) }
 .ministry-card:hover { border-color:var(--gold-line) }
 .ministry-card__num { font-family:var(--f-brand); color:var(--gold) }
-.cta-card .t-h2, .ministry-card__name { font-family:var(--f-body); font-weight:700; letter-spacing:-.01em }
+.cta-card .t-h2, .ministry-card__name { font-family:var(--f-brand); letter-spacing:.02em }
 .cta-card { position:relative; border-color:var(--gold-hair); border-radius:4px; background:rgba(8,17,48,.6) }
 .cta-card--give { background:radial-gradient(ellipse at 85%0,rgba(217,191,134,.14),transparent 55%),linear-gradient(160deg,#10225e,#0a1440); border-color:var(--gold-line) }
 .cta-card .t-h2 { letter-spacing:.03em }
@@ -330,36 +330,24 @@
   .footer-nav li a { font-size:13px }
 }
 
-/* ---- Footer: logo on the left, contact details beside it, brand icons ---- */
-.site-footer__inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px clamp(20px,2.4vw,32px); max-width:var(--container); margin-inline:auto; padding:26px var(--gutter); font-size:15px; color:var(--c-label) }
+/* ---- Footer: logo on the left; address, phone, email and icons stacked beside it ---- */
+.site-footer__inner { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-items:start; gap:14px clamp(20px,3vw,40px); max-width:var(--container); margin-inline:auto; padding:28px var(--gutter); font-size:15px; color:var(--c-label) }
+.site-footer__logo { grid-row:span 2 }
 .site-footer__contact { font-style:normal }
-.site-footer__contact ul { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:0; padding:0; list-style:none }
-.footer-contact { display:inline-flex; align-items:center; gap:8px; color:var(--c-text-soft); font-size:13px; white-space:nowrap; line-height:1.45; text-decoration:none }
+.site-footer__contact ul { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:0; padding:0; list-style:none }
+.footer-contact { display:inline-flex; align-items:center; gap:10px; color:var(--c-text-soft); font-size:14px; line-height:1.45; text-decoration:none }
 .footer-contact:hover { color:#fff }
-.footer-contact__icon { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--gold-fill); color:#0a1336; box-shadow:0 8px 20px -10px rgba(217,191,134,.8); transition:transform .25s var(--ease) }
+.footer-contact__icon { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--gold-fill); color:#0a1336; box-shadow:0 8px 20px -10px rgba(217,191,134,.8); transition:transform .25s var(--ease) }
 .footer-contact__icon svg { width:14px; height:14px }
 .footer-contact:hover .footer-contact__icon { transform:scale(1.08) }
-.social { justify-self:end; display:flex; gap:10px; margin:0; padding:0; list-style:none }
+.social { grid-column:2; display:flex; gap:12px; margin:4px 0 0; padding:0; list-style:none }
 .social__link { display:block; line-height:0; text-decoration:none; transition:transform .25s var(--ease) }
 .social__link svg { width:24px; height:24px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)) }
 .social__link:hover, .social__link:focus-visible { transform:translateY(-3px) scale(1.08) }
-@media (min-width:901px) and (max-width:1279px) {
-  .site-footer__contact ul { flex-wrap:wrap }
-  .footer-contact { white-space:normal }
-}
-@media (min-width:1280px) {
-  .site-footer__contact ul { flex-wrap:nowrap }
-  .site-footer__logo img { height:30px }
-}
 @media (max-width:900px) {
-  .site-footer__inner { grid-template-columns:auto minmax(0,1fr); align-items:start; gap:18px }
-  .site-footer__logo { grid-row:span 2 }
-  .social { grid-column:2; justify-self:start }
+  .site-footer__inner { gap:14px 18px }
   .site-footer__logo img { width:104px; height:auto }
-  .site-footer__contact ul { flex-direction:column; align-items:flex-start; gap:10px }
-  .footer-contact { gap:9px; font-size:13.5px; white-space:normal }
-  .footer-contact__icon { width:30px; height:30px }
-  .footer-contact__icon svg { width:14px; height:14px }
+  .footer-contact { font-size:13.5px }
   .site-footer__legal { padding-bottom:84px }
 }
 
