@@ -34,10 +34,10 @@
   <!-- Styles -->
   <link rel="stylesheet" href="/css/tokens.css?v=2">
   <link rel="stylesheet" href="/css/base.css?v=5">
-  <link rel="stylesheet" href="/css/components.css?v=20">
-  <link rel="stylesheet" href="/css/tv-programmes.css?v=4">
+  <link rel="stylesheet" href="/css/components.css?v=21">
+  <link rel="stylesheet" href="/css/tv-programmes.css?v=6">
   <link rel="stylesheet" href="/css/live.css?v=7">
-<link rel="stylesheet" href="/css/home.css?v=9">
+<link rel="stylesheet" href="/css/home.css?v=10">
 
   <!-- Preload the hero images -->
   <link rel="preload" as="image" href="/assets/img/hero-ministry-mobile.webp?v=20261207-2" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
@@ -79,7 +79,7 @@
 
   <!-- HERO -->
   <section class="hero" aria-label="Welcome">
-    <script src="/js/layout.js?v=8" data-header="site"></script>
+    <script src="/js/layout.js?v=9" data-header="site"></script>
 
     <div class="hero__content" id="main">
 
@@ -271,92 +271,37 @@
 
   <hr class="panel-divider" aria-hidden="true">
 
-  <!-- PROGRAMMES -->
-  <section class="container section programmes glass-panel" aria-labelledby="programmes-title">
-    <div class="programmes__intro">
-      <span class="t-label" style="color: var(--c-label)">Gather &middot; Pray &middot; Grow</span>
-      <h2 class="t-h2" id="programmes-title">Weekly Gatherings</h2>
-      <p>Worship, prayer and fellowship for every age.</p>
-    </div>
-
-    <ul class="programmes__list">
-      <li class="programme"><span class="t-h4 programme__name">Sunday Service</span><span class="programme__when">Sun &middot; 6, 8, 10 AM &middot; 6 PM</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Fasting Prayer</span><span class="programme__when">Fri &middot; 6 PM</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Prayer Cell</span><span class="programme__when">24/7 &middot; Always open</span></li>
-      <li class="programme"><span class="t-h4 programme__name">PLUG Youth</span><span class="programme__when">Wed &middot; 6 PM</span></li>
-      <li class="programme"><span class="t-h4 programme__name">Penuel Kids Church</span><span class="programme__when">Sun &middot; 8, 10 AM &middot; 6 PM</span></li>
-    </ul>
-  </section>
-
-  <hr class="panel-divider" aria-hidden="true">
-
   <!-- JGM TELEVISION PROGRAMMES -->
   <section class="tv-programmes glass-panel" id="tv-programmes" aria-labelledby="tv-programmes-title">
     <div class="container tv-programmes__inner">
-
       <div class="tv-programmes__intro">
-        <span class="t-label">JGM TELEVISION MINISTRY</span>
+        <span class="t-label">JGM Television Ministry</span>
         <h2 class="t-h2" id="tv-programmes-title">Prema Purnudu</h2>
         <p>Our Telugu programme brings the love of God and the message of the Bible into homes.</p>
       </div>
-
-      <div class="tv-programmes__feature">
-        <div class="tv-programmes__art">
-          <img
-            src="/assets/img/tv/prema-purnudu-programme-art.webp"
-            alt="Prema Purnudu television programme by Joshua Gummalla Ministries"
-            width="1600"
-            height="900"
-            loading="lazy"
-            decoding="async">
-        </div>
-
-        <div class="tv-programmes__details">
-          <span class="tv-programmes__eyebrow">WATCH ON TELEVISION</span>
-
-          <div class="tv-programmes__channels">
-
-            <article class="tv-channel">
-              <div class="tv-channel__logo tv-channel__logo--aaradhana">
-                <img
-                  src="/assets/img/tv/aaradhana-tv-logo.webp"
-                  alt="Aaradhana TV logo"
-                  width="554"
-                  height="554"
-                  loading="lazy">
-              </div>
-              <div class="tv-channel__info">
-                <h4>Aaradhana TV</h4>
-                <span class="tv-channel__frequency">EVERY MONDAY</span>
-                <p class="tv-channel__time">7:00 PM <span>IST</span></p>
-              </div>
-            </article>
-
-            <article class="tv-channel">
-              <div class="tv-channel__logo tv-channel__logo--olieva">
-                <img
-                  src="/assets/img/tv/olieva-tv-logo.webp"
-                  alt="OLEVA TV logo"
-                  width="1116"
-                  height="352"
-                  loading="lazy">
-              </div>
-              <div class="tv-channel__info">
-                <h4>OLEVA TV</h4>
-                <span class="tv-channel__frequency">EVERY DAY</span>
-                <div class="tv-channel__times">
-                  <span>6:30 AM</span>
-                  <span>1:30 PM</span>
-                  <span>7:30 PM</span>
-                </div>
-                <span class="tv-channel__timezone">All times IST</span>
-              </div>
-            </article>
-
-          </div>
-        </div>
+      <div class="tv-programmes__art">
+        <img src="/assets/img/tv/prema-purnudu-logo.webp" alt="Prema Purnudu, a television programme by Joshua Gummalla Ministries" width="988" height="484" loading="lazy" decoding="async">
       </div>
-
+      <p class="tv-programmes__eyebrow">Watch on television</p>
+      <div class="tv-programmes__channels">
+        <article class="tv-channel">
+          <div class="tv-channel__logo"><img src="/assets/img/tv/aaradhana-tv-logo.webp" alt="Aaradhana TV logo" width="554" height="554" loading="lazy"></div>
+          <div class="tv-channel__info">
+            <h3 class="tv-channel__name">Aaradhana TV</h3>
+            <span class="tv-channel__frequency">Every Monday</span>
+            <div class="tv-channel__times"><span>7:00 PM</span></div>
+          </div>
+        </article>
+        <article class="tv-channel">
+          <div class="tv-channel__logo tv-channel__logo--wide"><img src="/assets/img/tv/olieva-tv-logo.webp" alt="OLEVA TV logo" width="1116" height="352" loading="lazy"></div>
+          <div class="tv-channel__info">
+            <h3 class="tv-channel__name">OLEVA TV</h3>
+            <span class="tv-channel__frequency">Every day</span>
+            <div class="tv-channel__times"><span>6:30 AM</span><span>1:30 PM</span><span>7:30 PM</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="tv-programmes__note">All times IST</p>
     </div>
   </section>
 
@@ -385,6 +330,6 @@
   </section>
 
   <!-- FOOTER -->
-  <script src="/js/layout.js?v=8" data-part="footer"></script>
+  <script src="/js/layout.js?v=9" data-part="footer"></script>
 </body>
 </html>

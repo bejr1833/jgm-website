@@ -23,8 +23,6 @@ body.home::before {
 /* Sections keep only the backdrop behind them */
 .home .stats,
 .home .tv-programmes { background: none; border: 0; }
-.home .tv-programmes::before,
-.home .tv-programmes::after { display: none; }
 
 /* ---- Glass panels -------------------------------------------------------- */
 .home .glass-panel {
@@ -42,10 +40,8 @@ body.home::before {
 }
 .home .glass-panel > .container { max-width: none; padding-inline: 0; }
 .home .glass-panel.section,
-.home .glass-panel.live-section,
-.home .glass-panel.tv-programmes { padding-block: clamp(20px, 3vw, 28px); }
+.home .glass-panel.live-section { padding-block: clamp(20px, 3vw, 28px); }
 .home .glass-panel.stats { padding-block: 0; overflow: hidden; }
-.home .programmes { gap: clamp(28px, 5vw, 45px); }
 
 /* Give and Connect stay two separate floating cards */
 .home .cta-pair { padding-block: clamp(10px, 1.8vw, 16px); }
@@ -58,11 +54,9 @@ body.home::before {
 .home .site-footer { background: rgba(3,7,24,.72); }
 
 /* ---- Hover: lift and glow (mouse and trackpad only) ---------------------- */
-.home .programme,
 .home .stat,
 .home .update-card,
-.home .notice-card,
-.home .tv-channel { transition: transform .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.home .notice-card { transition: transform .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
 
 @media (hover: hover) and (pointer: fine) {
   .home .glass-panel:hover,
@@ -71,8 +65,6 @@ body.home::before {
     border-color: var(--gold-line);
     box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 44px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(217,191,134,.08);
   }
-  .home .programme:hover { transform: translateX(6px); }
-  .home .programme:hover .programme__when { border-color: var(--gold); background: rgba(217,191,134,.14); }
   .home .stat:hover { transform: translateY(-4px); background-color: rgba(217,191,134,.05); }
   .home .update-card:hover,
   .home .notice-card:hover { transform: translateY(-4px); border-color: var(--gold-line); }
@@ -83,7 +75,6 @@ body.home::before {
 @media (hover: none) {
   .home .ministry-card:active,
   .home .cta-card:active,
-  .home .tv-channel:active,
   .home .update-card:active { transform: scale(.98); }
 }
 
@@ -128,10 +119,6 @@ body.home::before {
 .home .mv .t-h2 { margin: 8px 0 12px; }
 .home .mv__list li { padding: 14px 16px; gap: 4px; }
 .home .updates__head { margin-bottom: 20px; }
-.home .programme { padding: 14px 0; }
-.home .tv-programmes__intro { margin-bottom: 24px; }
-.home .tv-programmes__channels { margin-top: 16px; gap: 10px; }
-.home .tv-channel { padding: 12px; }
 .home .stat { padding: 24px 12px; }
 .home .cta-card { padding: clamp(22px, 3vw, 30px); }
 .home .cta-card .t-h2 { margin-bottom: 8px; }
@@ -143,11 +130,9 @@ body.home::before {
 /* ---- Smaller boxes on phones --------------------------------------------- */
 @media (max-width: 600px) {
   .home .live { gap: 18px; }
-  .home .live__info .t-h2, .home .ministries .t-h2, .home .mv .t-h2, .home .updates .t-h2, .home .programmes .t-h2 { font-size: 26px; }
+  .home .live__info .t-h2, .home .ministries .t-h2, .home .mv .t-h2, .home .updates .t-h2, .home .tv-programmes .t-h2 { font-size: 26px; }
   .home .mv__list li { padding: 12px 14px; }
   .home .stat { padding: 16px 8px; }
-  .home .tv-channel__logo { width: 72px; height: 64px; }
-  .home .tv-channel { grid-template-columns: 72px minmax(0,1fr); }
 }
 @media (max-width: 420px) {
   .home .mv__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
