@@ -9,7 +9,8 @@
 .give-title { margin-top:22px; color:#fff; font-size:clamp(42px,7vw,78px); line-height:1.04; letter-spacing:-.045em; font-weight:600 }
 .give-title span { color:#afc0f5; font-family:var(--f-brand); font-size:.72em; letter-spacing:-.025em }
 .give-lead { max-width:640px; margin-top:24px; color:var(--c-text-muted); font-size:clamp(17px,2vw,20px); line-height:1.7 }
-.give-hero .btn { margin-top:32px; gap:14px }
+.give-hero__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px }
+.give-hero .btn { gap:14px }
 .give-content { display:grid; grid-template-columns:minmax(0,.9fr) minmax(380px,1.1fr); gap:clamp(36px,7vw,70px); padding-block:clamp(48px,9vw,78px); align-items:start }
 .give-intro { padding-top:12px }
 .give-intro h2 { margin-top:18px; color:#fff; max-width:520px }
