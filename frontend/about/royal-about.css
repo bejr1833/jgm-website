@@ -89,3 +89,4 @@
 }
 /* Leader photos: taller box, aligned to the top so no head is cut */
 .ra-team .ra-person__photo { height:auto !important; max-height:none; aspect-ratio:4/5; object-position:center top }
+.ra-mission .ra-feature:first-of-type h2 { font-size:clamp(22px,2.6vw,32px); line-height:1.3 }

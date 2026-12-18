@@ -34,10 +34,10 @@
   <!-- Styles -->
   <link rel="stylesheet" href="/css/tokens.css?v=2">
   <link rel="stylesheet" href="/css/base.css?v=5">
-  <link rel="stylesheet" href="/css/components.css?v=15">
+  <link rel="stylesheet" href="/css/components.css?v=20">
   <link rel="stylesheet" href="/css/tv-programmes.css?v=4">
   <link rel="stylesheet" href="/css/live.css?v=7">
-<link rel="stylesheet" href="/css/home.css?v=6">
+<link rel="stylesheet" href="/css/home.css?v=8">
 
   <!-- Preload the hero images -->
   <link rel="preload" as="image" href="/assets/img/hero-ministry-mobile.webp?v=20261207-2" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
@@ -71,7 +71,7 @@
 
   <script src="/js/config.js?v=2" defer></script>
   <script src="/js/main.js?v=11" defer></script>
-  <script src="/js/updates.js?v=2" defer></script>
+  <script src="/js/updates.js?v=3" defer></script>
 </head>
 
 <body class="home">
@@ -79,7 +79,7 @@
 
   <!-- HERO -->
   <section class="hero" aria-label="Welcome">
-    <script src="/js/layout.js?v=5" data-header="site"></script>
+    <script src="/js/layout.js?v=8" data-header="site"></script>
 
     <div class="hero__content" id="main">
 
@@ -184,7 +184,7 @@
 
         <div class="live__actions">
           <a class="btn btn--light" href="#" data-live-youtube target="_blank" rel="noopener noreferrer" hidden>Open in YouTube</a>
-          <a class="btn btn--outline" href="#" data-live-subscribe target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a>
+          <a class="btn btn--yt" href="#" data-live-subscribe target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a>
         </div>
       </div>
     </div>
@@ -200,26 +200,23 @@
     <ul class="ministries__grid">
       <li>
         <a class="ministry-card" href="/ministries/main/">
-          <span class="t-stat ministry-card__num">01</span>
           <span class="t-h3 ministry-card__name">Main Church</span>
           <span class="ministry-card__line">Penuel Gospel Church</span>
-          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
+          <span class="ministry-card__more">Visit more <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
       <li>
         <a class="ministry-card" href="/ministries/youth/">
-          <span class="t-stat ministry-card__num">02</span>
           <span class="t-h3 ministry-card__name">PLUG Youth Ministry</span>
           <span class="ministry-card__line">Raising the next generation for Jesus.</span>
-          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
+          <span class="ministry-card__more">Visit more <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
       <li>
         <a class="ministry-card" href="/ministries/children/">
-          <span class="t-stat ministry-card__num">03</span>
           <span class="t-h3 ministry-card__name">Penuel Kids Church</span>
           <span class="ministry-card__line">A happy, safe place where children learn to know and love Jesus.</span>
-          <span class="ministry-card__more">Explore ministry <span aria-hidden="true">&#8599;</span></span>
+          <span class="ministry-card__more">Visit more <span aria-hidden="true">&#8599;</span></span>
         </a>
       </li>
     </ul>
@@ -231,8 +228,8 @@
   <section class="container section mv glass-panel" aria-labelledby="mv-title">
     <div class="mv__mission">
       <span class="t-label">Our mission</span>
-      <h2 class="t-h2" id="mv-title">To share the love and truth of Jesus Christ.</h2>
-      <p>We want every person to hear the good news, grow in faith and serve others with love.</p>
+      <h2 class="t-h2 mv__statement" id="mv-title">Reaching the lost, rescuing the broken, reviving lives, and releasing generations to fulfil God&rsquo;s purpose and advance His Kingdom.</h2>
+      <p>Welcome to Joshua Gummalla Ministries, the ministry of Penuel Gospel Church, Hyderabad.</p>
       <a class="text-link" href="/about/mission-vision/">More about our mission <span aria-hidden="true">&#8599;</span></a>
     </div>
     <div class="mv__vision">
@@ -388,6 +385,6 @@
   </section>
 
   <!-- FOOTER -->
-  <script src="/js/layout.js?v=5" data-part="footer"></script>
+  <script src="/js/layout.js?v=8" data-part="footer"></script>
 </body>
 </html>
