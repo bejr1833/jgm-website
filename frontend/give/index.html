@@ -13,11 +13,11 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&family=Noto+Serif+Telugu:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&family=Noto+Serif+Telugu:wght@700&family=Bebas+Neue&family=Dancing+Script:wght@700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css?v=2">
   <link rel="stylesheet" href="/css/base.css?v=5">
   <link rel="stylesheet" href="/css/components.css?v=20">
-  <link rel="stylesheet" href="/css/give.css?v=5">
+  <link rel="stylesheet" href="/css/give.css?v=6">
   <script src="/js/config.js?v=1" defer></script>
   <script src="/js/give.js?v=3" defer></script>
   <meta property="og:type" content="website">
@@ -48,26 +48,32 @@
     </section>
 
     <section class="container give-offering" id="offering" aria-labelledby="offering-title">
-      <div class="give-card">
-        <div class="give-card__main">
-          <p class="give-card__verse">God loves a cheerful giver <cite>2 Corinthians 9:7</cite></p>
-          <h2 class="give-card__title" id="offering-title">Give your offerings online</h2>
-          <p class="give-card__te" lang="te">కానుకలు</p>
-          <dl class="give-bank">
-            <div class="give-bank__wide"><dt>Account name</dt><dd>JOSHUA GUMMALLA MINISTRIES</dd></div>
-            <div><dt>Bank</dt><dd>Bank of Baroda</dd></div>
-            <div><dt>A/C number</dt><dd><span>80980200000235</span><button class="give-copy" type="button" data-copy="80980200000235" aria-label="Copy account number">Copy</button></dd></div>
-            <div><dt>IFSC code</dt><dd><span>BARB0VJBUND</span><button class="give-copy" type="button" data-copy="BARB0VJBUND" aria-label="Copy IFSC code">Copy</button></dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+919849855760">+91 98498 55760</a></dd></div>
-          </dl>
+      <div class="give-poster">
+        <div class="give-poster__main">
+          <p class="give-poster__verse">God loves a cheerful giver<cite>2 Corinthians 9:7</cite></p>
+          <h2 class="give-poster__title" id="offering-title"><span class="give-poster__give">Give your</span><span class="give-poster__script">Offerings Online</span></h2>
+          <p class="give-poster__te" lang="te">కానుకలు</p>
+          <a class="give-poster__phone" href="tel:+919849855760">+91 98498 55760</a>
+          <div class="give-poster__bank">
+            <p class="give-poster__bankname">Bank of Baroda</p>
+            <dl>
+              <div><dt>Name</dt><dd>Joshua Gummalla Ministries</dd></div>
+              <div><dt>A/c No</dt><dd><span>80980200000235</span><button class="give-copy" type="button" data-copy="80980200000235" aria-label="Copy account number">Copy</button></dd></div>
+              <div><dt>IFSC</dt><dd><span>BARB0VJBUND</span><button class="give-copy" type="button" data-copy="BARB0VJBUND" aria-label="Copy IFSC code">Copy</button></dd></div>
+            </dl>
+          </div>
         </div>
-        <div class="give-card__upi">
-          <p class="give-card__scan">Scan to pay</p>
-          <p class="give-card__apps">GPay &middot; PhonePe &middot; Paytm &middot; BHIM &middot; any UPI app</p>
-          <img class="give-card__qr" src="/assets/img/give-upi-qr.webp" width="650" height="650" alt="UPI QR code for Joshua Gummalla Ministries, UPI ID joshu98498235@barodampay" decoding="async">
-          <p class="give-card__merchant">JOSHUA GUMMALLA MINISTRIES</p>
-          <p class="give-card__vpa"><span>joshu98498235@barodampay</span><button class="give-copy" type="button" data-copy="joshu98498235@barodampay" aria-label="Copy UPI ID">Copy</button></p>
+        <div class="give-poster__upi">
+          <p class="give-poster__brand">BHIM Baroda Pay</p>
+          <p class="give-poster__scan">Scan to pay</p>
+          <p class="give-poster__with">With any BHIM UPI app</p>
+          <img class="give-poster__qr" src="/assets/img/give-upi-qr.webp" width="650" height="650" alt="UPI QR code for Joshua Gummalla Ministries, UPI ID joshu98498235@barodampay" decoding="async">
+          <p class="give-poster__merchant"><span>Merchant name:</span> JOSHUA GUMMALLA MINISTRIES</p>
+          <p class="give-poster__vpa"><span>UPI ID: joshu98498235@barodampay</span><button class="give-copy" type="button" data-copy="joshu98498235@barodampay" aria-label="Copy UPI ID">Copy</button></p>
           <p class="give-copy__status" role="status" aria-live="polite"></p>
+          <ul class="give-poster__apps" aria-label="Works with">
+            <li class="give-poster__upi-mark">UPI</li><li>GPay</li><li>PhonePe</li><li>Paytm</li><li>BHIM</li><li>BharatPe</li>
+          </ul>
         </div>
       </div>
     </section>
