@@ -9,7 +9,7 @@
 .live__player iframe { border:0 }
 .live__placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center }
 .live__placeholder[hidden] { display:none }
-.live__badge { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:var(--radius-pill); border:1px solid rgba(140,160,230,.35); background:rgba(5,11,34,.6); color:var(--c-pill-text); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase }
+.live__badge { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:var(--radius-pill); border:1px solid rgba(140,160,230,.35); background:rgba(5,11,34,.6); color:var(--c-pill-text); font-size:13px; font-weight:700; letter-spacing:.01em; }
 .live__badge.is-live { border-color:rgba(255,90,110,.6); color:#ffd6dc }
 .live__headline { margin:6px 0 0; color:#fff; font-size:clamp(20px,2.2vw,28px); font-weight:600 }
 .live__countdown { margin:0; font-size:16px; font-variant-numeric:tabular-nums }
@@ -28,7 +28,7 @@
 .update-card__play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:50%; background:rgba(5,11,34,.72); border:1.5px solid rgba(255,255,255,.7); display:grid; place-items:center }
 .update-card__play::before { content:""; margin-left:4px; border-style:solid; border-width:10px 0 10px 16px; border-color:transparent transparent transparent #fff }
 .update-card__body { display:flex; flex-direction:column; gap:8px; flex:1; padding:22px 24px 26px }
-.update-card__meta { color:var(--c-label); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+.update-card__meta { color:var(--c-label); font-size:13px; font-weight:700; letter-spacing:.01em; }
 .update-card__meta .is-pinned { color:#d9c38d }
 .update-card__title { margin:0; color:#fff }
 .update-card__summary { margin:0; color:var(--c-text-muted); font-size:15px }
@@ -43,7 +43,7 @@
 .event-card { display:grid; grid-template-columns:112px minmax(0,1fr); gap:24px; padding:26px 28px; border:1px solid var(--c-line-strong); border-radius:var(--radius-md); background:var(--c-bg-card); box-shadow:var(--shadow-panel) }
 .event-card__date { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 8px; border-radius:var(--radius-sm); border:1px solid rgba(205,185,133,.38); color:#d9c38d; text-align:center }
 .event-card__day { font-size:38px; font-weight:700; line-height:1; color:#fff }
-.event-card__month { margin-top:4px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase }
+.event-card__month { margin-top:4px; font-size:13px; font-weight:700; letter-spacing:.01em; }
 .event-card__title { margin:0 0 6px; color:#fff }
 .event-card__when { margin:0 0 10px; color:var(--c-label); font-size:14px; font-weight:600 }
 .event-card__desc { margin:0; color:var(--c-text-muted); white-space:pre-line }

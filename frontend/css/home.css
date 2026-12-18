@@ -94,7 +94,7 @@ body.home::before {
 .home .mv p { color: var(--c-text-muted); }
 .home .mv__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
 .home .mv__list li { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--gold-hair); border-radius: 16px; background: rgba(255,255,255,.03); transition: transform .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease); }
-.home .mv__list strong { color: var(--gold); font-family: var(--f-brand); font-size: 20px; letter-spacing: .04em; }
+.home .mv__list strong { color: var(--gold); font-family: var(--f-body); font-size: 19px; font-weight: 700; letter-spacing: -.005em; }
 .home .mv__list span { color: var(--c-text-soft); font-size: 15px; line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) {
   .home .mv__list li:hover { transform: translateY(-4px); border-color: var(--gold-line); background-color: rgba(217,191,134,.06); }
@@ -162,7 +162,7 @@ body.home::before {
 
 /* ---- Mission statement --------------------------------------------------- */
 .home .mv .t-h2.mv__statement { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.35; letter-spacing: -.01em; }
-.home .mv__list strong em { font-family: var(--f-body); font-size: .62em; font-style: normal; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-text-soft); }
+.home .mv__list strong em { font-family: var(--f-body); font-size: .62em; font-style: normal; font-weight: 600; letter-spacing: .01em; color: var(--c-text-soft); }
 
 /* ---- Highlights & Updates: compact, with an auto-scrolling row ----------- */
 .home .updates { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 48px); align-items: start; }

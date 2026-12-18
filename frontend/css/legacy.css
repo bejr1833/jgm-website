@@ -2,7 +2,7 @@
 .programme-page { background:#070f33; color:#f8f7f4; overflow-x:clip }
 .programme-hero { position:relative; isolation:isolate; min-height:clamp(464px,72vw,656px); display:flex; align-items:flex-end; background:linear-gradient(0deg,rgba(5,11,35,.96)0,rgba(5,11,35,.62) 25%,rgba(5,11,35,.08) 72%),linear-gradient(90deg,rgba(5,11,35,.28),transparent 75%),url(/assets/img/legacy-hero.webp)center 43%/cover no-repeat; border-bottom:1px solid rgba(220,197,148,.3) }
 .programme-hero__inner { width:100%; padding-block:70px 53px }
-.programme-kicker, .section-kicker { color:#d8bd86; letter-spacing:.2em; text-transform:uppercase; font-size:.76rem; font-weight:700 }
+.programme-kicker, .section-kicker { color:#d8bd86; font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .programme-hero h1 { font:700 clamp(3.3rem,9vw,7rem) Cinzel,Georgia,serif; color:#fff; margin:22px 0; font-size:clamp(3.5rem,9vw,7.5rem); letter-spacing:.06em; text-shadow:0 4px 30px rgba(0,0,0,.45) }
 .programme-hero__tagline { font:500 clamp(1.25rem,2.5vw,2rem) var(--f-body); color:#e6d4ad; max-width:720px; line-height:1.5 }
 .programme-hero__intro { max-width:680px; color:#d0d4e1; line-height:1.9 }
@@ -12,7 +12,7 @@
 .programme-two-col { display:grid; grid-template-columns:1.05fr .95fr; gap:47px; align-items:center }
 .programme-stat { border:1px solid rgba(220,197,148,.3); padding:30px; background:linear-gradient(145deg,#14204a,#0b1437); text-align:center }
 .programme-stat strong { display:block; font:700 clamp(3rem,7vw,5rem) Cinzel,Georgia,serif; color:#e0c58e }
-.programme-stat span { color:#d1d4df; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem }
+.programme-stat span { color:#d1d4df; letter-spacing:.01em; font-size:.8rem }
 .programme-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:24px }
 .programme-step { min-width:0; padding:14px 12px; border:1px solid rgba(220,197,148,.22); background:#101b40 }
 .programme-step b { color:#dfc58f; display:block; margin-bottom:6px; font-size:.78rem; letter-spacing:.08em }

@@ -12,7 +12,7 @@
 .mp-hero__content { padding-top:70px; padding-bottom:70px; max-width:760px; animation:mpFadeUp .8s ease both }
 .mp-hero h1 { color:#fff; font-family:"Cinzel",serif; font-size:clamp(2.5rem,6vw,5rem); line-height:1.12; margin:22px 0 }
 .mp-hero__tagline { color:#f2e7cf; font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.65; max-width:600px }
-.mp-eyebrow { display:inline-block; color:#d8bd83; font-size:.76rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase }
+.mp-eyebrow { display:inline-block; color:#d8bd83; font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .mp-section { padding-top:clamp(46px,8vw,74px); padding-bottom:clamp(46px,8vw,74px) }
 .mp-heading, .mp-scripture blockquote { color:#f1dfb8; font-family:"Cinzel",serif; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.25; margin:14px 0 22px }
 .mp-copy { color:rgba(255,255,255,.82); font-size:1.04rem; line-height:1.9 }

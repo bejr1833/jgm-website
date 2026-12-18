@@ -15,7 +15,7 @@ button { font:inherit }
 .t-h4, .t-stat { font-size:var(--fs-h4); line-height:1.2; letter-spacing:-.015em }
 .t-stat { font-size:var(--fs-stat); line-height:1; letter-spacing:-.04em }
 .t-lead { font-size:var(--fs-lead); line-height:1.6 }
-.t-label { font-size:var(--fs-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+.t-label { font-size:15px; font-weight:600; letter-spacing:.01em; line-height:1.4 }
 .container { width:100%; max-width:var(--container); margin-inline:auto; padding-inline:var(--gutter) }
 .section { padding-block:var(--section-y) }
 .skip-link { position:absolute; left:16px; top:-60px; z-index:100; padding:10px 18px; border-radius:var(--radius-pill); background:var(--c-btn-light); color:var(--c-btn-ink); font-weight:700; text-decoration:none; transition:top .2s var(--ease) }
@@ -36,7 +36,7 @@ button { font:inherit }
 /* Headings and sub-headings use DM Sans on every page, like the homepage */
 body:not(.home) :is(h1, h2, h3, h4, h5, h6), body:not(.home) :is(h1, h2, h3, h4, h5, h6) * { font-family: var(--f-body) !important; font-weight: 600 !important; font-variant: normal !important; letter-spacing: -.02em !important; }
 body:not(.home) h1 { letter-spacing: -.035em !important; }
-body:not(.home) .ra-pillar h3 { letter-spacing: .12em !important; }
+body:not(.home) .ra-pillar h3 { letter-spacing: .01em !important; }
 
 /* ---- Page-open animation: hero text rises in, one line after another ---- */
 @keyframes rise-in { from { opacity:0; translate:0 22px } to { opacity:1; translate:none } }
