@@ -3,7 +3,7 @@
 .ch-hero { position:relative; min-height:552px; display:flex; flex-direction:column; justify-content:space-between; overflow:visible; background:radial-gradient(ellipse at 50% 55%,rgba(40,65,139,.28),transparent 52%),radial-gradient(ellipse at 85% 12%,rgba(68,88,155,.16),transparent 38%),linear-gradient(135deg,#070f33 0,#050b22 65%,#0b1d55 100%); border-bottom:1px solid var(--c-line) }
 .ch-hero::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.16; background-image:linear-gradient(rgba(175,192,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(175,192,245,.08) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(to bottom,#000,transparent 85%) }
 .ch-hero__content { position:relative; z-index:2; width:min(100% - 40px,1160px); margin:auto; padding:70px 0 88px; text-align:center }
-.ch-eyebrow, .ch-label { display:inline-block; color:var(--c-label); font-size:11px; font-weight:700; letter-spacing:.2em; line-height:1.7; text-transform:uppercase }
+.ch-eyebrow, .ch-label { display:inline-block; color:var(--c-label); font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .ch-hero h1 { margin:24px 0 10px; color:#fff; font-family:var(--f-brand); font-size:clamp(54px,10vw,112px); font-weight:700; letter-spacing:.075em; line-height:1.08; text-shadow:0 8px 45px rgba(0,0,0,.32) }
 .ch-hero h1 span { color:#afc0f5 }
 .ch-hero__tagline { color:#dce4fa; font-size:clamp(17px,2.5vw,25px); font-weight:500; letter-spacing:.035em; margin:20px 0 }
@@ -35,7 +35,7 @@
 .ch-purpose-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
 .ch-purpose-card { position:relative; min-height:208px; padding:clamp(26px,4vw,36px); overflow:hidden; border:1px solid var(--c-line-strong); border-radius:var(--radius-md); background:radial-gradient(ellipse at 100%0,rgba(75,100,177,.2),transparent 52%),linear-gradient(145deg,#0c1f5a,#08143b); box-shadow:var(--shadow-panel) }
 .ch-purpose-card::after { content:""; position:absolute; right:-28px; bottom:-65px; width:170px; height:170px; border:1px solid rgba(175,192,245,.12); border-radius:50%; box-shadow:0 0 0 20px rgba(175,192,245,.025),0 0 0 42px rgba(175,192,245,.02) }
-.ch-number { color:#8c9fd6; font-size:11px; font-weight:700; letter-spacing:.16em }
+.ch-number { color:#8c9fd6; font-size:14px; font-weight:600; letter-spacing:.01em }
 .ch-purpose-card h3 { margin:28px 0 14px; color:#fff; font-size:var(--fs-h3); line-height:1.25 }
 .ch-purpose-card p { max-width:500px; margin:0; color:var(--c-text-muted); line-height:1.85 }
 .ch-journey { background:radial-gradient(ellipse at 90% 10%,rgba(30,53,116,.22),transparent 40%),var(--c-bg) }
@@ -43,14 +43,13 @@
 .ch-journey-top .ch-section-heading { margin:0 }
 .ch-stat { flex:none; padding:8px 0 8px 25px; border-left:1px solid var(--c-line-strong) }
 .ch-stat strong { display:block; font-size:clamp(42px,5vw,60px); line-height:1 }
-.ch-stat span { display:block; max-width:145px; margin-top:10px; color:var(--c-label); font-size:10px; font-weight:700; letter-spacing:.12em; line-height:1.6; text-transform:uppercase }
+.ch-stat span { display:block; max-width:145px; margin-top:10px; color:var(--c-label); font-size:13px; font-weight:700; letter-spacing:.01em; line-height:1.6; }
 .ch-commitments { background:#070f2b; border-top:1px solid var(--c-line); border-bottom:1px solid var(--c-line) }
 .ch-commitment-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
 .ch-commitment { min-height:196px; padding:27px 23px; border:1px solid var(--c-line); border-radius:var(--radius-md); background:linear-gradient(155deg,#0c1f5a,#081333); transition:transform .25s,border-color .25s }
 .ch-commitment:hover { transform:translateY(-4px); border-color:#7186c4 }
-.ch-commitment .ch-number { display:block; padding-bottom:20px; border-bottom:1px solid var(--c-line-strong) }
 .ch-closing h2, .ch-commitment h3, .ch-stat strong { color:#fff; font-family:var(--f-brand) }
-.ch-commitment h3 { margin:23px 0 12px; font-size:22px }
+.ch-commitment h3 { margin:0 0 12px; font-size:22px }
 .ch-closing p, .ch-commitment p { margin:0; color:var(--c-text-muted); font-size:14px; line-height:1.8 }
 .ch-closing { position:relative; overflow:hidden; padding:clamp(52px,10vw,88px) 20px; text-align:center; background:radial-gradient(ellipse at 50% 100%,rgba(49,73,145,.28),transparent 58%),linear-gradient(145deg,#070f33,#050b22) }
 .ch-closing::after, .ch-closing::before { content:""; position:absolute; width:280px; height:280px; border:1px solid rgba(175,192,245,.09); border-radius:50%; pointer-events:none }
