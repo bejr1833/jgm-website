@@ -129,9 +129,11 @@
 .directory-grid > .directory-card:nth-child(even) { margin-top:48px }
 .directory-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--c-line-strong); border-radius:var(--radius-lg); background:linear-gradient(160deg,rgba(17,32,78,.94),rgba(7,15,43,.98)); text-decoration:none; box-shadow:var(--shadow-panel); transition:transform .3s var(--ease),border-color .3s var(--ease) }
 .directory-card:hover { transform:translateY(-6px); border-color:rgba(205,185,133,.65) }
-.directory-card__visual { min-height:216px; display:flex; align-items:flex-end; padding:22px; background:radial-gradient(ellipse at 72% 24%,rgba(132,151,210,.28),transparent 42%),linear-gradient(135deg,#172956,#08112e 72%) }
-.directory-card__visual--youth { background:radial-gradient(ellipse at 30% 20%,rgba(120,105,170,.35),transparent 42%),linear-gradient(135deg,#211d4b,#08112e 75%) }
-.directory-card__visual--kids { background:radial-gradient(ellipse at 70% 20%,rgba(174,146,103,.24),transparent 42%),linear-gradient(135deg,#292849,#0a1230 75%) }
+.directory-card__visual { min-height:216px; display:flex; align-items:flex-end; padding:22px; background:linear-gradient(180deg,rgba(8,17,46,0) 45%,rgba(8,17,46,.85)),var(--dir-img) center/cover no-repeat,#172956 }
+.directory-card__visual--main { --dir-img:url(/assets/img/ministries/main-church.webp) }
+.directory-card__visual--youth { --dir-img:url(/assets/img/ministries/plug-youth.webp) }
+.directory-card__visual--kids { --dir-img:url(/assets/img/ministries/kids-church.webp) }
+.directory-card__visual--branches { --dir-img:url(/assets/img/branches/hafeezpet-1.webp) }
 .directory-card__body { padding:26px }
 .directory-card__body .t-label { color:var(--c-label) }
 .directory-card__body h2 { margin:10px 0 8px; color:#fff; font-size:clamp(22px,2vw,28px); line-height:1.2 }
