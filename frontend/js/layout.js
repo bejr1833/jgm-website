@@ -99,25 +99,33 @@ ${contact('mailto:info@jgm.church', icon.mail, 'info@jgm.church')}
     paint();
   }
 
-  /* The header stays at the top of the screen while the page scrolls. A slot
-     keeps its place in the layout so nothing jumps when it becomes fixed. */
+  /* The header stays at the top of the screen while the page scrolls.
+     It is moved to the top level of <body> (Safari will not pin a header that
+     sits inside the hero), and an empty slot keeps its place in the layout. */
   function stick(h) {
     const slot = document.createElement('div');
     slot.className = 'header-slot';
     h.before(slot);
-    slot.append(h);
-    let stuck = false, closedH = h.offsetHeight;
+    const skip = document.querySelector('.skip-link');
+    if (skip && skip.parentElement === document.body) skip.after(h); else document.body.prepend(h);
+    let stuck = false;
+    const open = () => !!h.querySelector('.nav.is-open');
+    const measure = () => { if (!stuck && !open()) slot.style.height = `${h.offsetHeight}px`; };
     const update = () => {
-      if (!stuck && !h.querySelector('.nav.is-open')) closedH = h.offsetHeight;
-      const want = scrollY > slot.offsetTop + 2;
+      const slotTop = slot.getBoundingClientRect().top + scrollY;
+      const want = scrollY > slotTop + 2;
+      if (!want) h.style.top = `${slotTop}px`;
       if (want === stuck) return;
-      if (want) slot.style.height = `${closedH}px`;
-      else slot.style.removeProperty('height');
+      measure();
       h.classList.toggle('is-stuck', want);
+      if (want) h.style.removeProperty('top');
       stuck = want;
     };
+    measure();
     addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', () => { stuck = false; h.classList.remove('is-stuck'); slot.style.removeProperty('height'); update(); });
+    addEventListener('resize', () => { measure(); update(); });
+    addEventListener('load', () => { measure(); update(); });
+    if (document.fonts) document.fonts.ready.then(() => { measure(); update(); });
     update();
   }
 

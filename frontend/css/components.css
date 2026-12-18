@@ -24,7 +24,7 @@
 .diamond { display:inline-block; flex:none; width:6px; height:6px; background:var(--c-diamond); transform:rotate(45deg) }
 .diamond--sm { width:4px; height:4px; background:var(--c-diamond-soft) }
 .diamond--glow { box-shadow:0 0 8px rgba(150,185,255,.55) }
-.site-header { position:relative; z-index:20; border-bottom:1px solid rgba(175,192,245,.12) }
+.site-header { position:absolute; top:0; left:0; right:0; z-index:100; border-bottom:1px solid rgba(175,192,245,.12) }
 .site-header__inner { display:flex; align-items:center; gap:24px; max-width:var(--container); margin-inline:auto; padding:18px var(--gutter) }
 .site-header__logo { display:block; flex:none }
 .site-header__logo img { height:38px; width:auto; filter:drop-shadow(0 2px 6px rgba(2,5,18,.5)) }
@@ -120,7 +120,7 @@
 .ministries__grid li:nth-child(1) .ministry-card { background-image:url(/assets/img/ministries/main-church.webp) }
 .ministries__grid li:nth-child(2) .ministry-card { background-image:url(/assets/img/ministries/plug-youth.webp) }
 .ministries__grid li:nth-child(3) .ministry-card { background-image:url(/assets/img/ministries/kids-church.webp) }
-.sub-header { position:relative; z-index:10; background:rgba(5,11,34,.94); border-bottom:1px solid var(--c-line) }
+.sub-header { position:absolute; top:0; left:0; right:0; z-index:100; background:rgba(5,11,34,.94); border-bottom:1px solid var(--c-line) }
 .sub-header__inner { max-width:var(--container); min-height:88px; margin-inline:auto; padding-inline:var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:24px }
 .directory-hero { padding:clamp(53px,11vw,101px)0 41px; background:radial-gradient(ellipse at 82% 0%,rgba(43,65,130,.32),transparent 45%),var(--c-bg) }
 .directory-hero h1 { color:#fff; margin:18px 0 20px }
@@ -255,7 +255,8 @@
 /* Watch / Subscribe side by side at every width */
 .live__actions .btn { flex:1 1 0; min-width:0; padding-inline:14px; text-align:center }
 /* ---- Sticky header ------------------------------------------------------- */
-.header-slot { position:relative; z-index:50 }
+.header-slot { display:block; flex:none }
+.site-header:has(.nav.is-open) { background:rgba(5,11,34,.96) }
 .site-header.is-stuck, .sub-header.is-stuck { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(5,11,34,.9); -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%); border-bottom-color:var(--gold-hair); box-shadow:0 12px 30px -18px rgba(0,0,0,.9); animation:header-in .3s ease both }
 .site-header.is-stuck .site-header__inner { padding-block:12px }
 .is-stuck .nav.is-open { max-height:calc(100svh - 70px); overflow-y:auto }
@@ -272,7 +273,6 @@
 .ministry-card__name, .ministry-card__line { max-width:calc(100% - 128px); text-shadow:0 2px 10px rgba(0,0,0,.6) }
 .ministry-card__line { color:#dbe3f7; font-size:14px; line-height:1.45 }
 /* The hero holds the header on photo pages: lift it above later sections so the fixed header is never covered. */
-:not(body):has(> .header-slot) { position:relative; z-index:60 }
 
 /* ---- Give and Connect: identical size ------------------------------------ */
 .btn.btn--give { min-width:124px; min-height:44px; padding:10px 22px; border:1.5px solid transparent; box-sizing:border-box }
@@ -334,26 +334,34 @@
 }
 
 /* ---- Footer: logo on the left, contact details beside it, brand icons ---- */
-.site-footer__inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:20px clamp(24px,4vw,48px); max-width:var(--container); margin-inline:auto; padding:26px var(--gutter); font-size:15px; color:var(--c-label) }
+.site-footer__inner { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px clamp(20px,2.4vw,32px); max-width:var(--container); margin-inline:auto; padding:26px var(--gutter); font-size:15px; color:var(--c-label) }
 .site-footer__contact { font-style:normal }
-.site-footer__contact ul { display:flex; flex-wrap:wrap; gap:12px 28px; margin:0; padding:0; list-style:none }
-.footer-contact { display:inline-flex; align-items:center; gap:10px; color:var(--c-text-soft); font-size:14.5px; line-height:1.45; text-decoration:none }
+.site-footer__contact ul { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:0; padding:0; list-style:none }
+.footer-contact { display:inline-flex; align-items:center; gap:8px; color:var(--c-text-soft); font-size:13px; white-space:nowrap; line-height:1.45; text-decoration:none }
 .footer-contact:hover { color:#fff }
-.footer-contact__icon { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--gold-fill); color:#0a1336; box-shadow:0 8px 20px -10px rgba(217,191,134,.8); transition:transform .25s var(--ease) }
-.footer-contact__icon svg { width:16px; height:16px }
+.footer-contact__icon { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--gold-fill); color:#0a1336; box-shadow:0 8px 20px -10px rgba(217,191,134,.8); transition:transform .25s var(--ease) }
+.footer-contact__icon svg { width:14px; height:14px }
 .footer-contact:hover .footer-contact__icon { transform:scale(1.08) }
-.social { display:flex; gap:14px; margin:0; padding:0; list-style:none }
+.site-footer__logo { grid-row:span 2 }
+.social { grid-column:2; justify-self:end; display:flex; gap:10px; margin:0; padding:0; list-style:none }
 .social__link { display:block; line-height:0; text-decoration:none; transition:transform .25s var(--ease) }
-.social__link svg { width:34px; height:34px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)) }
+.social__link svg { width:24px; height:24px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)) }
 .social__link:hover, .social__link:focus-visible { transform:translateY(-3px) scale(1.08) }
+@media (min-width:901px) and (max-width:1279px) {
+  .site-footer__contact ul { flex-wrap:wrap }
+  .footer-contact { white-space:normal }
+}
+@media (min-width:1280px) {
+  .site-footer__contact ul { flex-wrap:nowrap }
+  .site-footer__logo img { height:30px }
+}
 @media (max-width:900px) {
   .site-footer__inner { grid-template-columns:auto minmax(0,1fr); align-items:start; gap:18px }
   .site-footer__logo img { width:104px; height:auto }
-  .site-footer__contact ul { flex-direction:column; gap:10px }
-  .footer-contact { gap:9px; font-size:13.5px }
+  .site-footer__contact ul { flex-direction:column; align-items:flex-start; gap:10px }
+  .footer-contact { gap:9px; font-size:13.5px; white-space:normal }
   .footer-contact__icon { width:30px; height:30px }
   .footer-contact__icon svg { width:14px; height:14px }
-  .social { grid-column:2 }
   .site-footer__legal { padding-bottom:84px }
 }
 
