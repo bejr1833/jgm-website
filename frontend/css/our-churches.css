@@ -1,8 +1,8 @@
 /* Page styles: ministries/our-churches/ */
 .branches-page { background:#070f33; color:#f8f7f4; overflow-x:clip }
-.branches-hero { position:relative; padding:clamp(63px,13vw,115px)0 63px; overflow:hidden; background:radial-gradient(ellipse at 85% 5%,rgba(61,83,153,.34),transparent 43%),radial-gradient(ellipse at 5% 100%,rgba(205,185,133,.1),transparent 38%),#070f33; border-bottom:1px solid rgba(205,185,133,.25) }
+.branches-hero { position:relative; padding:clamp(63px,13vw,115px)0 63px; overflow:hidden; background:radial-gradient(ellipse at 85% 5%,rgba(61,83,153,.34),transparent 43%),radial-gradient(ellipse at 5% 100%,rgba(var(--gold-rgb),.1),transparent 38%),#070f33; border-bottom:1px solid rgba(var(--gold-rgb),.25) }
 .branches-hero__inner { position:relative; max-width:950px }
-.branches-kicker { color:#d9c38d; font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
+.branches-kicker { color:var(--gold); font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .branches-hero h1 { margin:22px 0; color:#fff; font:700 clamp(2.8rem,8vw,6.5rem)/1.08 Cinzel,Georgia,serif; letter-spacing:.025em }
 .branches-hero__lead { max-width:720px; color:#cbd1e1; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.85 }
 .branches-count { display:inline-flex; align-items:center; gap:14px; margin-top:32px; padding:13px 19px; border:1px solid rgba(217,195,141,.42); background:rgba(255,255,255,.035) }
@@ -15,19 +15,19 @@
 .district-section { margin-top:47px }
 .district-heading { display:flex; align-items:center; gap:18px; margin-bottom:22px }
 .district-heading h3 { color:#fff; font:600 clamp(1.25rem,3vw,1.7rem) Cinzel,Georgia,serif; margin:0 }
-.district-heading span { color:#d9c38d; font-size:.82rem; letter-spacing:.01em; white-space:nowrap }
-.district-heading::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,rgba(205,185,133,.45),transparent) }
+.district-heading span { color:var(--gold); font-size:.82rem; letter-spacing:.01em; white-space:nowrap }
+.district-heading::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,rgba(var(--gold-rgb),.45),transparent) }
 .branch-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
-.branch-item { min-height:105px; display:flex; align-items:center; gap:17px; padding:22px; border:1px solid rgba(205,185,133,.2); background:linear-gradient(145deg,#14204a,#0b1437); transition:border-color .25s ease,transform .25s ease }
-.branch-item:hover { border-color:rgba(205,185,133,.65); transform:translateY(-3px) }
+.branch-item { min-height:105px; display:flex; align-items:center; gap:17px; padding:22px; border:1px solid rgba(var(--gold-rgb),.2); background:linear-gradient(145deg,#14204a,#0b1437); transition:border-color .25s ease,transform .25s ease }
+.branch-item:hover { border-color:rgba(var(--gold-rgb),.65); transform:translateY(-3px) }
 .branch-number { color:rgba(217,195,141,.75); font:600 1.2rem Cinzel,Georgia,serif }
 .branch-item strong { display:block; color:#fff; font-size:1rem; line-height:1.5 }
 .branch-item small { display:block; margin-top:4px; color:#aeb8d0; font-size:.76rem }
-.mobile-churches { margin-top:47px; padding:32px; border:1px solid rgba(205,185,133,.32); background:radial-gradient(ellipse at 100%0,rgba(43,65,130,.28),transparent 50%),#101a3b }
+.mobile-churches { margin-top:47px; padding:32px; border:1px solid rgba(var(--gold-rgb),.32); background:radial-gradient(ellipse at 100%0,rgba(43,65,130,.28),transparent 50%),#101a3b }
 .mobile-churches h3 { color:#fff; font:600 1.5rem Cinzel,Georgia,serif; margin:0 0 10px }
 .branches-closing p, .mobile-churches p { color:#c8ccda; line-height:1.8 }
 .mobile-churches .branch-grid { margin-top:24px }
-.branches-closing { padding:46px 24px; text-align:center; border-top:1px solid rgba(205,185,133,.2); background:linear-gradient(135deg,#101b40,#080f2b) }
+.branches-closing { padding:46px 24px; text-align:center; border-top:1px solid rgba(var(--gold-rgb),.2); background:linear-gradient(135deg,#101b40,#080f2b) }
 .branches-closing h2 { color:#fff; font:600 clamp(1.6rem,4vw,2.5rem) Cinzel,Georgia,serif }
 .branches-closing p { max-width:650px; margin:15px auto 0 }
 @media (max-width:850px) {
