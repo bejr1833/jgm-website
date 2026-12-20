@@ -22,6 +22,36 @@ FEED = [
 ]
 
 
+LIVE = youtube.video_details({"video_id": "LIVEvideo01", "title": "Grand Christmas Celebration | JGM"})
+
+LIVE_PAGE = (
+    '<link rel="canonical" href="https://www.youtube.com/watch?v=LIVEvideo01">'
+    '<meta name="title" content="Grand Christmas Celebration &amp; Worship">'
+    '"videoDetails":{"videoId":"LIVEvideo01","isLive":true},"isLiveNow":true'
+)
+
+
+class LivePageTests(TestCase):
+    def test_live_broadcast(self):
+        v = youtube.parse_live_page(LIVE_PAGE)
+        self.assertEqual(v["video_id"], "LIVEvideo01")
+        self.assertEqual(v["title"], "Grand Christmas Celebration & Worship")
+        self.assertIn("autoplay=1", v["embed_url"])
+
+    def test_upcoming_broadcast_is_not_live(self):
+        page = LIVE_PAGE.replace('"isLive":true},"isLiveNow":true', '"isUpcoming":true},"isLiveNow":false')
+        self.assertIsNone(youtube.parse_live_page(page))
+
+    def test_channel_page_is_not_live(self):
+        page = '<link rel="canonical" href="https://www.youtube.com/channel/UC3Luqv5blbhS7QtIDxNDSaA">'
+        self.assertIsNone(youtube.parse_live_page(page))
+
+    def test_network_failure_is_not_live(self):
+        cache.clear()
+        with mock.patch("core.youtube.urlopen", side_effect=OSError("down")):
+            self.assertIsNone(youtube.channel_live_now("UC3Luqv5blbhS7QtIDxNDSaA"))
+
+
 class FeedMatchingTests(TestCase):
     def test_matches_date_and_time(self):
         v = youtube.find_service_video(FEED, date(2026, 12, 13), time(8, 0))
@@ -55,12 +85,30 @@ class TrackerTests(TestCase):
         s.youtube_channel_url = "https://www.youtube.com/@jgmpgc"
         s.save()
 
-    def get(self, when):
+    def get(self, when, live=None):
         cache.clear()
         aware = timezone.make_aware(when, timezone.get_current_timezone())
         with mock.patch("core.youtube.channel_feed", return_value=FEED), \
+             mock.patch("core.youtube.channel_live_now", return_value=live), \
              mock.patch("django.utils.timezone.now", return_value=aware):
             return self.client.get("/api/live-tracker/").json()
+
+    def test_unscheduled_live_stream_is_shown(self):
+        d = self.get(datetime(2026, 12, 20, 17, 28), live=LIVE)  # Christmas event before 6 PM
+        self.assertEqual(d["status"], "live")
+        self.assertEqual(d["current_service"]["name"], "Grand Christmas Celebration | JGM")
+        self.assertIn("/embed/LIVEvideo01", d["current_service"]["embed_url"])
+        self.assertTrue(d["current_service"]["is_special"])
+
+    def test_weekday_live_stream_is_shown(self):
+        d = self.get(datetime(2026, 12, 16, 12, 0), live=LIVE)
+        self.assertEqual(d["status"], "live")
+        self.assertEqual(d["current_service"]["stream_url"], "https://www.youtube.com/watch?v=LIVEvideo01")
+
+    def test_scheduled_service_plays_the_live_broadcast(self):
+        d = self.get(datetime(2026, 12, 13, 8, 30), live=LIVE)
+        self.assertEqual(d["current_service"]["name"], "8 AM Live Service")
+        self.assertIn("/embed/LIVEvideo01", d["current_service"]["embed_url"])
 
     def test_services_named_by_time(self):
         names = [s["name"] for s in self.get(datetime(2026, 12, 16, 12, 0))["schedule"]]

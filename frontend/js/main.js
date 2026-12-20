@@ -297,8 +297,14 @@
       const current = data.current_service || services[0] || {};
 
       setStatus(`STREAM IS LIVE NOW: ${names.join(', ')}`, true);
-      if (headline) headline.textContent = `${current.name || 'Sunday service'} is live`;
-      if (countdownEl) countdownEl.textContent = 'Starting any moment. Open it in YouTube if the player is blank.';
+      if (current.is_special) {
+        // A stream outside the Sunday schedule, e.g. a special event.
+        if (headline) headline.textContent = current.name || 'We are live now';
+        if (countdownEl) countdownEl.textContent = 'Streaming live now on our YouTube channel.';
+      } else {
+        if (headline) headline.textContent = `${current.name || 'Sunday service'} is live`;
+        if (countdownEl) countdownEl.textContent = 'Starting any moment. Open it in YouTube if the player is blank.';
+      }
 
       setThumb('');
       setPlayer(current.embed_url || youtube.live_embed_url);
