@@ -3,7 +3,17 @@
    The backdrop is pre-blurred (assets/img/home-backdrop.webp), so panels need
    no backdrop-filter and scrolling stays smooth on phones.
    ========================================================================== */
-body.home { background: #050B22; }
+/* On the homepage the gold accents take the pearl silver of "MINISTRIES" in the logo */
+body.home {
+  background: #050B22;
+  --gold: #E2D6D4;
+  --gold-rgb: 226, 214, 212;
+  --gold-light: #F6F0EE;
+  --gold-deep: #A99E9D;
+  --gold-line: rgba(226, 214, 212, .38);
+  --gold-hair: rgba(226, 214, 212, .18);
+  --gold-fill: linear-gradient(135deg, #F6F0EE 0%, #DCD0CE 48%, #B3A7A5 100%);
+}
 body.home::before {
   content: "";
   position: fixed;
@@ -11,7 +21,7 @@ body.home::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(217,191,134,.10), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(var(--gold-rgb),.10), transparent 70%),
     radial-gradient(ellipse 55% 50% at 10% 90%, rgba(79,103,196,.16), transparent 70%),
     linear-gradient(180deg, rgba(5,11,34,.35), rgba(5,11,34,.6)),
     url("/assets/img/home-backdrop.webp") center / cover no-repeat;
@@ -63,9 +73,9 @@ body.home::before {
   .home .cta-card:hover {
     transform: translateY(-6px);
     border-color: var(--gold-line);
-    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 44px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(217,191,134,.08);
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 44px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(var(--gold-rgb),.08);
   }
-  .home .stat:hover { transform: translateY(-4px); background-color: rgba(217,191,134,.05); }
+  .home .stat:hover { transform: translateY(-4px); background-color: rgba(var(--gold-rgb),.05); }
   .home .update-card:hover,
   .home .notice-card:hover { transform: translateY(-4px); border-color: var(--gold-line); }
   .home .ministry-card:hover { transform: translateY(-8px); box-shadow: 0 40px 80px -36px rgba(0,0,0,.95); }
@@ -97,7 +107,7 @@ body.home::before {
 .home .mv__list strong { color: var(--gold); font-family: var(--f-body); font-size: 19px; font-weight: 700; letter-spacing: -.005em; }
 .home .mv__list span { color: var(--c-text-soft); font-size: 15px; line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) {
-  .home .mv__list li:hover { transform: translateY(-4px); border-color: var(--gold-line); background-color: rgba(217,191,134,.06); }
+  .home .mv__list li:hover { transform: translateY(-4px); border-color: var(--gold-line); background-color: rgba(var(--gold-rgb),.06); }
 }
 @media (max-width: 900px) { .home .mv { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .home .mv__list { grid-template-columns: 1fr; } }
