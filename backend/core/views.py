@@ -64,13 +64,29 @@ def _last_service_video(feed, streamed, sunday, now):
     return None
 
 
+def _live_now_item(live):
+    """A live broadcast that is not one of the scheduled Sunday services."""
+    return {
+        "id": None,
+        "name": live["title"] or "Live now",
+        "start_time": "",
+        "end_time": "",
+        "stream_url": live["watch_url"],
+        "embed_url": live["embed_url"],
+        "thumbnail_url": live["thumbnail_url"],
+        "video_title": live["title"],
+        "is_special": True,
+    }
+
+
 def live_tracker(request):
     """
     Returns the current Sunday stream status.
 
     Statuses:
     - upcoming: A scheduled service has not started.
-    - live: The scheduled service window is active,
+    - live: The channel is streaming on YouTube right now (any stream,
+            scheduled or not), the scheduled service window is active,
             or an administrator has manually marked it live.
     - ended: All Sunday services have finished.
     - unavailable: No services are set up.
@@ -122,6 +138,16 @@ def live_tracker(request):
         "last_service_video": None,
     }
 
+    # 0. Anything live on the YouTube channel right now (special events too).
+    live_now = youtube.channel_live_now(settings.youtube_channel_id)
+    if live_now:
+        data.update({
+            "status": "live",
+            "is_live": True,
+            "live_services": [_live_now_item(live_now)],
+            "current_service": _live_now_item(live_now),
+        })
+
     # Only streamed services go live automatically or count as "next stream";
     # in-person-only services are listed in the schedule but never streamed.
     streamed = [s for s in services if s.is_streamed]
@@ -167,6 +193,13 @@ def live_tracker(request):
     ]
 
     if live_services:
+        if live_now:  # play the broadcast that is actually on air
+            live_services[0].update({
+                "stream_url": live_now["watch_url"],
+                "embed_url": live_now["embed_url"],
+                "thumbnail_url": live_now["thumbnail_url"],
+                "video_title": live_now["title"],
+            })
         data.update({
             "status": "live",
             "is_live": True,
@@ -174,6 +207,10 @@ def live_tracker(request):
             "current_service": live_services[0],
         })
 
+        cache.set(CACHE_KEY, data, timeout=15)
+        return JsonResponse(data)
+
+    if live_now:  # an unscheduled stream, e.g. a special event
         cache.set(CACHE_KEY, data, timeout=15)
         return JsonResponse(data)
 

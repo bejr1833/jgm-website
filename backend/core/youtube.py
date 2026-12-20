@@ -152,3 +152,57 @@ def video_details(entry):
         "embed_url": f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&modestbranding=1",
         "thumbnail_url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
     }
+
+
+# ---------------------------------------------------------------------------
+# Live right now: any stream on the channel, scheduled or not (special events,
+# Christmas services, prayer meetings). The channel's /live page points at the
+# current broadcast while one is running. No API key.
+# ---------------------------------------------------------------------------
+
+import html as _html  # noqa: E402
+
+LIVE_PAGE_URL = "https://www.youtube.com/channel/{}/live"
+LIVE_CACHE_KEY = "jgm_youtube_live_now"
+_CANONICAL = re.compile(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})"')
+_LIVE_FLAG = re.compile(r'"isLiveNow"\s*:\s*true|"isLive"\s*:\s*true')
+_UPCOMING_FLAG = re.compile(r'"isUpcoming"\s*:\s*true')
+_TITLE = re.compile(r'<meta name="title" content="([^"]*)"')
+
+
+def parse_live_page(page):
+    """Video details if the /live page shows a broadcast that is on air now."""
+    match = _CANONICAL.search(page or "")
+    if not match or not _LIVE_FLAG.search(page) or _UPCOMING_FLAG.search(page):
+        return None
+    title = _TITLE.search(page)
+    details = video_details({
+        "video_id": match.group(1),
+        "title": _html.unescape(title.group(1)) if title else "",
+    })
+    details["embed_url"] += "&autoplay=1&mute=1"
+    return details
+
+
+def channel_live_now(channel_id):
+    """The channel's current live broadcast, or None. Cached for 60 seconds."""
+    if not is_channel_id(channel_id):
+        return None
+    key = f"{LIVE_CACHE_KEY}:{channel_id.strip()}"
+    cached = cache.get(key)
+    if cached is not None:
+        return cached or None  # {} means "checked: not live"
+    try:
+        req = Request(LIVE_PAGE_URL.format(channel_id.strip()), headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Cookie": "CONSENT=YES+1; SOCS=CAI",
+        })
+        with urlopen(req, timeout=6) as resp:
+            live = parse_live_page(resp.read().decode("utf-8", "replace"))
+    except Exception as exc:  # network trouble must never break the tracker
+        log.warning("YouTube live check unavailable: %s", exc)
+        live = None
+    cache.set(key, live or {}, timeout=60)
+    return live
