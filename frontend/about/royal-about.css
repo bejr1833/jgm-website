@@ -75,19 +75,19 @@
 .ra-mstatement { max-width:860px }
 .ra-mstatement h2 { margin:10px 0 12px; color:#fff; font:500 clamp(22px,2.6vw,32px)/1.3 var(--f-brand) }
 .ra-mstatement p { max-width:700px; color:var(--ra-muted); font-size:15px; line-height:1.9 }
-.ra-climb { position:relative; margin-top:44px; padding-top:8px; border-bottom:2px solid rgba(217,191,134,.45) }
+.ra-climb { position:relative; margin-top:44px; padding-top:8px; border-bottom:2px solid rgba(226,214,212,.45) }
 .ra-climb__steps { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr); align-items:end; gap:0 12px; margin:0; padding:0; list-style:none }
 .ra-climb__step, .ra-climb__summit { display:flex; flex-direction:column; min-width:0 }
 .ra-climb__card { padding:16px 16px 14px }
-.ra-climb__word { color:#d9bf86; font-size:14px; font-weight:700 }
+.ra-climb__word { color:#e2d6d4; font-size:14px; font-weight:700 }
 .ra-climb__card h3 { margin:6px 0 6px; color:#fff; font-size:17px; font-weight:700; line-height:1.3 }
 .ra-climb__card p { margin:0; color:var(--ra-muted); font-size:13.5px; line-height:1.65 }
-.ra-climb__riser { height:var(--rise); border-top:3px solid #d9bf86; border-radius:6px 6px 0 0; background:linear-gradient(180deg,#1a3f86,#0c1f4f 70%,#081633) ; box-shadow:inset 0 1px 0 rgba(255,255,255,.08) }
+.ra-climb__riser { height:var(--rise); border-top:3px solid #e2d6d4; border-radius:6px 6px 0 0; background:linear-gradient(180deg,#1a3f86,#0c1f4f 70%,#081633) ; box-shadow:inset 0 1px 0 rgba(255,255,255,.08) }
 .ra-climb__step:nth-child(1) { --rise:44px }
 .ra-climb__step:nth-child(2) { --rise:96px }
 .ra-climb__step:nth-child(3) { --rise:148px }
 .ra-climb__step:nth-child(4) { --rise:200px }
-.ra-climb__card--vision { margin-bottom:46px; padding:20px; border:1px solid rgba(217,191,134,.6); border-radius:16px; background:linear-gradient(150deg,rgba(217,191,134,.16),rgba(11,29,85,.6)); box-shadow:0 20px 50px -24px rgba(217,191,134,.6) }
+.ra-climb__card--vision { margin-bottom:46px; padding:20px; border:1px solid rgba(226,214,212,.6); border-radius:16px; background:linear-gradient(150deg,rgba(226,214,212,.16),rgba(11,29,85,.6)); box-shadow:0 20px 50px -24px rgba(226,214,212,.6) }
 .ra-climb__card--vision h3 { font-family:var(--f-brand); font-size:21px }
 .ra-climb__peak { position:relative; height:262px; background:linear-gradient(180deg,#2a5bb5,#0f2a66 60%,#081633); clip-path:polygon(50% 0,100% 100%,0 100%) }
 .ra-climb__summit { position:relative }
@@ -95,8 +95,8 @@
 @media (max-width:900px) {
   .ra-climb { margin-top:30px; border-bottom:0 }
   .ra-climb__steps { display:flex; flex-direction:column-reverse; gap:12px }
-  .ra-climb__step { position:relative; padding-left:26px; border-left:3px solid #d9bf86; margin-left:calc(var(--rise) / 4) }
-  .ra-climb__step::before { content:""; position:absolute; left:-9px; top:20px; width:15px; height:15px; border-radius:50%; background:#d9bf86; box-shadow:0 0 0 4px rgba(217,191,134,.2) }
+  .ra-climb__step { position:relative; padding-left:26px; border-left:3px solid #e2d6d4; margin-left:calc(var(--rise) / 4) }
+  .ra-climb__step::before { content:""; position:absolute; left:-9px; top:20px; width:15px; height:15px; border-radius:50%; background:#e2d6d4; box-shadow:0 0 0 4px rgba(226,214,212,.2) }
   .ra-climb__card { padding:10px 0 }
   .ra-climb__riser, .ra-climb__peak, .ra-climb__flag { display:none }
   .ra-climb__card--vision { margin:0 0 6px; padding:20px }
