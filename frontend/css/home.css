@@ -3,17 +3,7 @@
    The backdrop is pre-blurred (assets/img/home-backdrop.webp), so panels need
    no backdrop-filter and scrolling stays smooth on phones.
    ========================================================================== */
-/* On the homepage the gold accents take the pearl silver of "MINISTRIES" in the logo */
-body.home {
-  background: #050B22;
-  --gold: #E2D6D4;
-  --gold-rgb: 226, 214, 212;
-  --gold-light: #F6F0EE;
-  --gold-deep: #A99E9D;
-  --gold-line: rgba(226, 214, 212, .38);
-  --gold-hair: rgba(226, 214, 212, .18);
-  --gold-fill: linear-gradient(135deg, #F6F0EE 0%, #DCD0CE 48%, #B3A7A5 100%);
-}
+body.home { background: #050B22; }
 body.home::before {
   content: "";
   position: fixed;

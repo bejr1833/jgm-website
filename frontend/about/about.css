@@ -21,8 +21,8 @@
 .ab-hero__dates { display:flex; flex-wrap:wrap; gap:14px }
 .ab-hero__date { padding:10px 18px; border:1px solid rgba(145,181,255,.55); border-radius:14px; background:linear-gradient(135deg,rgba(145,181,255,.18),rgba(145,181,255,.04)); box-shadow:0 14px 40px -18px rgba(145,181,255,.6); color:#c9d8f7; font-size:13px; font-weight:600; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
 .ab-hero__date strong { display:block; margin-top:4px; color:#fff; font-size:21px }
-.ab-hero__date--stone { border:1px solid rgba(217,191,134,.6); border-radius:14px; background:linear-gradient(135deg,rgba(217,191,134,.18),rgba(217,191,134,.04)); box-shadow:0 14px 40px -18px rgba(217,191,134,.7); color:#e8d6ad }
-.ab-hero__date--stone strong { color:#f3e2b8 }
+.ab-hero__date--stone { border:1px solid rgba(226,214,212,.6); border-radius:14px; background:linear-gradient(135deg,rgba(226,214,212,.18),rgba(226,214,212,.04)); box-shadow:0 14px 40px -18px rgba(226,214,212,.7); color:#f2e5e3 }
+.ab-hero__date--stone strong { color:#fdf0ed }
 .ab-section-label { color:#91b5ff; font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .ab-pathways { padding:74px 0 88px; background:#081638; border-top:1px solid var(--ab-line); border-bottom:1px solid var(--ab-line) }
 .ab-pathways__heading { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:42px }

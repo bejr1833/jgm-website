@@ -5,8 +5,8 @@
 .branches-kicker { color:var(--gold); font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:none; line-height:1.4 }
 .branches-hero h1 { margin:22px 0; color:#fff; font:700 clamp(2.8rem,8vw,6.5rem)/1.08 Cinzel,Georgia,serif; letter-spacing:.025em }
 .branches-hero__lead { max-width:720px; color:#cbd1e1; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.85 }
-.branches-count { display:inline-flex; align-items:center; gap:14px; margin-top:32px; padding:13px 19px; border:1px solid rgba(217,195,141,.42); background:rgba(255,255,255,.035) }
-.branches-count strong { color:#e0c58e; font:700 2rem Cinzel,Georgia,serif }
+.branches-count { display:inline-flex; align-items:center; gap:14px; margin-top:32px; padding:13px 19px; border:1px solid rgba(226,214,212,.42); background:rgba(255,255,255,.035) }
+.branches-count strong { color:#e9dddb; font:700 2rem Cinzel,Georgia,serif }
 .branches-count span, .district-heading span { color:#d7dbea; font-size:.82rem; letter-spacing:.01em; }
 .branches-intro { max-width:780px; margin-bottom:41px }
 .branches-intro h2 { color:#fff; font:600 clamp(1.8rem,4vw,2.8rem) Cinzel,Georgia,serif; margin:12px 0 16px }
@@ -20,7 +20,7 @@
 .branch-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
 .branch-item { min-height:105px; display:flex; align-items:center; gap:17px; padding:22px; border:1px solid rgba(var(--gold-rgb),.2); background:linear-gradient(145deg,#14204a,#0b1437); transition:border-color .25s ease,transform .25s ease }
 .branch-item:hover { border-color:rgba(var(--gold-rgb),.65); transform:translateY(-3px) }
-.branch-number { color:rgba(217,195,141,.75); font:600 1.2rem Cinzel,Georgia,serif }
+.branch-number { color:rgba(226,214,212,.75); font:600 1.2rem Cinzel,Georgia,serif }
 .branch-item strong { display:block; color:#fff; font-size:1rem; line-height:1.5 }
 .branch-item small { display:block; margin-top:4px; color:#aeb8d0; font-size:.76rem }
 .mobile-churches { margin-top:47px; padding:32px; border:1px solid rgba(var(--gold-rgb),.32); background:radial-gradient(ellipse at 100%0,rgba(43,65,130,.28),transparent 50%),#101a3b }
