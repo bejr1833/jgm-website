@@ -8,7 +8,17 @@
     const host = window.location.hostname;
     const isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
 
+    // A live stream to show on the homepage straight away (special events).
+    // Paste the YouTube link and when to stop showing it (India time).
+    // The website also finds live streams by itself; this is a manual pin.
+    const LIVE_NOW = {
+        url: "https://www.youtube.com/live/lb_tGWLbH8w",
+        title: "Grand Christmas Celebration",
+        until: "2026-12-21T00:00:00+05:30"
+    };
+
     window.JGM_CONFIG = Object.freeze({
-        API_BASE_URL: isLocal ? LOCAL_API_URL : RENDER_API_URL
+        API_BASE_URL: isLocal ? LOCAL_API_URL : RENDER_API_URL,
+        LIVE_NOW: LIVE_NOW
     });
 })();

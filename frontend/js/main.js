@@ -387,6 +387,34 @@
     return null;
   }
 
+  // A stream pinned in config.js (special events), shown until its end time.
+  function pinnedLive(now = new Date()) {
+    const pin = window.JGM_CONFIG && window.JGM_CONFIG.LIVE_NOW;
+    if (!pin || !pin.url || !(new Date(pin.until) > now)) return null;
+    const match = /(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([A-Za-z0-9_-]{11})/.exec(pin.url);
+    if (!match) return null;
+    const item = {
+      name: pin.title || 'We are live now',
+      stream_url: `https://www.youtube.com/watch?v=${match[1]}`,
+      embed_url: `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&modestbranding=1&autoplay=1&mute=1`,
+      is_special: true
+    };
+    return { success: true, status: 'live', live_services: [item], current_service: item };
+  }
+
+  function show(data) {
+    const pinned = pinnedLive();
+    if (pinned) {
+      pinned.schedule = data && data.schedule;
+      pinned.youtube = (data && data.youtube) || { channel_url: 'https://www.youtube.com/@jgmpgc' };
+      render(pinned);
+    } else if (data) {
+      render(data);
+    } else {
+      showFallback();
+    }
+  }
+
   let hasLiveData = false;
   let retryTimer = null;
   let retryDelay = 4000;
@@ -418,11 +446,11 @@
 
       hasLiveData = true;
       retryDelay = 4000;
-      render(data);
+      show(data);
     } catch (error) {
       // Keep what is on screen if we already had real data; otherwise
       // show the local schedule. Retry sooner while the server wakes up.
-      if (!hasLiveData) showFallback();
+      if (!hasLiveData) show(null);
       retryTimer = setTimeout(updateLiveTracker, retryDelay);
       retryDelay = Math.min(retryDelay * 2, 30000);
     } finally {
@@ -431,6 +459,7 @@
   }
 
   if (hasTracker && API_BASE_URL) {
+    show(null); // pinned stream (or the local schedule) at once, before the API answers
     updateLiveTracker();
     setInterval(updateLiveTracker, 30000);
   }
