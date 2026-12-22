@@ -1,4 +1,8 @@
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_html
+
+from .forms import EventAdminForm
 from .models import Event, Ministry, Programme, Update
 
 
@@ -28,6 +32,22 @@ class EventAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
     ordering = ("event_date",)
     date_hierarchy = "event_date"
+    form = EventAdminForm
+    readonly_fields = ("poster_preview",)
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "description", "location")}),
+        ("When", {"fields": ("event_date", "end_date")}),
+        ("Poster", {"fields": ("poster_preview", "poster_upload", "remove_poster", "image_url")}),
+        ("Links and visibility", {"fields": ("registration_url", "is_published", "is_featured")}),
+    )
+
+    @admin.display(description="Current poster")
+    def poster_preview(self, obj):
+        if obj and obj.poster:
+            url = reverse("event-poster", args=[obj.pk])
+            return format_html('<img src="{}?v={}" alt="" style="max-width:240px;border-radius:8px">',
+                               url, int(obj.updated_at.timestamp()))
+        return "No poster uploaded yet."
 
 
 @admin.register(Update)

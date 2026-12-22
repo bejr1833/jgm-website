@@ -55,11 +55,17 @@ class Ministry(models.Model):
 class Event(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
-    description = models.TextField()
+    description = models.TextField(blank=True)
     event_date = models.DateTimeField()
     end_date = models.DateTimeField(null=True, blank=True)
     location = models.CharField(max_length=255)
-    image_url = models.URLField(blank=True)
+    image_url = models.URLField(
+        blank=True,
+        help_text="Optional poster link. An uploaded poster is used instead when there is one.",
+    )
+    # Uploaded poster, kept in the database (Render's disk is wiped on every deploy).
+    poster = models.BinaryField(null=True, blank=True, editable=False)
+    poster_type = models.CharField(max_length=40, blank=True, editable=False)
     registration_url = models.URLField(blank=True)
     is_published = models.BooleanField(default=False)
     is_featured = models.BooleanField(default=False)
