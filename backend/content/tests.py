@@ -68,6 +68,9 @@ class EventFormTests(TestCase):
 
 
 class EventApiTests(TestCase):
+    def setUp(self):
+        Event.objects.all().delete()  # start without the seeded events
+
     def test_events_list_points_at_uploaded_poster(self):
         form = EventAdminForm(data=form_data(), files={"poster_upload": png((800, 1000))})
         self.assertTrue(form.is_valid(), form.errors)
@@ -99,6 +102,9 @@ class EventApiTests(TestCase):
 
 
 class EventServicesTests(TestCase):
+    def setUp(self):
+        Event.objects.all().delete()  # start without the seeded events
+
     def test_service_form_accepts_12_hour_time(self):
         form = EventServiceForm(data={"name": "Second service", "start_time": "10:30 AM", "end_time": ""})
         self.assertTrue(form.is_valid(), form.errors)
@@ -112,3 +118,11 @@ class EventServicesTests(TestCase):
         services = self.client.get("/api/events/").json()["results"][0]["services"]
         self.assertEqual([(s["name"], s["start_time"]) for s in services],
                          [("First service", "07:30"), ("Second service", "10:30")])
+
+
+class SeededEventsTests(TestCase):
+    def test_watch_night_is_listed(self):
+        e = Event.objects.get(slug="watch-night-service-2026")
+        self.assertTrue(e.is_published)
+        self.assertEqual(timezone.localtime(e.event_date).strftime("%Y-%m-%d %H:%M"), "2026-12-31 19:00")
+        self.assertTrue(e.image_url.endswith("/assets/img/events/watch-night-2026.webp"))
