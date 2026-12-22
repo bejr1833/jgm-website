@@ -106,7 +106,7 @@ class EventServicesTests(TestCase):
         Event.objects.all().delete()  # start without the seeded events
 
     def test_service_form_accepts_12_hour_time(self):
-        form = EventServiceForm(data={"name": "Second service", "start_time": "10:30 AM", "end_time": ""})
+        form = EventServiceForm(data={"name": "Second service", "start_time": "10:30 AM"})
         self.assertTrue(form.is_valid(), form.errors)
         self.assertEqual(form.cleaned_data["start_time"].strftime("%H:%M"), "10:30")
 
@@ -126,3 +126,18 @@ class SeededEventsTests(TestCase):
         self.assertTrue(e.is_published)
         self.assertEqual(timezone.localtime(e.event_date).strftime("%Y-%m-%d %H:%M"), "2026-12-31 19:00")
         self.assertTrue(e.image_url.endswith("/assets/img/events/watch-night-2026.webp"))
+
+
+class ChristmasServicesMigrationTests(TestCase):
+    def test_adds_both_services_once(self):
+        from datetime import datetime
+        from importlib import import_module
+        from zoneinfo import ZoneInfo
+        from django.apps import apps
+        migration = import_module("content.migrations.0007_christmas_services_2026")
+        event = Event.objects.create(title="Christmas Service", slug="christmas-service", location="PGC",
+                                     event_date=datetime(2026, 12, 25, 7, 30, tzinfo=ZoneInfo("Asia/Kolkata")))
+        migration.add_services(apps, None)
+        migration.add_services(apps, None)
+        self.assertEqual([(s.name, s.start_time.strftime("%H:%M")) for s in event.services.all()],
+                         [("First service", "07:30"), ("Second service", "10:30")])

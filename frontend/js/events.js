@@ -31,22 +31,6 @@
 
   const tz = { timeZone: 'Asia/Kolkata' };
 
-  function when(startIso, endIso) {
-    const start = new Date(startIso);
-    const date = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const time = start.toLocaleTimeString('en-IN', { ...tz, hour: 'numeric', minute: '2-digit' });
-    let text = `${date} · ${time}`;
-
-    if (endIso) {
-      const end = new Date(endIso);
-      const sameDay = end.toDateString() === start.toDateString();
-      text += sameDay
-        ? ` to ${end.toLocaleTimeString('en-IN', { ...tz, hour: 'numeric', minute: '2-digit' })}`
-        : ` to ${end.toLocaleDateString('en-IN', { ...tz, day: 'numeric', month: 'long' })}`;
-    }
-    return text;
-  }
-
   // "18:30" -> "6:30 pm"
   function clock(hhmm) {
     const [h, m] = String(hhmm || '').split(':').map(Number);
@@ -72,36 +56,26 @@
 
     const services = Array.isArray(event.services) ? event.services : [];
     const dateOnly = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const end = event.end_date ? new Date(event.end_date) : null;
-    const sameDay = end && end.toLocaleDateString('en-IN', tz) === start.toLocaleDateString('en-IN', tz);
-    // A one-day event without listed services still gets its time in a box.
-    const times = services.length ? services : (end && !sameDay ? [] : [{
-      name: 'Time',
-      start_time: istClock(start),
-      end_time: sameDay ? istClock(end) : null
-    }]);
-    const whenText = times.length ? dateOnly : when(event.event_date, event.end_date);
+    // Start times only (closing times are not announced).
+    const times = services.length ? services : [{ name: 'Starts at', start_time: istClock(start) }];
 
     const body = el('div');
     body.append(
       el('h2', 't-h4 event-card__title', event.title),
-      el('p', 'event-card__when', [whenText, event.location].filter(Boolean).join(' · '))
+      el('p', 'event-card__when', [dateOnly, event.location].filter(Boolean).join(' · '))
     );
 
-    // More than one service: each with its own time, e.g. First service 7:30 am.
-    if (times.length) {
-      const ul = el('ul', 'event-card__services');
-      times.forEach((service, i) => {
-        const item = el('li', 'event-card__service');
-        const time = clock(service.start_time) + (service.end_time ? ` to ${clock(service.end_time)}` : '');
-        item.append(
-          el('span', 'event-card__service-name', service.name || `Service ${i + 1}`),
-          el('strong', 'event-card__service-time', time)
-        );
-        ul.append(item);
-      });
-      body.append(ul);
-    }
+    // Each service's start time in its own box, e.g. First service 7:30 am.
+    const ul = el('ul', 'event-card__services');
+    times.forEach((service, i) => {
+      const item = el('li', 'event-card__service');
+      item.append(
+        el('span', 'event-card__service-name', service.name || `Service ${i + 1}`),
+        el('strong', 'event-card__service-time', clock(service.start_time))
+      );
+      ul.append(item);
+    });
+    body.append(ul);
     if (event.description) body.append(el('p', 'event-card__desc', event.description));
 
     const register = safeUrl(event.registration_url);
