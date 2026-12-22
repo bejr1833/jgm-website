@@ -54,7 +54,12 @@ def poster_to_webp(upload):
 
 class EventAdminForm(forms.ModelForm):
     event_date = PickerDateTimeField(label="Starts")
-    end_date = PickerDateTimeField(label="Ends", required=False)
+    end_date = PickerDateTimeField(
+        label="Ends",
+        required=False,
+        help_text="Optional and not shown on the website. Keeps the event listed until then "
+                  "(otherwise it drops off once it starts).",
+    )
     poster_upload = forms.ImageField(
         label="Upload poster",
         required=False,
@@ -103,8 +108,7 @@ class PickerTimeField(forms.TimeField):
 
 class EventServiceForm(forms.ModelForm):
     start_time = PickerTimeField(label="Starts")
-    end_time = PickerTimeField(label="Ends", required=False)
 
     class Meta:
         model = EventService
-        fields = ("name", "start_time", "end_time")
+        fields = ("name", "start_time")
