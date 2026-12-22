@@ -76,6 +76,10 @@ services:
         value: https://jgm.church,https://www.jgm.church,https://jgm-website.onrender.com
       - key: CSRF_TRUSTED_ORIGINS
         value: https://jgm.church,https://www.jgm.church,https://jgm-website.onrender.com
+      # Optional: a YouTube Data API key makes live stream detection exact
+      # (otherwise the date and time in the stream titles are used). Set it in Render.
+      - key: YOUTUBE_API_KEY
+        sync: false
 
 databases:
   - name: jgm-db

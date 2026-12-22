@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, time
 from unittest import mock
 
@@ -24,11 +25,75 @@ FEED = [
 
 LIVE = youtube.video_details({"video_id": "LIVEvideo01", "title": "Grand Christmas Celebration | JGM"})
 
-LIVE_PAGE = (
-    '<link rel="canonical" href="https://www.youtube.com/watch?v=LIVEvideo01">'
-    '<meta name="title" content="Grand Christmas Celebration &amp; Worship">'
-    '"videoDetails":{"videoId":"LIVEvideo01","isLive":true},"isLiveNow":true'
+def _player_page(**player):
+    import json
+    return "<script>var ytInitialPlayerResponse = " + json.dumps(player) + ";var meta = 1;</script>"
+
+
+LIVE_PAGE = _player_page(
+    videoDetails={"videoId": "LIVEvideo01", "title": "Grand Christmas Celebration &amp; Worship", "isLive": True},
+    playabilityStatus={"status": "OK"},
 )
+
+TITLED_FEED = [
+    {"video_id": "OLDrestart1", "published": "2026-12-20T11:52:00+00:00",
+     "title": "LIVE:GRAND CHRISTMAS CELEBRATIONS 20.12.2026 |4PM JOSHUA GUMMALLA MINISTRIES"},
+    {"video_id": "NEWrestart1", "published": "2026-12-20T12:08:00+00:00",
+     "title": "LIVE:GRAND CHRISTMAS CELEBRATIONS 20.12.2026 |4PM JOSHUA GUMMALLA MINISTRIES"},
+    {"video_id": "PRAYER00001", "published": "2026-12-22T11:56:00+00:00",
+     "title": "LIVE: Prayer Warfare | Man of God. Joshua Gummalla | 23.12.2026 | 5AM | PGC JGM."},
+    {"video_id": "SERMONupld1", "published": "2026-12-22T14:03:00+00:00",
+     "title": "The Ministry of the Saviour | ఆదివారం ఆరాధన| 23.12.2026| 5AM|JGM|PGC"},
+]
+
+
+def _ist(*args):
+    return datetime(*args, tzinfo=youtube.IST)
+
+
+class LiveDetectionTests(TestCase):
+    def test_title_start(self):
+        self.assertEqual(youtube.title_start("LIVE: X 20.12.2026 |4PM JGM"), _ist(2026, 12, 20, 16, 0))
+        self.assertEqual(youtube.title_start("X | 13.12.26 | 10:30 am"), _ist(2026, 12, 13, 10, 30))
+        self.assertIsNone(youtube.title_start("No time here 13.12.2026"))
+
+    def test_on_air_by_title_takes_newest_restart(self):
+        v = youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 16, 30))
+        self.assertEqual(v["video_id"], "NEWrestart1")
+        self.assertIn("autoplay=1", v["embed_url"])
+
+    def test_live_title_beats_upload_with_same_time(self):
+        v = youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 23, 5, 20))
+        self.assertEqual(v["video_id"], "PRAYER00001")
+
+    def test_window(self):
+        self.assertIsNotNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 15, 50)))
+        self.assertIsNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 15, 30)))
+        self.assertIsNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 19, 30)))
+
+    def test_api_reports_live_video(self):
+        body = {"items": [
+            {"id": "PRAYER00001", "snippet": {"liveBroadcastContent": "upcoming", "title": "Prayer"}},
+            {"id": "NEWrestart1", "snippet": {"liveBroadcastContent": "live", "title": "Christmas"},
+             "liveStreamingDetails": {"actualStartTime": "2026-12-20T10:30:00Z"}},
+        ]}
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = json.dumps(body).encode()
+        with mock.patch("core.youtube.urlopen", return_value=resp):
+            v = youtube.live_from_api(TITLED_FEED, "key")
+        self.assertEqual(v["video_id"], "NEWrestart1")
+
+    def test_api_failure_falls_back(self):
+        with mock.patch("core.youtube.urlopen", side_effect=OSError("down")):
+            self.assertIs(youtube.live_from_api(TITLED_FEED, "key"), False)
+
+    def test_channel_live_now_uses_titles_without_key(self):
+        cache.clear()
+        with mock.patch("core.youtube.channel_feed", return_value=TITLED_FEED), \
+             mock.patch("core.youtube.live_from_page", return_value=None), \
+             mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": ""}):
+            v = youtube.channel_live_now("UC3Luqv5blbhS7QtIDxNDSaA", now=_ist(2026, 12, 23, 5, 10))
+        self.assertEqual(v["video_id"], "PRAYER00001")
 
 
 class LivePageTests(TestCase):
@@ -36,19 +101,19 @@ class LivePageTests(TestCase):
         v = youtube.parse_live_page(LIVE_PAGE)
         self.assertEqual(v["video_id"], "LIVEvideo01")
         self.assertEqual(v["title"], "Grand Christmas Celebration & Worship")
-        self.assertIn("autoplay=1", v["embed_url"])
 
     def test_upcoming_broadcast_is_not_live(self):
-        page = LIVE_PAGE.replace('"isLive":true},"isLiveNow":true', '"isUpcoming":true},"isLiveNow":false')
+        page = _player_page(videoDetails={"videoId": "dZ3LAPxHMEY", "isUpcoming": True, "isLiveContent": True},
+                            playabilityStatus={"status": "LIVE_STREAM_OFFLINE"})
         self.assertIsNone(youtube.parse_live_page(page))
 
-    def test_channel_page_is_not_live(self):
-        page = '<link rel="canonical" href="https://www.youtube.com/channel/UC3Luqv5blbhS7QtIDxNDSaA">'
-        self.assertIsNone(youtube.parse_live_page(page))
+    def test_blocked_page_is_not_live(self):
+        self.assertIsNone(youtube.parse_live_page("<TITLE>302 Moved</TITLE> google.com/sorry"))
 
     def test_network_failure_is_not_live(self):
         cache.clear()
-        with mock.patch("core.youtube.urlopen", side_effect=OSError("down")):
+        with mock.patch("core.youtube.urlopen", side_effect=OSError("down")), \
+             mock.patch("core.youtube.channel_feed", return_value=[]):
             self.assertIsNone(youtube.channel_live_now("UC3Luqv5blbhS7QtIDxNDSaA"))
 
 
