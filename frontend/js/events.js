@@ -54,6 +54,11 @@
     return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
   }
 
+  // A Date as "HH:MM" in India time.
+  function istClock(date) {
+    return date.toLocaleTimeString('en-GB', { ...tz, hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+
   function card(event) {
     const start = new Date(event.event_date);
     const li = el('li');
@@ -67,7 +72,15 @@
 
     const services = Array.isArray(event.services) ? event.services : [];
     const dateOnly = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const whenText = services.length ? dateOnly : when(event.event_date, event.end_date);
+    const end = event.end_date ? new Date(event.end_date) : null;
+    const sameDay = end && end.toLocaleDateString('en-IN', tz) === start.toLocaleDateString('en-IN', tz);
+    // A one-day event without listed services still gets its time in a box.
+    const times = services.length ? services : (end && !sameDay ? [] : [{
+      name: 'Time',
+      start_time: istClock(start),
+      end_time: sameDay ? istClock(end) : null
+    }]);
+    const whenText = times.length ? dateOnly : when(event.event_date, event.end_date);
 
     const body = el('div');
     body.append(
@@ -76,9 +89,9 @@
     );
 
     // More than one service: each with its own time, e.g. First service 7:30 am.
-    if (services.length) {
+    if (times.length) {
       const ul = el('ul', 'event-card__services');
-      services.forEach((service, i) => {
+      times.forEach((service, i) => {
         const item = el('li', 'event-card__service');
         const time = clock(service.start_time) + (service.end_time ? ` to ${clock(service.end_time)}` : '');
         item.append(
