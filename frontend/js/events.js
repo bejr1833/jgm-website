@@ -47,6 +47,13 @@
     return text;
   }
 
+  // "18:30" -> "6:30 pm"
+  function clock(hhmm) {
+    const [h, m] = String(hhmm || '').split(':').map(Number);
+    if (Number.isNaN(h)) return '';
+    return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  }
+
   function card(event) {
     const start = new Date(event.event_date);
     const li = el('li');
@@ -58,11 +65,30 @@
       el('span', 'event-card__month', start.toLocaleDateString('en-IN', { ...tz, month: 'short' }))
     );
 
+    const services = Array.isArray(event.services) ? event.services : [];
+    const dateOnly = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const whenText = services.length ? dateOnly : when(event.event_date, event.end_date);
+
     const body = el('div');
     body.append(
       el('h2', 't-h4 event-card__title', event.title),
-      el('p', 'event-card__when', [when(event.event_date, event.end_date), event.location].filter(Boolean).join(' · '))
+      el('p', 'event-card__when', [whenText, event.location].filter(Boolean).join(' · '))
     );
+
+    // More than one service: each with its own time, e.g. First service 7:30 am.
+    if (services.length) {
+      const ul = el('ul', 'event-card__services');
+      services.forEach((service, i) => {
+        const item = el('li', 'event-card__service');
+        const time = clock(service.start_time) + (service.end_time ? ` to ${clock(service.end_time)}` : '');
+        item.append(
+          el('span', 'event-card__service-name', service.name || `Service ${i + 1}`),
+          el('strong', 'event-card__service-time', time)
+        );
+        ul.append(item);
+      });
+      body.append(ul);
+    }
     if (event.description) body.append(el('p', 'event-card__desc', event.description));
 
     const register = safeUrl(event.registration_url);

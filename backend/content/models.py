@@ -80,6 +80,23 @@ class Event(models.Model):
 
 
 
+class EventService(models.Model):
+    """One service of an event, e.g. First service 7:30 AM, Second service 10:30 AM."""
+
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="services")
+    name = models.CharField(max_length=80, blank=True, help_text="e.g. First service")
+    start_time = models.TimeField()
+    end_time = models.TimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["start_time"]
+        verbose_name = "Service"
+        verbose_name_plural = "Services (if the event has more than one)"
+
+    def __str__(self):
+        return self.name or self.start_time.strftime("%I:%M %p")
+
+
 class Update(models.Model):
     """A highlight or news update shown on the homepage."""
 

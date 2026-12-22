@@ -7,8 +7,8 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 
-from .forms import EventAdminForm
-from .models import Event
+from .forms import EventAdminForm, EventServiceForm
+from .models import Event, EventService
 
 
 def png(size=(2400, 1200)):
@@ -68,6 +68,9 @@ class EventFormTests(TestCase):
 
 
 class EventApiTests(TestCase):
+    def setUp(self):
+        Event.objects.all().delete()  # start without the seeded events
+
     def test_events_list_points_at_uploaded_poster(self):
         form = EventAdminForm(data=form_data(), files={"poster_upload": png((800, 1000))})
         self.assertTrue(form.is_valid(), form.errors)
@@ -96,3 +99,30 @@ class EventApiTests(TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, 'type="time"')
         self.assertContains(page, 'enctype="multipart/form-data"')
+
+
+class EventServicesTests(TestCase):
+    def setUp(self):
+        Event.objects.all().delete()  # start without the seeded events
+
+    def test_service_form_accepts_12_hour_time(self):
+        form = EventServiceForm(data={"name": "Second service", "start_time": "10:30 AM", "end_time": ""})
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["start_time"].strftime("%H:%M"), "10:30")
+
+    def test_api_lists_services_in_time_order(self):
+        event = Event.objects.create(title="Christmas", slug="xmas", location="PGC", is_published=True,
+                                     event_date=timezone.now() + timedelta(days=2))
+        EventService.objects.create(event=event, name="Second service", start_time="10:30")
+        EventService.objects.create(event=event, name="First service", start_time="07:30")
+        services = self.client.get("/api/events/").json()["results"][0]["services"]
+        self.assertEqual([(s["name"], s["start_time"]) for s in services],
+                         [("First service", "07:30"), ("Second service", "10:30")])
+
+
+class SeededEventsTests(TestCase):
+    def test_watch_night_is_listed(self):
+        e = Event.objects.get(slug="watch-night-service-2026")
+        self.assertTrue(e.is_published)
+        self.assertEqual(timezone.localtime(e.event_date).strftime("%Y-%m-%d %H:%M"), "2026-12-31 19:00")
+        self.assertTrue(e.image_url.endswith("/assets/img/events/watch-night-2026.webp"))

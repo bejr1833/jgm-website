@@ -189,3 +189,24 @@ body.home::before {
 .home .missed { margin-bottom: 8px; }
 .home .updates__grid.is-carousel .update-card { box-shadow: none; }
 .home .ministry-card__name { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; }
+
+/* Upcoming events pop-up (js/event-popup.js) */
+.ev-pop { width:min(560px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:22px; overflow:auto; border:1px solid var(--c-line-strong); border-radius:var(--radius-md); background:linear-gradient(160deg,#0f2265,#070f33); color:var(--c-text); box-shadow:0 30px 80px rgba(2,5,18,.6); animation:ev-pop-in .35s var(--ease) }
+.ev-pop::backdrop { background:rgba(3,7,24,.72); backdrop-filter:blur(4px) }
+.ev-pop__close { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--c-line-strong); border-radius:50%; background:rgba(5,11,34,.6); color:#fff; cursor:pointer }
+.ev-pop__close svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round }
+.ev-pop__close:hover, .ev-pop__close:focus-visible { border-color:var(--gold) }
+.ev-pop__label { display:block; margin:4px 48px 14px 2px; color:var(--gold); font-size:13px; font-weight:600 }
+.ev-pop__poster { display:block; width:100%; height:auto; max-height:52dvh; object-fit:contain; border-radius:var(--radius-sm); background:rgba(255,255,255,.04) }
+.ev-pop__body { padding:16px 2px 4px }
+.ev-pop__title { margin:0 0 6px; color:#fff; font-size:clamp(21px, 3vw, 26px); line-height:1.2 }
+.ev-pop__when { margin:0; color:#fff; font-weight:600 }
+.ev-pop__where { margin:4px 0 0; color:var(--c-text-muted); font-size:15px }
+.ev-pop__nav { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px; color:var(--c-text-muted); font-size:14px }
+.ev-pop__arrow { width:36px; height:36px; border:1px solid var(--c-line-strong); border-radius:50%; background:none; color:#fff; font-size:22px; line-height:1; cursor:pointer }
+.ev-pop__arrow:hover, .ev-pop__arrow:focus-visible { border-color:var(--gold) }
+.ev-pop__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px }
+.ev-pop__actions .btn { flex:1 1 160px; justify-content:center }
+.ev-pop__later { background:transparent; font:inherit; cursor:pointer }
+@keyframes ev-pop-in { from { opacity:0; transform:translateY(16px) scale(.98) } }
+@media (prefers-reduced-motion:reduce) { .ev-pop { animation:none } }
