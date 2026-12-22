@@ -1,4 +1,6 @@
-from django.http import JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
+from django.db.models import BooleanField, ExpressionWrapper, Q
+from django.urls import reverse
 from django.utils import timezone
 
 from core import youtube
@@ -30,11 +32,33 @@ def updates_list(request):
     return JsonResponse({"success": True, "results": results})
 
 
+def _poster_url(request, event):
+    """The uploaded poster's address, else the pasted poster link."""
+    has_poster = getattr(event, "has_poster", None)
+    if has_poster if has_poster is not None else event.poster:
+        path = reverse("event-poster", args=[event.pk])
+        return request.build_absolute_uri(f"{path}?v={int(event.updated_at.timestamp())}")
+    return event.image_url
+
+
+def event_poster(request, pk):
+    """Serve an uploaded event poster (stored in the database)."""
+    event = Event.objects.filter(pk=pk).exclude(poster=None).only("poster", "poster_type").first()
+    if not event or not event.poster:
+        raise Http404("No poster")
+    response = HttpResponse(bytes(event.poster), content_type=event.poster_type or "image/webp")
+    response["Cache-Control"] = "public, max-age=604800"
+    response["Cross-Origin-Resource-Policy"] = "cross-origin"
+    return response
+
+
 def events_list(request):
     """Published events that have not finished yet, soonest first."""
     now = timezone.now()
     events = [
-        e for e in Event.objects.filter(is_published=True).order_by("event_date")
+        e for e in Event.objects.filter(is_published=True).defer("poster")
+        .annotate(has_poster=ExpressionWrapper(Q(poster__isnull=False), output_field=BooleanField()))
+        .order_by("event_date")
         if (e.end_date or e.event_date) >= now
     ][:20]
 
@@ -47,7 +71,7 @@ def events_list(request):
             "event_date": e.event_date.isoformat(),
             "end_date": e.end_date.isoformat() if e.end_date else None,
             "location": e.location,
-            "image_url": e.image_url,
+            "image_url": _poster_url(request, e),
             "registration_url": e.registration_url,
             "is_featured": e.is_featured,
         }

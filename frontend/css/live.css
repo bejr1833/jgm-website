@@ -48,11 +48,18 @@
 .event-card__when { margin:0 0 10px; color:var(--c-label); font-size:14px; font-weight:600 }
 .event-card__desc { margin:0; color:var(--c-text-muted); white-space:pre-line }
 .event-card .btn { margin-top:18px }
+.event-card--poster { grid-template-columns:260px minmax(0,1fr); align-items:start }
+.event-card__poster { display:block; overflow:hidden; border-radius:var(--radius-sm); border:1px solid var(--c-line-strong); background:rgba(255,255,255,.04) }
+.event-card__poster img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain }
+.event-card__main { display:grid; grid-template-columns:112px minmax(0,1fr); gap:24px }
 @media (max-width:900px) {
   .live { grid-template-columns:1fr }
+  .event-card--poster { grid-template-columns:200px minmax(0,1fr) }
+  .event-card__main { grid-template-columns:1fr; gap:14px }
+  .event-card--poster .event-card__date { flex-direction:row; gap:10px; justify-self:start; padding:8px 14px }
 }
 @media (max-width:520px) {
-  .event-card { grid-template-columns:1fr }
+  .event-card, .event-card--poster, .event-card__main { grid-template-columns:1fr }
   .event-card__date { flex-direction:row; gap:10px; justify-self:start; padding:8px 14px }
   .event-card__day { font-size:24px }
   .event-card__month { margin-top:0 }

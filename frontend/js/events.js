@@ -61,9 +61,9 @@
     const body = el('div');
     body.append(
       el('h2', 't-h4 event-card__title', event.title),
-      el('p', 'event-card__when', [when(event.event_date, event.end_date), event.location].filter(Boolean).join(' · ')),
-      el('p', 'event-card__desc', event.description)
+      el('p', 'event-card__when', [when(event.event_date, event.end_date), event.location].filter(Boolean).join(' · '))
     );
+    if (event.description) body.append(el('p', 'event-card__desc', event.description));
 
     const register = safeUrl(event.registration_url);
     if (register) {
@@ -74,7 +74,28 @@
       body.append(button);
     }
 
-    article.append(date, body);
+    const posterUrl = safeUrl(event.image_url);
+    if (posterUrl) {
+      // Poster on the left, opens full size in a new tab.
+      const link = el('a', 'event-card__poster');
+      link.href = posterUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${event.title} poster (opens full size)`);
+      const img = el('img');
+      img.src = posterUrl;
+      img.alt = `${event.title} poster`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      link.append(img);
+
+      const main = el('div', 'event-card__main');
+      main.append(date, body);
+      article.classList.add('event-card--poster');
+      article.append(link, main);
+    } else {
+      article.append(date, body);
+    }
     li.append(article);
     return li;
   }

@@ -1,3 +1,98 @@
-from django.test import TestCase
+from datetime import datetime, timedelta
+from io import BytesIO
 
-# Create your tests here.
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.utils import timezone
+from PIL import Image
+
+from .forms import EventAdminForm
+from .models import Event
+
+
+def png(size=(2400, 1200)):
+    out = BytesIO()
+    Image.new("RGB", size, (20, 40, 120)).save(out, "PNG")
+    return SimpleUploadedFile("poster.png", out.getvalue(), content_type="image/png")
+
+
+def form_data(**extra):
+    data = {
+        "title": "Christmas Service", "slug": "christmas-service", "description": "",
+        "location": "Penuel Gospel Church",
+        "event_date_0": "2099-12-25", "event_date_1": "7:30 AM",
+        "end_date_0": "2099-12-25", "end_date_1": "13:00",
+        "image_url": "", "registration_url": "", "is_published": "on",
+    }
+    data.update(extra)
+    return data
+
+
+class EventFormTests(TestCase):
+    def test_12_hour_and_24_hour_times_and_blank_description(self):
+        form = EventAdminForm(data=form_data())
+        self.assertTrue(form.is_valid(), form.errors)
+        start = timezone.localtime(form.cleaned_data["event_date"])
+        self.assertEqual((start.hour, start.minute), (7, 30))
+        self.assertEqual(timezone.localtime(form.cleaned_data["end_date"]).hour, 13)
+
+    def test_any_minute_from_the_picker(self):
+        form = EventAdminForm(data=form_data(event_date_1="18:45", end_date_1="9:15 PM"))
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(timezone.localtime(form.cleaned_data["event_date"]).minute, 45)
+
+    def test_end_before_start_is_refused(self):
+        form = EventAdminForm(data=form_data(end_date_1="6:00 AM"))
+        self.assertFalse(form.is_valid())
+        self.assertIn("end_date", form.errors)
+
+    def test_widget_uses_native_pickers(self):
+        html = str(EventAdminForm()["event_date"])
+        self.assertIn('type="date"', html)
+        self.assertIn('type="time"', html)
+
+    def test_poster_upload_is_resized_to_webp(self):
+        form = EventAdminForm(data=form_data(), files={"poster_upload": png()})
+        self.assertTrue(form.is_valid(), form.errors)
+        event = form.save()
+        image = Image.open(BytesIO(bytes(event.poster)))
+        self.assertEqual(image.format, "WEBP")
+        self.assertEqual(max(image.size), 1600)
+
+    def test_remove_poster(self):
+        event = EventAdminForm(data=form_data(), files={"poster_upload": png()}).save()
+        form = EventAdminForm(data=form_data(remove_poster="on"), instance=event)
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertIsNone(form.save().poster)
+
+
+class EventApiTests(TestCase):
+    def test_events_list_points_at_uploaded_poster(self):
+        form = EventAdminForm(data=form_data(), files={"poster_upload": png((800, 1000))})
+        self.assertTrue(form.is_valid(), form.errors)
+        event = form.save()
+        data = self.client.get("/api/events/").json()["results"]
+        self.assertIn(f"/api/events/{event.pk}/poster/", data[0]["image_url"])
+        poster = self.client.get(f"/api/events/{event.pk}/poster/")
+        self.assertEqual(poster["Content-Type"], "image/webp")
+        self.assertEqual(Image.open(BytesIO(poster.content)).size, (800, 1000))
+
+    def test_pasted_link_used_without_upload(self):
+        Event.objects.create(title="A", slug="a", location="X", is_published=True,
+                             event_date=timezone.now() + timedelta(days=1),
+                             image_url="https://example.com/p.jpg")
+        self.assertEqual(self.client.get("/api/events/").json()["results"][0]["image_url"],
+                         "https://example.com/p.jpg")
+
+    @override_settings(STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    })
+    def test_admin_add_page_renders(self):
+        User.objects.create_superuser("admin", "admin@example.com", "pw")
+        self.client.login(username="admin", password="pw")
+        page = self.client.get("/admin/content/event/add/")
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'type="time"')
+        self.assertContains(page, 'enctype="multipart/form-data"')
