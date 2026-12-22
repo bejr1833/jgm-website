@@ -4,7 +4,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 from PIL import Image, ImageOps
 
-from .models import Event
+from .models import Event, EventService
 
 # Typed times are accepted as 18:30, 6:30 PM, 6:30pm or 6 PM.
 TIME_FORMATS = ["%H:%M", "%H:%M:%S", "%I:%M %p", "%I:%M%p", "%I %p", "%I%p"]
@@ -91,3 +91,20 @@ class EventAdminForm(forms.ModelForm):
         if commit:
             event.save()
         return event
+
+
+class PickerTimeField(forms.TimeField):
+    widget = forms.TimeInput(format="%H:%M", attrs={"type": "time", "step": 60})
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("input_formats", TIME_FORMATS)
+        super().__init__(**kwargs)
+
+
+class EventServiceForm(forms.ModelForm):
+    start_time = PickerTimeField(label="Starts")
+    end_time = PickerTimeField(label="Ends", required=False)
+
+    class Meta:
+        model = EventService
+        fields = ("name", "start_time", "end_time")

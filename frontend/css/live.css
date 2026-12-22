@@ -48,6 +48,10 @@
 .event-card__when { margin:0 0 10px; color:var(--c-label); font-size:14px; font-weight:600 }
 .event-card__desc { margin:0; color:var(--c-text-muted); white-space:pre-line }
 .event-card .btn { margin-top:18px }
+.event-card__services { display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 12px; padding:0; list-style:none }
+.event-card__service { display:flex; flex-direction:column; gap:2px; padding:10px 16px; border:1px solid rgba(var(--gold-rgb),.38); border-radius:var(--radius-sm) }
+.event-card__service-name { color:var(--c-label); font-size:12px; font-weight:600 }
+.event-card__service-time { color:#fff; font-size:18px; font-weight:700; line-height:1.2 }
 .event-card--poster { grid-template-columns:260px minmax(0,1fr); align-items:start }
 .event-card__poster { display:block; overflow:hidden; border-radius:var(--radius-sm); border:1px solid var(--c-line-strong); background:rgba(255,255,255,.04) }
 .event-card__poster img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain }

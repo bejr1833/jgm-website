@@ -2,8 +2,8 @@ from django.contrib import admin
 from django.urls import reverse
 from django.utils.html import format_html
 
-from .forms import EventAdminForm
-from .models import Event, Ministry, Programme, Update
+from .forms import EventAdminForm, EventServiceForm
+from .models import Event, EventService, Ministry, Programme, Update
 
 
 @admin.register(Programme)
@@ -24,8 +24,16 @@ class MinistryAdmin(admin.ModelAdmin):
     ordering = ("sort_order", "name")
 
 
+class EventServiceInline(admin.TabularInline):
+    model = EventService
+    form = EventServiceForm
+    extra = 2
+    max_num = 6
+
+
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
+    inlines = (EventServiceInline,)
     list_display = ("title", "event_date", "location", "is_published", "is_featured")
     list_filter = ("is_published", "is_featured", "event_date")
     search_fields = ("title", "description", "location")
@@ -36,7 +44,11 @@ class EventAdmin(admin.ModelAdmin):
     readonly_fields = ("poster_preview",)
     fieldsets = (
         (None, {"fields": ("title", "slug", "description", "location")}),
-        ("When", {"fields": ("event_date", "end_date")}),
+        ("When", {
+            "fields": ("event_date", "end_date"),
+            "description": "Date and time of the event (the first service). "
+                           "More than one service? Add each one under Services below.",
+        }),
         ("Poster", {"fields": ("poster_preview", "poster_upload", "remove_poster", "image_url")}),
         ("Links and visibility", {"fields": ("registration_url", "is_published", "is_featured")}),
     )

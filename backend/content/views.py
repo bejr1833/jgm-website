@@ -58,6 +58,7 @@ def events_list(request):
     events = [
         e for e in Event.objects.filter(is_published=True).defer("poster")
         .annotate(has_poster=ExpressionWrapper(Q(poster__isnull=False), output_field=BooleanField()))
+        .prefetch_related("services")
         .order_by("event_date")
         if (e.end_date or e.event_date) >= now
     ][:20]
@@ -74,6 +75,14 @@ def events_list(request):
             "image_url": _poster_url(request, e),
             "registration_url": e.registration_url,
             "is_featured": e.is_featured,
+            "services": [
+                {
+                    "name": sv.name,
+                    "start_time": sv.start_time.strftime("%H:%M"),
+                    "end_time": sv.end_time.strftime("%H:%M") if sv.end_time else None,
+                }
+                for sv in e.services.all()
+            ],
         }
         for e in events
     ]
