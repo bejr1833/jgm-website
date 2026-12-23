@@ -49,7 +49,7 @@
   .nav__link { display:block; padding:14px 4px; border-bottom:1px solid rgba(175,192,245,.1) }
   .nav__give { display:flex; width:100%; margin-top:12px }
 }
-@media (min-width:901px) {
+@media (min-width:900.02px) {
   .nav__give { display:none }
 }
 .hero { position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:clamp(640px,100svh,900px); background-color:var(--c-bg-hero) }
@@ -293,7 +293,7 @@
 .to-top.is-shown { opacity:1; translate:none; pointer-events:auto }
 .to-top:hover { background:var(--gold-fill); color:#0a1336 }
 .to-top svg { width:20px; height:20px }
-@media (min-width:901px) { .to-top { right:22px; bottom:24px } }
+@media (min-width:900.02px) { .to-top { right:22px; bottom:24px } }
 @media (prefers-reduced-motion:reduce) {
   .btn.btn--give::after { animation:none }
   .scroll-progress, .btn.btn--give:not(.btn--connect)::after { display:none }
@@ -385,3 +385,12 @@
   .social-rail__link::after { display:none }
 }
 @media (prefers-reduced-motion:reduce) { .social-rail { animation:none } }
+/* Small laptops and tablets held sideways: tighter header so Connect and Give always fit */
+@media (min-width:900.02px) and (max-width:1160px) {
+  .site-header__inner, .sub-header__inner { gap:16px }
+  .nav__list { gap:clamp(12px,calc(12px + (100vw - 900px)*.12),36px); letter-spacing:.02em }
+  .site-header__actions .btn { min-width:0; padding-inline:18px }
+}
+@media (min-width:900.02px) and (max-width:960px) {
+  .site-header__inner, .sub-header__inner { padding-inline:24px }
+}
