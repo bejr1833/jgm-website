@@ -9,11 +9,16 @@ import threading
 
 import requests
 from django.conf import settings
+from django.db import connection
+
+from .models import PrayerRequest
 
 log = logging.getLogger(__name__)
 
 BREVO_URL = "https://api.brevo.com/v3/smtp/email"
 TIMEOUT = 15
+SHEET_TIMEOUT = 40  # Apps Script can be slow to wake up
+MAX_FAILURES = 3    # in a row, then wait for the next try
 
 
 def request_id(prayer):
@@ -34,11 +39,38 @@ def push_to_sheet(prayer):
         "request": prayer.request_text,
         "keep_private": "Yes" if prayer.is_confidential else "No",
     }
-    resp = requests.post(url, json=payload, timeout=TIMEOUT)
+    resp = requests.post(url, json=payload, timeout=SHEET_TIMEOUT)
     ok = resp.ok and '"ok":true' in resp.text.replace(" ", "")
     if not ok:
         log.warning("Prayer sheet sync failed: %s %s", resp.status_code, resp.text[:200])
     return ok
+
+
+def sync_sheet():
+    """Copy every request that is not in the sheet yet, oldest first. The sheet
+    keeps one row per Request ID, so sending one twice is harmless."""
+    waiting = PrayerRequest.objects.filter(in_sheet=False).order_by("pk")
+    if not (settings.PRAYER_SHEET_WEBHOOK_URL and settings.PRAYER_SHEET_TOKEN):
+        log.warning("Prayer sheet is not connected: set PRAYER_SHEET_WEBHOOK_URL and "
+                    "PRAYER_SHEET_TOKEN. Requests waiting: %s", waiting.count())
+        return 0
+    sent = failures = 0
+    for prayer in list(waiting.all()):
+        try:
+            ok = push_to_sheet(prayer)
+        except requests.RequestException as exc:
+            # Only the error type: the full text can include the private sheet URL
+            log.warning("Prayer sheet not reachable: %s", type(exc).__name__)
+            ok = False
+        if ok:
+            PrayerRequest.objects.filter(pk=prayer.pk).update(in_sheet=True)
+            sent, failures = sent + 1, 0
+        else:
+            failures += 1
+            if failures >= MAX_FAILURES:
+                break
+    log.warning("Prayer sheet: %s copied, %s still waiting", sent, waiting.count())
+    return sent
 
 
 def _send(to_email, to_name, subject, html_body, reply_to=None):
@@ -119,13 +151,24 @@ def send_emails(prayer):
               team_html(prayer), reply_to=reply)
 
 
-def run(prayer):
-    for step in (push_to_sheet, send_emails):
+def run(prayer=None):
+    """Emails for a new request, then the sheet. Without a request: only the sheet."""
+    steps = [sync_sheet]
+    if prayer:
+        steps.insert(0, lambda: send_emails(prayer))
+    for step in steps:
         try:
-            step(prayer)
+            step()
         except Exception:  # never let follow-up break the form
-            log.exception("Prayer request follow-up step %s failed", step.__name__)
+            log.exception("Prayer request follow-up failed")
 
 
-def start(prayer):
-    threading.Thread(target=run, args=(prayer,), daemon=True).start()
+def _run_and_close(prayer):
+    try:
+        run(prayer)
+    finally:
+        connection.close()
+
+
+def start(prayer=None):
+    threading.Thread(target=_run_and_close, args=(prayer,), daemon=True).start()

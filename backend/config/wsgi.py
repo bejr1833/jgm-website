@@ -14,3 +14,8 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
 application = get_wsgi_application()
+
+# On every start, send prayer requests that have not reached the Google Sheet yet
+from submissions import followup  # noqa: E402  (needs Django to be set up first)
+
+followup.start()

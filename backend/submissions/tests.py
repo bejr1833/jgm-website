@@ -69,6 +69,35 @@ class FollowupTests(TestCase):
         with mock.patch("submissions.followup.requests.post", side_effect=OSError("down")):
             followup.run(self.make())  # no exception
 
+    @override_settings(**SHEET, BREVO_API_KEY="")
+    def test_missed_requests_are_sent_later_and_only_once(self):
+        old, new = self.make(), self.make(full_name="Second Person")
+        with mock.patch("submissions.followup.requests.post",
+                        side_effect=followup.requests.ConnectionError("down")):
+            followup.run(old)
+        self.assertEqual(PrayerRequest.objects.filter(in_sheet=False).count(), 2)
+        with mock.patch("submissions.followup.requests.post", return_value=ok_response()) as post:
+            followup.run()
+            followup.run()
+        self.assertEqual([c.kwargs["json"]["request_id"] for c in post.call_args_list],
+                         [followup.request_id(old), followup.request_id(new)])
+        self.assertFalse(PrayerRequest.objects.filter(in_sheet=False).exists())
+
+    @override_settings(**SHEET, BREVO_API_KEY="")
+    def test_refused_request_stays_waiting(self):
+        self.make()
+        with mock.patch("submissions.followup.requests.post",
+                        return_value=ok_response('{"ok":false,"error":"unauthorised"}')):
+            followup.run()
+        self.assertTrue(PrayerRequest.objects.filter(in_sheet=False).exists())
+
+    @override_settings(**SHEET, **BREVO)
+    def test_catching_up_sends_no_emails(self):
+        self.make()
+        with mock.patch("submissions.followup.requests.post", return_value=ok_response()) as post:
+            followup.run()
+        self.assertEqual([c.args[0] for c in post.call_args_list], [SHEET["PRAYER_SHEET_WEBHOOK_URL"]])
+
     def test_html_is_escaped(self):
         p = self.make(full_name="<b>Eve</b>", request_text="<script>x</script> please pray")
         self.assertNotIn("<script>", followup.team_html(p))

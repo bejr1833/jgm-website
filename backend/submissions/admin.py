@@ -11,11 +11,13 @@ class PrayerRequestAdmin(admin.ModelAdmin):
         "email",
         "status",
         "is_confidential",
+        "in_sheet",
         "created_at",
     )
 
     list_filter = (
         "status",
+        "in_sheet",
         "is_confidential",
         "created_at",
     )
@@ -28,6 +30,7 @@ class PrayerRequestAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
+        "in_sheet",
         "created_at",
         "updated_at",
     )

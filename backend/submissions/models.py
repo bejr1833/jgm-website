@@ -24,6 +24,12 @@ class PrayerRequest(models.Model):
         default="NEW"
     )
 
+    in_sheet = models.BooleanField(
+        "in Google Sheet",
+        default=False,
+        help_text="Ticked once the request is copied to the sheet. Unticked ones are sent again automatically.",
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
