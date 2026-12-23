@@ -162,3 +162,12 @@ class NewPostersMigrationTests(TestCase):
         self.assertIsNone(e.poster)
         self.assertTrue(e.image_url.endswith("/christmas-2026.webp"))
         self.assertEqual(Event.objects.filter(slug="new-year-services-2027").count(), 1)
+
+    def test_christmas_uses_the_wide_poster(self):
+        from importlib import import_module
+        from django.apps import apps
+        base = "https://jgm.church/assets/img/events/"
+        Event.objects.create(title="Christmas", slug="xmas", location="PGC", event_date=timezone.now(),
+                             image_url=base + "christmas-2026.webp")
+        import_module("content.migrations.0009_christmas_wide_poster").Migration.operations[0].code(apps, None)
+        self.assertEqual(Event.objects.get(slug="xmas").image_url, base + "christmas-2026-wide.webp")
