@@ -3,7 +3,7 @@ from unittest import mock
 from django.test import TestCase, override_settings
 
 from . import followup
-from .models import PrayerRequest
+from .models import PrayerRequest, Question
 
 SHEET = dict(PRAYER_SHEET_WEBHOOK_URL="https://script.google.com/macros/s/x/exec",
              PRAYER_SHEET_TOKEN="t0ken")
@@ -97,6 +97,30 @@ class FollowupTests(TestCase):
         with mock.patch("submissions.followup.requests.post", return_value=ok_response()) as post:
             followup.run()
         self.assertEqual([c.args[0] for c in post.call_args_list], [SHEET["PRAYER_SHEET_WEBHOOK_URL"]])
+
+    @override_settings(**SHEET, **BREVO)
+    def test_questions_go_to_the_sheet_without_emails(self):
+        q = Question.objects.create(name="Asha", email="asha@example.org",
+                                    message="What time is the youth meeting?")
+        with mock.patch("submissions.followup.requests.post", return_value=ok_response()) as post:
+            followup.run()
+            followup.run()
+        post.assert_called_once()
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(body["request_id"], f"Q-{q.pk:05d}")
+        self.assertEqual(body["request"], "[Question] What time is the youth meeting?")
+        self.assertEqual(body["email"], "asha@example.org")
+        q.refresh_from_db()
+        self.assertTrue(q.in_sheet)
+
+    def test_question_form_starts_the_copy(self):
+        with mock.patch("submissions.followup.start") as start:
+            r = self.client.post("/api/questions/", {
+                "name": "Asha", "email": "asha@example.org",
+                "message": "What time is the youth meeting?",
+            }, content_type="application/json")
+        self.assertEqual(r.status_code, 201, r.content)
+        start.assert_called_once_with()
 
     def test_html_is_escaped(self):
         p = self.make(full_name="<b>Eve</b>", request_text="<script>x</script> please pray")

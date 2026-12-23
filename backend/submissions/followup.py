@@ -11,7 +11,7 @@ import requests
 from django.conf import settings
 from django.db import connection
 
-from .models import PrayerRequest
+from .models import PrayerRequest, Question
 
 log = logging.getLogger(__name__)
 
@@ -25,19 +25,38 @@ def request_id(prayer):
     return f"PR-{prayer.pk:05d}"
 
 
-def push_to_sheet(prayer):
-    url, token = settings.PRAYER_SHEET_WEBHOOK_URL, settings.PRAYER_SHEET_TOKEN
-    if not (url and token):
-        return False
-    payload = {
-        "token": token,
+def prayer_row(prayer):
+    return {
         "request_id": request_id(prayer),
-        "received_on": prayer.created_at.astimezone().strftime("%d %b %Y, %I:%M %p"),
         "name": prayer.full_name,
         "mobile": prayer.phone,
         "email": prayer.email,
         "request": prayer.request_text,
         "keep_private": "Yes" if prayer.is_confidential else "No",
+    }
+
+
+def question_row(question):
+    """Questions share the prayer requests tab, marked by the Q- number and [Question]."""
+    return {
+        "request_id": f"Q-{question.pk:05d}",
+        "name": question.name,
+        "mobile": "",
+        "email": question.email,
+        "request": f"[Question] {question.message}",
+        "keep_private": "",
+    }
+
+
+def push_to_sheet(item):
+    url, token = settings.PRAYER_SHEET_WEBHOOK_URL, settings.PRAYER_SHEET_TOKEN
+    if not (url and token):
+        return False
+    row = question_row(item) if isinstance(item, Question) else prayer_row(item)
+    payload = {
+        "token": token,
+        "received_on": item.created_at.astimezone().strftime("%d %b %Y, %I:%M %p"),
+        **row,
     }
     resp = requests.post(url, json=payload, timeout=SHEET_TIMEOUT)
     ok = resp.ok and '"ok":true' in resp.text.replace(" ", "")
@@ -47,29 +66,32 @@ def push_to_sheet(prayer):
 
 
 def sync_sheet():
-    """Copy every request that is not in the sheet yet, oldest first. The sheet
-    keeps one row per Request ID, so sending one twice is harmless."""
-    waiting = PrayerRequest.objects.filter(in_sheet=False).order_by("pk")
+    """Copy every request and question that is not in the sheet yet, oldest first.
+    The sheet keeps one row per Request ID, so sending one twice is harmless."""
+    def waiting():
+        items = [i for m in (PrayerRequest, Question) for i in m.objects.filter(in_sheet=False)]
+        return sorted(items, key=lambda i: i.created_at)
+
     if not (settings.PRAYER_SHEET_WEBHOOK_URL and settings.PRAYER_SHEET_TOKEN):
         log.warning("Prayer sheet is not connected: set PRAYER_SHEET_WEBHOOK_URL and "
-                    "PRAYER_SHEET_TOKEN. Requests waiting: %s", waiting.count())
+                    "PRAYER_SHEET_TOKEN. Waiting: %s", len(waiting()))
         return 0
     sent = failures = 0
-    for prayer in list(waiting.all()):
+    for item in waiting():
         try:
-            ok = push_to_sheet(prayer)
+            ok = push_to_sheet(item)
         except requests.RequestException as exc:
             # Only the error type: the full text can include the private sheet URL
             log.warning("Prayer sheet not reachable: %s", type(exc).__name__)
             ok = False
         if ok:
-            PrayerRequest.objects.filter(pk=prayer.pk).update(in_sheet=True)
+            type(item).objects.filter(pk=item.pk).update(in_sheet=True)
             sent, failures = sent + 1, 0
         else:
             failures += 1
             if failures >= MAX_FAILURES:
                 break
-    log.warning("Prayer sheet: %s copied, %s still waiting", sent, waiting.count())
+    log.warning("Prayer sheet: %s copied, %s still waiting", sent, len(waiting()))
     return sent
 
 

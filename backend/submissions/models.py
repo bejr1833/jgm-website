@@ -46,6 +46,12 @@ class Question(models.Model):
     email = models.EmailField()
     message = models.TextField()
 
+    in_sheet = models.BooleanField(
+        "in Google Sheet",
+        default=False,
+        help_text="Ticked once the question is copied to the sheet. Unticked ones are sent again automatically.",
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

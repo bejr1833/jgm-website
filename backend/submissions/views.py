@@ -51,6 +51,7 @@ class QuestionCreateAPIView(APIView):
 
         if serializer.is_valid():
             serializer.save()
+            followup.start()  # Google Sheet, in the background
 
             return Response(
                 {
