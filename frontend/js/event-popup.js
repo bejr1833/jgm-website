@@ -50,7 +50,7 @@
     const date = start.toLocaleDateString('en-IN', { ...tz, weekday: 'long', day: 'numeric', month: 'long' });
     const services = Array.isArray(event.services) ? event.services : [];
     if (services.length) {
-      return `${date} · ${services.map((s) => clock(s.start_time)).join(' & ')}`;
+      return `${date} · ${services.map((s) => clock(s.start_time)).join(', ').replace(/, ([^,]*)$/, ' & $1')}`;
     }
     return `${date} · ${start.toLocaleTimeString('en-IN', { ...tz, hour: 'numeric', minute: '2-digit' })}`;
   }

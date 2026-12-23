@@ -125,7 +125,7 @@ class SeededEventsTests(TestCase):
         e = Event.objects.get(slug="watch-night-service-2026")
         self.assertTrue(e.is_published)
         self.assertEqual(timezone.localtime(e.event_date).strftime("%Y-%m-%d %H:%M"), "2026-12-31 19:00")
-        self.assertTrue(e.image_url.endswith("/assets/img/events/watch-night-2026.webp"))
+        self.assertTrue(e.image_url.endswith("/assets/img/events/watch-night-2026-v2.webp"))
 
 
 class ChristmasServicesMigrationTests(TestCase):
@@ -141,3 +141,24 @@ class ChristmasServicesMigrationTests(TestCase):
         migration.add_services(apps, None)
         self.assertEqual([(s.name, s.start_time.strftime("%H:%M")) for s in event.services.all()],
                          [("First service", "07:30"), ("Second service", "10:30")])
+
+
+class NewPostersMigrationTests(TestCase):
+    def test_new_year_has_three_services(self):
+        e = Event.objects.get(slug="new-year-services-2027")
+        self.assertEqual(timezone.localtime(e.event_date).strftime("%Y-%m-%d %H:%M"), "2027-01-01 07:30")
+        self.assertEqual([s.start_time.strftime("%H:%M") for s in e.services.all()], ["07:30", "10:30", "18:00"])
+
+    def test_christmas_gets_the_new_poster(self):
+        from datetime import datetime
+        from importlib import import_module
+        from zoneinfo import ZoneInfo
+        from django.apps import apps
+        Event.objects.create(title="Christmas Service", slug="christmas-service", location="PGC",
+                             poster=b"old", poster_type="image/webp",
+                             event_date=datetime(2026, 12, 25, 7, 30, tzinfo=ZoneInfo("Asia/Kolkata")))
+        import_module("content.migrations.0008_new_posters_and_new_year_2027").update_events(apps, None)
+        e = Event.objects.get(slug="christmas-service")
+        self.assertIsNone(e.poster)
+        self.assertTrue(e.image_url.endswith("/christmas-2026.webp"))
+        self.assertEqual(Event.objects.filter(slug="new-year-services-2027").count(), 1)
