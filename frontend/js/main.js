@@ -96,7 +96,6 @@
   const headline = document.querySelector('[data-live-headline]');
   const countdownEl = document.querySelector('[data-live-countdown]');
   const upcomingEl = document.querySelector('[data-live-upcoming]');
-  const descEl = document.querySelector('[data-live-desc]');
   const youtubeBtn = document.querySelector('[data-live-youtube]');
   const subscribeBtn = document.querySelector('[data-live-subscribe]');
 
@@ -209,10 +208,6 @@
     }));
   }
 
-  function setDesc(text) {
-    if (descEl) descEl.textContent = text;
-  }
-
   function stopCountdown() {
     if (countdownInterval) {
       clearInterval(countdownInterval);
@@ -279,7 +274,6 @@
       const current = data.current_service || (data.live_services || [])[0] || {};
 
       setStatus(`STREAM IS LIVE NOW: ${current.name || ''}`, true);
-      setDesc(`We're live on YouTube right now${current.name ? `: ${current.name}` : ''}. Watch it here, or open it in YouTube.`);
       if (headline) headline.textContent = current.name || 'We are live now';
       if (countdownEl) countdownEl.textContent = 'Streaming live now on our YouTube channel.';
 
@@ -295,7 +289,6 @@
 
     if (data.status === 'upcoming' && next) {
       setStatus(`NEXT STREAM: ${next.name}`, false, 'Scheduled');
-      setDesc('Scheduled on our YouTube channel. The stream plays right here when it starts.');
       setThumb(next.thumbnail_url, next.video_title || next.name);
       setButton(youtubeBtn, next.stream_url, 'Get a reminder on YouTube');
       renderNext(next);
@@ -306,7 +299,6 @@
     stopCountdown();
     currentStartTime = null;
     setStatus('Offline');
-    setDesc('Nothing is scheduled on YouTube right now. When we go live, the stream plays right here.');
     if (headline) headline.textContent = 'No stream scheduled';
     if (last && last.watch_url) {
       setThumb(last.thumbnail_url, last.title || last.name);
