@@ -29,14 +29,14 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&family=Bebas+Neue&family=Noto+Serif+Telugu:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cinzel:wght@700&family=Bebas+Neue&family=Noto+Serif+Telugu:wght@600&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/tokens.css?v=3">
   <link rel="stylesheet" href="/css/base.css?v=8">
   <link rel="stylesheet" href="/css/components.css?v=32">
   <link rel="stylesheet" href="/css/tv-programmes.css?v=12">
-  <link rel="stylesheet" href="/css/live.css?v=13">
+  <link rel="stylesheet" href="/css/live.css?v=14">
 <link rel="stylesheet" href="/css/home.css?v=14">
 
   <!-- Preload the hero images -->
@@ -70,7 +70,7 @@
   </script>
 
   <script src="/js/config.js?v=3" defer></script>
-  <script src="/js/main.js?v=13" defer></script>
+  <script src="/js/main.js?v=14" defer></script>
   <script src="/js/updates.js?v=3" defer></script><script src="/js/event-popup.js?v=2" defer></script>
 </head>
 
@@ -140,7 +140,7 @@
         <iframe
           hidden
           data-live-frame
-          title="Joshua Gummalla Ministries Sunday live stream"
+          title="Joshua Gummalla Ministries live stream"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen></iframe>
@@ -150,15 +150,16 @@
             <span class="pulse is-offline" data-live-badge-dot aria-hidden="true"></span>
             <span data-live-badge-text>Offline</span>
           </span>
-          <p class="live__headline" data-live-headline>Next Sunday</p>
+          <p class="live__headline" data-live-headline>Checking YouTube</p>
           <p class="live__countdown" data-live-countdown aria-live="polite"></p>
         </div>
       </div>
 
       <div class="live__info">
-        <span class="t-label">Sunday Live Stream</span>
+        <span class="t-label">Live on YouTube</span>
         <h2 class="t-h2" id="live-title">Worship with us, wherever you are</h2>
-        <p>Our 8 AM and 6 PM Sunday services are streamed live on YouTube, and you can watch them here. The 6 AM and 10 AM services are in person only.</p>
+        <p data-live-desc>Services and special events we stream on YouTube play right here.</p>
+        <ul class="live__upcoming" data-live-upcoming aria-label="Scheduled streams" hidden></ul>
 
         <div class="live__actions">
           <a class="btn btn--light" href="#" data-live-youtube target="_blank" rel="noopener noreferrer" hidden>Open in YouTube</a>
