@@ -176,7 +176,6 @@ from zoneinfo import ZoneInfo  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
 LIVE_PAGE_URL = "https://www.youtube.com/channel/{}/live"
-LIVE_CACHE_KEY = "jgm_youtube_live_now"
 API_URL = "https://www.googleapis.com/youtube/v3/videos?"
 LIVE_BEFORE = _td(minutes=15)
 LIVE_AFTER = _td(hours=3)
@@ -209,37 +208,100 @@ def title_start(title):
         return None
 
 
-def _live_details(video_id, title):
+UPCOMING_AHEAD = _td(days=60)
+STALE_UPCOMING = _td(hours=2)  # a scheduled stream that never started
+
+
+def short_title(title):
+    """"LIVE: CHRISTMAS WORSHIP SERVICE | క్రిస్మస్ ఆరాధన | 25.12.2026 | 7:30AM | JGM"
+    -> "Christmas Worship Service"."""
+    text = re.sub(r"^\s*live\s*[:\-|]\s*", "", title or "", flags=re.IGNORECASE)
+    first = text.split("|")[0]
+    first = _TITLE_TIME.sub("", _TITLE_DATE.sub("", first))
+    first = re.sub(r"\s{2,}", " ", first).strip(" -|,.")
+    if not first:
+        return (title or "").strip()
+    letters = [ch for ch in first if ch.isascii() and ch.isalpha()]
+    if letters and all(ch.isupper() for ch in letters):
+        first = " ".join(w.capitalize() if w.isascii() else w for w in first.split())
+    return first
+
+
+def _item(video_id, title, start=None):
     details = video_details({"video_id": video_id, "title": title})
+    details["name"] = short_title(title)
+    details["starts_at"] = start.isoformat() if start else None
+    return details
+
+
+def _live_item(video_id, title, start=None):
+    details = _item(video_id, title, start)
     details["embed_url"] += "&autoplay=1&mute=1"
     return details
 
 
-def live_from_titles(entries, now):
-    """The stream whose titled start time puts it on air now (newest if several)."""
-    on_air = []
+def _is_live_title(title):
+    return "live" in (title or "").lower()
+
+
+def _dedupe(items):
+    """Drop duplicate broadcasts (same title and time), keeping the first."""
+    seen, out = set(), []
+    for item in items:
+        key = (item["title"].strip().lower(), item["starts_at"])
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out
+
+
+def broadcasts_from_titles(entries, now):
+    """Live, scheduled and last broadcasts worked out from the titles' date and time."""
+    timed = []
     for e in entries:
         start = title_start(e["title"])
-        if start and start - LIVE_BEFORE <= now <= start + LIVE_AFTER:
-            is_live_title = "live" in e["title"].lower()
-            on_air.append((start, is_live_title, e["published"], e))
-    if not on_air:
+        if start:
+            timed.append((start, _is_live_title(e["title"]), e["published"], e))
+
+    on_air = [t for t in timed if t[0] - LIVE_BEFORE <= now <= t[0] + LIVE_AFTER]
+    live = None
+    if on_air:
+        # Prefer "LIVE:" titles over uploads; a restarted stream gets a new video
+        # with the same title, so take the newest.
+        start, _, _, e = max(on_air, key=lambda t: t[:3])
+        live = _live_item(e["video_id"], e["title"], start)
+
+    upcoming = [
+        _item(e["video_id"], e["title"], start)
+        for start, is_live, _, e in sorted(timed, key=lambda t: (t[0], t[2]), reverse=False)
+        if is_live and now + LIVE_BEFORE < start <= now + UPCOMING_AHEAD
+    ]
+
+    live_id = live["video_id"] if live else None
+    past = [t for t in timed if t[1] and t[0] < now and t[3]["video_id"] != live_id
+            and not (live and t[0] >= title_start(live["title"]))]
+    last = None
+    if past:
+        start, _, _, e = max(past, key=lambda t: t[:3])
+        last = _item(e["video_id"], e["title"], start)
+    return {"live": live, "upcoming": _dedupe(upcoming), "last": last}
+
+
+def _parse_time(value):
+    try:
+        return _dt.fromisoformat(value.replace("Z", "+00:00")).astimezone(IST)
+    except (AttributeError, ValueError):
         return None
-    # Prefer "LIVE:" titles over uploads; a restarted stream gets a new video
-    # with the same title, so take the newest.
-    entry = max(on_air, key=lambda item: item[:3])[3]
-    return _live_details(entry["video_id"], entry["title"])
 
 
-def live_from_api(entries, api_key):
-    """Ask the YouTube Data API which of the latest videos is live.
+def broadcasts_from_api(entries, api_key, now):
+    """Live, scheduled and last broadcasts as the YouTube Data API reports them.
 
-    Returns the live video, None when nothing is live, or False when the API
-    could not be asked (the caller then falls back to the titles).
+    Returns False when the API could not be asked (the caller then uses the titles).
     """
     ids = [e["video_id"] for e in entries[:15]]
     if not ids:
-        return None
+        return {"live": None, "upcoming": [], "last": None}
     query = urlencode({"part": "snippet,liveStreamingDetails", "id": ",".join(ids), "key": api_key})
     try:
         with urlopen(Request(API_URL + query, headers={"Accept": "application/json"}), timeout=4) as resp:
@@ -247,11 +309,29 @@ def live_from_api(entries, api_key):
     except Exception as exc:
         log.warning("YouTube API unavailable: %s", exc)
         return False
-    live = [i for i in items if i.get("snippet", {}).get("liveBroadcastContent") == "live"]
-    if not live:
-        return None
-    best = max(live, key=lambda i: i.get("liveStreamingDetails", {}).get("actualStartTime", ""))
-    return _live_details(best["id"], best["snippet"].get("title", ""))
+
+    live, upcoming, last = [], [], []
+    for i in items:
+        snippet, details = i.get("snippet") or {}, i.get("liveStreamingDetails") or {}
+        state, title = snippet.get("liveBroadcastContent"), snippet.get("title", "")
+        if state == "live":
+            live.append((_parse_time(details.get("actualStartTime")), i["id"], title))
+        elif state == "upcoming":
+            start = _parse_time(details.get("scheduledStartTime"))
+            if start and now - STALE_UPCOMING <= start <= now + UPCOMING_AHEAD:
+                upcoming.append((start, i["id"], title))
+        elif details.get("actualEndTime"):
+            last.append((_parse_time(details.get("actualStartTime")), i["id"], title))
+
+    result = {"live": None, "upcoming": [], "last": None}
+    if live:
+        start, vid, title = max(live, key=lambda t: t[0] or now)
+        result["live"] = _live_item(vid, title, start)
+    result["upcoming"] = _dedupe([_item(vid, title, start) for start, vid, title in sorted(upcoming)])
+    if last:
+        start, vid, title = max(last, key=lambda t: t[0] or now)
+        result["last"] = _item(vid, title, start)
+    return result
 
 
 def parse_live_page(page):
@@ -270,7 +350,7 @@ def parse_live_page(page):
     is_live = (details.get("isLive") is True and status == "OK") or broadcast.get("isLiveNow") is True
     if not is_live or details.get("isUpcoming") or not _VIDEO_ID.match(details.get("videoId") or ""):
         return None
-    return _live_details(details["videoId"], _html.unescape(details.get("title") or ""))
+    return _live_item(details["videoId"], _html.unescape(details.get("title") or ""))
 
 
 def live_from_page(channel_id):
@@ -283,23 +363,34 @@ def live_from_page(channel_id):
         return None
 
 
-def channel_live_now(channel_id, now=None):
-    """The channel's current live broadcast, or None. Cached for 60 seconds."""
+BROADCASTS_CACHE_KEY = "jgm_youtube_broadcasts"
+
+
+def channel_broadcasts(channel_id, now=None):
+    """What the channel has on YouTube: {"live", "upcoming", "last"}. Cached 60 s."""
+    empty = {"live": None, "upcoming": [], "last": None}
     if not is_channel_id(channel_id):
-        return None
+        return empty
     channel_id = channel_id.strip()
-    key = f"{LIVE_CACHE_KEY}:{channel_id}"
+    key = f"{BROADCASTS_CACHE_KEY}:{channel_id}"
     cached = cache.get(key)
     if cached is not None:
-        return cached or None  # {} means "checked: not live"
+        return cached
 
     now = now or _dt.now(IST)
     entries = channel_feed(channel_id)
-    live = False
+    result = False
     api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
     if api_key:
-        live = live_from_api(entries, api_key)
-    if live is False:  # no key, or the API failed
-        live = live_from_titles(entries, now) or live_from_page(channel_id)
-    cache.set(key, live or {}, timeout=60)
-    return live or None
+        result = broadcasts_from_api(entries, api_key, now)
+    if result is False:  # no key, or the API failed
+        result = broadcasts_from_titles(entries, now)
+        if not result["live"]:
+            result["live"] = live_from_page(channel_id)
+    cache.set(key, result, timeout=60)
+    return result
+
+
+def channel_live_now(channel_id, now=None):
+    """The channel's current live broadcast, or None."""
+    return channel_broadcasts(channel_id, now)["live"]

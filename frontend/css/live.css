@@ -16,6 +16,13 @@
 .live__info .t-label { color:var(--c-label) }
 .live__info .t-h2 { margin:10px 0 14px; color:#fff }
 .live__countdown, .live__info>p, .updates__head p { color:var(--c-text-muted) }
+.live__upcoming { display:grid; gap:8px; margin:18px 0 4px; padding:0; list-style:none }
+.live__slot { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:12px 16px; border:1px solid var(--c-line-strong); border-radius:var(--radius-sm); background:rgba(255,255,255,.03) }
+.live__slot.is-next { border-color:rgba(var(--gold-rgb),.6); background:rgba(var(--gold-rgb),.1) }
+.live__slot-time { color:#fff; font-weight:700; white-space:nowrap }
+.live__slot-name { flex:1 1 180px; min-width:0; color:var(--c-text-soft); text-decoration:none }
+a.live__slot-name:hover, a.live__slot-name:focus-visible { color:#fff; text-decoration:underline }
+.live__slot-tag { padding:3px 10px; border-radius:var(--radius-pill); background:rgba(var(--gold-rgb),.18); color:var(--gold); font-size:12px; font-weight:700 }
 .live__actions { display:flex; flex-wrap:wrap; gap:12px }
 .live__actions .btn[hidden] { display:none }
 .updates__head { max-width:720px; margin-bottom:36px }

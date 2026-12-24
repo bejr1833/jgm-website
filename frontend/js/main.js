@@ -79,7 +79,7 @@
       setSubmenuOpen(false);
     });
   });
-  /* ---- 2. Sunday live stream: tracker, player and schedule ------------- */
+  /* ---- 2. Live stream: follows what is live or scheduled on YouTube ---- */
 
   const API_BASE_URL = window.JGM_CONFIG && window.JGM_CONFIG.API_BASE_URL;
 
@@ -95,7 +95,8 @@
   const badgeText = document.querySelector('[data-live-badge-text]');
   const headline = document.querySelector('[data-live-headline]');
   const countdownEl = document.querySelector('[data-live-countdown]');
-  const scheduleEl = document.querySelector('[data-live-schedule]');
+  const upcomingEl = document.querySelector('[data-live-upcoming]');
+  const descEl = document.querySelector('[data-live-desc]');
   const youtubeBtn = document.querySelector('[data-live-youtube]');
   const subscribeBtn = document.querySelector('[data-live-subscribe]');
 
@@ -113,15 +114,6 @@
     } catch {
       return '';
     }
-  };
-
-  // "18:00" -> "6:00 PM"
-  const formatTime = (hhmm) => {
-    const [h, m] = String(hhmm).split(':').map(Number);
-    if (Number.isNaN(h)) return hhmm;
-    const suffix = h >= 12 ? 'PM' : 'AM';
-    const hour = h % 12 || 12;
-    return `${hour}:${String(m || 0).padStart(2, '0')} ${suffix}`;
   };
 
   function setButton(button, url, label) {
@@ -143,13 +135,13 @@
     if (placeholder) placeholder.classList.toggle('has-thumb', Boolean(src));
   }
 
-  function setStatus(message, isLive = false) {
+  function setStatus(message, isLive = false, label = '') {
     if (liveText) liveText.textContent = message;
     if (liveDot) liveDot.classList.toggle('is-offline', !isLive);
 
     if (badge) badge.classList.toggle('is-live', isLive);
     if (badgeDot) badgeDot.classList.toggle('is-offline', !isLive);
-    if (badgeText) badgeText.textContent = isLive ? 'Live now' : 'Offline';
+    if (badgeText) badgeText.textContent = label || (isLive ? 'Live now' : 'Offline');
 
     // The hero "Watch live" button appears only while we are live.
     if (liveLink) {
@@ -179,44 +171,46 @@
     }
   }
 
-  function renderSchedule(schedule, liveNames = [], nextName = null) {
-    if (!scheduleEl || !Array.isArray(schedule) || schedule.length === 0) return;
+  const IST = { timeZone: 'Asia/Kolkata' };
 
-    scheduleEl.replaceChildren(...schedule.map((service) => {
+  // Scheduled streams on YouTube, soonest first: day, time and name.
+  function renderUpcoming(items) {
+    if (!upcomingEl) return;
+    const list = (Array.isArray(items) ? items : []).filter((item) => item.starts_at).slice(0, 4);
+    upcomingEl.hidden = list.length === 0;
+    upcomingEl.replaceChildren(...list.map((item, i) => {
+      const start = new Date(item.starts_at);
       const li = document.createElement('li');
       li.className = 'live__slot';
+      if (i === 0) li.classList.add('is-next');
 
-      const time = document.createElement('span');
-      time.className = 'live__slot-time';
-      time.textContent = formatTime(service.start_time);
+      const when = document.createElement('span');
+      when.className = 'live__slot-time';
+      when.textContent = start.toLocaleString('en-IN', { ...IST, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
-      const name = document.createElement('span');
+      const name = document.createElement('a');
       name.className = 'live__slot-name';
-      name.textContent = service.name;
-
-      li.append(time, name);
-
-      let tag = '';
-      if (liveNames.includes(service.name)) {
-        li.classList.add('is-live');
-        tag = 'Live now';
-      } else if (service.name === nextName) {
-        li.classList.add('is-next');
-        tag = 'Up next';
-      } else if (service.is_streamed === false) {
-        li.classList.add('is-offline-only');
-        tag = 'In person only';
+      name.textContent = item.name;
+      const href = safeUrl(item.stream_url);
+      if (href) {
+        name.href = href;
+        name.target = '_blank';
+        name.rel = 'noopener noreferrer';
       }
 
-      if (tag) {
-        const tagEl = document.createElement('span');
-        tagEl.className = 'live__slot-tag';
-        tagEl.textContent = tag;
-        li.append(tagEl);
+      li.append(when, name);
+      if (i === 0) {
+        const tag = document.createElement('span');
+        tag.className = 'live__slot-tag';
+        tag.textContent = 'Up next';
+        li.append(tag);
       }
-
       return li;
     }));
+  }
+
+  function setDesc(text) {
+    if (descEl) descEl.textContent = text;
   }
 
   function stopCountdown() {
@@ -259,132 +253,70 @@
     countdownInterval = setInterval(update, 1000);
   }
 
-  function renderNext(service, headlineText) {
-    if (headline) headline.textContent = headlineText;
-
-    if (!service) {
+  function renderNext(service) {
+    if (headline) headline.textContent = service.name;
+    const start = new Date(service.starts_at);
+    if (Number.isNaN(start.getTime())) {
       stopCountdown();
       currentStartTime = null;
-      setCountdownText('Next service scheduled');
+      setCountdownText('Scheduled on YouTube');
       return;
     }
-
-    const nextStart = new Date(service.starts_at);
-
-    if (Number.isNaN(nextStart.getTime())) {
-      stopCountdown();
-      currentStartTime = null;
-      setCountdownText(`Next: ${service.name}, ${formatTime(service.start_time)}`);
-      return;
-    }
-
-    if (!currentStartTime || currentStartTime.getTime() !== nextStart.getTime()) {
-      currentStartTime = nextStart;
-      renderCountdown(nextStart);
+    if (!currentStartTime || currentStartTime.getTime() !== start.getTime()) {
+      currentStartTime = start;
+      renderCountdown(start);
     }
   }
 
   function render(data) {
     const youtube = data.youtube || {};
     setButton(subscribeBtn, youtube.channel_url);
+    renderUpcoming(data.upcoming);
 
     if (data.status === 'live') {
       stopCountdown();
       currentStartTime = null;
+      const current = data.current_service || (data.live_services || [])[0] || {};
 
-      const services = data.live_services || [];
-      const names = services.map((service) => service.name);
-      const current = data.current_service || services[0] || {};
-
-      setStatus(`STREAM IS LIVE NOW: ${names.join(', ')}`, true);
-      if (current.is_special) {
-        // A stream outside the Sunday schedule, e.g. a special event.
-        if (headline) headline.textContent = current.name || 'We are live now';
-        if (countdownEl) countdownEl.textContent = 'Streaming live now on our YouTube channel.';
-      } else {
-        if (headline) headline.textContent = `${current.name || 'Sunday service'} is live`;
-        if (countdownEl) countdownEl.textContent = 'Starting any moment. Open it in YouTube if the player is blank.';
-      }
+      setStatus(`STREAM IS LIVE NOW: ${current.name || ''}`, true);
+      setDesc(`We're live on YouTube right now${current.name ? `: ${current.name}` : ''}. Watch it here, or open it in YouTube.`);
+      if (headline) headline.textContent = current.name || 'We are live now';
+      if (countdownEl) countdownEl.textContent = 'Streaming live now on our YouTube channel.';
 
       setThumb('');
       setPlayer(current.embed_url || youtube.live_embed_url);
       setButton(youtubeBtn, current.stream_url || youtube.channel_url, 'Open in YouTube');
-      renderSchedule(data.schedule, names);
       return;
     }
 
     setPlayer('');
-    setButton(youtubeBtn, '');
-    setThumb('');
+    const next = data.next_service;
+    const last = data.last_service_video;
 
-    if (data.status === 'upcoming' || data.status === 'ended') {
-      const next = data.next_service;
-      const last = data.last_service_video;
-      const ended = data.ended_service;
-
-      // Scheduled on YouTube: show its thumbnail and a link to set a reminder.
-      // Not scheduled yet: show the most recent service so visitors can watch it.
-      if (next && next.thumbnail_url) {
-        setThumb(next.thumbnail_url, next.video_title || next.name);
-        setButton(youtubeBtn, next.stream_url, 'Get a reminder on YouTube');
-      } else if (data.status === 'ended' && ended && /watch\?v=/.test(ended.stream_url || '')) {
-        setButton(youtubeBtn, ended.stream_url, `Watch the ${ended.name}`);
-      } else if (last && last.watch_url) {
-        setButton(youtubeBtn, last.watch_url, 'Watch the last service');
-      }
-      setStatus('Next Sunday');
-
-      if (data.status === 'ended') {
-        renderNext(next, "Today's services have ended");
-        if (liveText) {
-          const name = data.ended_service && data.ended_service.name;
-          stopCountdown();
-          currentStartTime = null;
-          liveText.textContent = name
-            ? `STREAM ENDED: ${name}. SEE YOU NEXT SUNDAY.`
-            : 'STREAM ENDED. SEE YOU NEXT SUNDAY.';
-          if (countdownEl && next) {
-            countdownEl.textContent = `Next: ${next.name}, Sunday ${formatTime(next.start_time)}`;
-          }
-        }
-      } else {
-        renderNext(next, next ? `Next: ${next.name}` : 'Next Sunday');
-      }
-
-      renderSchedule(data.schedule, [], next && next.name);
+    if (data.status === 'upcoming' && next) {
+      setStatus(`NEXT STREAM: ${next.name}`, false, 'Scheduled');
+      setDesc('Scheduled on our YouTube channel. The stream plays right here when it starts.');
+      setThumb(next.thumbnail_url, next.video_title || next.name);
+      setButton(youtubeBtn, next.stream_url, 'Get a reminder on YouTube');
+      renderNext(next);
       return;
     }
 
-    showFallback();
-  }
-
-  // Streamed Sunday services (India time). Used only while the API is
-  // waking up (Render's free plan sleeps when idle), so visitors never see
-  // an error: they get a countdown to the next streamed service instead.
-  const FALLBACK_STREAMS = [
-    { name: '8 AM Live Service', start_time: '08:00', end_time: '09:45', is_streamed: true },
-    { name: '6 PM Live Service', start_time: '18:00', end_time: '20:00', is_streamed: true }
-  ];
-  const FALLBACK_SCHEDULE = [
-    { name: '6 AM Service', start_time: '06:00', is_streamed: false },
-    FALLBACK_STREAMS[0],
-    { name: '10 AM Service', start_time: '10:00', is_streamed: false },
-    FALLBACK_STREAMS[1]
-  ];
-  const IST_OFFSET_MIN = 330;
-
-  function fallbackNext(now = new Date()) {
-    const ist = new Date(now.getTime() + IST_OFFSET_MIN * 60000); // read with UTC getters
-    for (let d = 0; d < 8; d += 1) {
-      const day = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + d));
-      if (day.getUTCDay() !== 0) continue;
-      for (const s of FALLBACK_STREAMS) {
-        const [h, m] = s.start_time.split(':').map(Number);
-        const startsAt = new Date(day.getTime() + (h * 60 + m - IST_OFFSET_MIN) * 60000);
-        if (startsAt > now) return { ...s, starts_at: startsAt.toISOString() };
-      }
+    // Nothing live or scheduled on YouTube.
+    stopCountdown();
+    currentStartTime = null;
+    setStatus('Offline');
+    setDesc('Nothing is scheduled on YouTube right now. When we go live, the stream plays right here.');
+    if (headline) headline.textContent = 'No stream scheduled';
+    if (last && last.watch_url) {
+      setThumb(last.thumbnail_url, last.title || last.name);
+      setCountdownText(`Last stream: ${last.name}`);
+      setButton(youtubeBtn, last.watch_url, 'Watch the last stream');
+    } else {
+      setThumb('');
+      setCountdownText('Subscribe on YouTube to hear when we go live.');
+      setButton(youtubeBtn, '');
     }
-    return null;
   }
 
   // A stream pinned in config.js (special events), shown until its end time.
@@ -419,13 +351,15 @@
   let retryTimer = null;
   let retryDelay = 4000;
 
+  // While the API wakes up (Render's free plan sleeps when idle).
   function showFallback() {
     setPlayer('');
     setButton(youtubeBtn, '');
-    setStatus('Next Sunday');
-    const next = fallbackNext();
-    renderNext(next, next ? `Next: ${next.name}` : 'Next Sunday');
-    renderSchedule(FALLBACK_SCHEDULE, [], next && next.name);
+    stopCountdown();
+    currentStartTime = null;
+    setStatus('Checking YouTube...');
+    if (headline) headline.textContent = 'Checking YouTube';
+    setCountdownText('Looking for live and scheduled streams...');
   }
 
   async function updateLiveTracker() {

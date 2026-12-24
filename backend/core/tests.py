@@ -51,49 +51,86 @@ def _ist(*args):
     return datetime(*args, tzinfo=youtube.IST)
 
 
+XMAS_FEED = [
+    {"video_id": "XMAS0730aaa", "published": "2026-12-24T12:55:00+00:00",
+     "title": "LIVE: CHRISTMAS WORSHIP SERVICE | క్రిస్మస్ ఆరాధన | 25.12.2026 | 07:30 AM | JGM || PGC |"},
+    {"video_id": "XMAS1030aaa", "published": "2026-12-24T12:54:00+00:00",
+     "title": "LIVE: CHRISTMAS WORSHIP SERVICE | క్రిస్మస్ ఆరాధన | 25.12.2026 | 10:30AM | JGM || PGC |"},
+    {"video_id": "MESSAGEupld", "published": "2026-12-24T11:30:00+00:00",
+     "title": "The Saviour రక్షకుడు|Christmas Message| By man of God Joshua Gummalla|JGM"},
+    {"video_id": "PRAY25aaaaa", "published": "2026-12-24T09:55:00+00:00",
+     "title": "LIVE: Prayer Warfare ప్రార్ధన పోరాటం | Man of God. Joshua Gummalla | 25.12.2026 | 5AM | PGC JGM."},
+    {"video_id": "PRAY24aaaaa", "published": "2026-12-23T23:30:00+00:00",
+     "title": "LIVE: Prayer Warfare ప్రార్ధన పోరాటం | Man of God. Joshua Gummalla | 24.12.2026 | 5AM | PGC JGM."},
+]
+
+
 class LiveDetectionTests(TestCase):
     def test_title_start(self):
         self.assertEqual(youtube.title_start("LIVE: X 20.12.2026 |4PM JGM"), _ist(2026, 12, 20, 16, 0))
         self.assertEqual(youtube.title_start("X | 13.12.26 | 10:30 am"), _ist(2026, 12, 13, 10, 30))
+        self.assertEqual(youtube.title_start("X | 25.12.2026 | 07:30 AM"), _ist(2026, 12, 25, 7, 30))
         self.assertIsNone(youtube.title_start("No time here 13.12.2026"))
 
-    def test_on_air_by_title_takes_newest_restart(self):
-        v = youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 16, 30))
-        self.assertEqual(v["video_id"], "NEWrestart1")
-        self.assertIn("autoplay=1", v["embed_url"])
+    def test_short_title(self):
+        self.assertEqual(youtube.short_title(XMAS_FEED[0]["title"]), "Christmas Worship Service")
+        self.assertEqual(youtube.short_title(TITLED_FEED[0]["title"]), "Grand Christmas Celebrations")
+        self.assertEqual(youtube.short_title(XMAS_FEED[3]["title"]), "Prayer Warfare ప్రార్ధన పోరాటం")
+
+    def test_scheduled_streams_are_upcoming_in_order(self):
+        r = youtube.broadcasts_from_titles(XMAS_FEED, _ist(2026, 12, 24, 18, 0))
+        self.assertIsNone(r["live"])
+        self.assertEqual([u["video_id"] for u in r["upcoming"]], ["PRAY25aaaaa", "XMAS0730aaa", "XMAS1030aaa"])
+        self.assertEqual(r["upcoming"][1]["starts_at"], "2026-12-25T07:30:00+05:30")
+        self.assertEqual(r["last"]["video_id"], "PRAY24aaaaa")
+
+    def test_live_during_the_service(self):
+        r = youtube.broadcasts_from_titles(XMAS_FEED, _ist(2026, 12, 25, 7, 45))
+        self.assertEqual(r["live"]["video_id"], "XMAS0730aaa")
+        self.assertIn("autoplay=1", r["live"]["embed_url"])
+        self.assertEqual([u["video_id"] for u in r["upcoming"]], ["XMAS1030aaa"])
+        self.assertEqual(r["last"]["video_id"], "PRAY25aaaaa")
+
+    def test_newest_restart_and_window(self):
+        self.assertEqual(youtube.broadcasts_from_titles(TITLED_FEED, _ist(2026, 12, 20, 16, 30))["live"]["video_id"],
+                         "NEWrestart1")
+        self.assertIsNotNone(youtube.broadcasts_from_titles(TITLED_FEED, _ist(2026, 12, 20, 15, 50))["live"])
+        self.assertIsNone(youtube.broadcasts_from_titles(TITLED_FEED, _ist(2026, 12, 20, 19, 30))["live"])
 
     def test_live_title_beats_upload_with_same_time(self):
-        v = youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 23, 5, 20))
-        self.assertEqual(v["video_id"], "PRAYER00001")
+        r = youtube.broadcasts_from_titles(TITLED_FEED, _ist(2026, 12, 23, 5, 20))
+        self.assertEqual(r["live"]["video_id"], "PRAYER00001")
 
-    def test_window(self):
-        self.assertIsNotNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 15, 50)))
-        self.assertIsNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 15, 30)))
-        self.assertIsNone(youtube.live_from_titles(TITLED_FEED, _ist(2026, 12, 20, 19, 30)))
-
-    def test_api_reports_live_video(self):
-        body = {"items": [
-            {"id": "PRAYER00001", "snippet": {"liveBroadcastContent": "upcoming", "title": "Prayer"}},
-            {"id": "NEWrestart1", "snippet": {"liveBroadcastContent": "live", "title": "Christmas"},
-             "liveStreamingDetails": {"actualStartTime": "2026-12-20T10:30:00Z"}},
-        ]}
+    def _api(self, items, now):
         resp = mock.MagicMock()
-        resp.__enter__.return_value.read.return_value = json.dumps(body).encode()
+        resp.__enter__.return_value.read.return_value = json.dumps({"items": items}).encode()
         with mock.patch("core.youtube.urlopen", return_value=resp):
-            v = youtube.live_from_api(TITLED_FEED, "key")
-        self.assertEqual(v["video_id"], "NEWrestart1")
+            return youtube.broadcasts_from_api(XMAS_FEED, "key", now)
 
-    def test_api_failure_falls_back(self):
-        with mock.patch("core.youtube.urlopen", side_effect=OSError("down")):
-            self.assertIs(youtube.live_from_api(TITLED_FEED, "key"), False)
+    def test_api_live_upcoming_and_last(self):
+        r = self._api([
+            {"id": "XMAS0730aaa", "snippet": {"liveBroadcastContent": "live", "title": XMAS_FEED[0]["title"]},
+             "liveStreamingDetails": {"actualStartTime": "2026-12-25T02:01:00Z"}},
+            {"id": "XMAS1030aaa", "snippet": {"liveBroadcastContent": "upcoming", "title": XMAS_FEED[1]["title"]},
+             "liveStreamingDetails": {"scheduledStartTime": "2026-12-25T05:00:00Z"}},
+            {"id": "OLDplacehld", "snippet": {"liveBroadcastContent": "upcoming", "title": "JGM is live"},
+             "liveStreamingDetails": {"scheduledStartTime": "2026-08-02T02:39:45Z"}},
+            {"id": "PRAY25aaaaa", "snippet": {"liveBroadcastContent": "none", "title": XMAS_FEED[3]["title"]},
+             "liveStreamingDetails": {"actualStartTime": "2026-12-24T23:30:00Z",
+                                      "actualEndTime": "2026-12-25T01:00:00Z"}},
+        ], _ist(2026, 12, 25, 7, 45))
+        self.assertEqual(r["live"]["video_id"], "XMAS0730aaa")
+        self.assertEqual([u["video_id"] for u in r["upcoming"]], ["XMAS1030aaa"])  # stale placeholder dropped
+        self.assertEqual(r["upcoming"][0]["starts_at"], "2026-12-25T10:30:00+05:30")
+        self.assertEqual(r["last"]["video_id"], "PRAY25aaaaa")
 
-    def test_channel_live_now_uses_titles_without_key(self):
+    def test_api_failure_falls_back_to_titles(self):
         cache.clear()
-        with mock.patch("core.youtube.channel_feed", return_value=TITLED_FEED), \
-             mock.patch("core.youtube.live_from_page", return_value=None), \
-             mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": ""}):
-            v = youtube.channel_live_now("UC3Luqv5blbhS7QtIDxNDSaA", now=_ist(2026, 12, 23, 5, 10))
-        self.assertEqual(v["video_id"], "PRAYER00001")
+        with mock.patch("core.youtube.channel_feed", return_value=XMAS_FEED), \
+             mock.patch("core.youtube.urlopen", side_effect=OSError("down")), \
+             mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": "key"}):
+            r = youtube.channel_broadcasts("UC3Luqv5blbhS7QtIDxNDSaA", now=_ist(2026, 12, 24, 18, 0))
+        self.assertEqual(len(r["upcoming"]), 3)
 
 
 class LivePageTests(TestCase):
@@ -113,7 +150,8 @@ class LivePageTests(TestCase):
     def test_network_failure_is_not_live(self):
         cache.clear()
         with mock.patch("core.youtube.urlopen", side_effect=OSError("down")), \
-             mock.patch("core.youtube.channel_feed", return_value=[]):
+             mock.patch("core.youtube.channel_feed", return_value=[]), \
+             mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": ""}):
             self.assertIsNone(youtube.channel_live_now("UC3Luqv5blbhS7QtIDxNDSaA"))
 
 
@@ -150,57 +188,39 @@ class TrackerTests(TestCase):
         s.youtube_channel_url = "https://www.youtube.com/@jgmpgc"
         s.save()
 
-    def get(self, when, live=None):
+    def get(self, when):
         cache.clear()
         aware = timezone.make_aware(when, timezone.get_current_timezone())
-        with mock.patch("core.youtube.channel_feed", return_value=FEED), \
-             mock.patch("core.youtube.channel_live_now", return_value=live), \
+        found = youtube.broadcasts_from_titles(XMAS_FEED, aware)
+        with mock.patch("core.youtube.channel_broadcasts", return_value=found), \
              mock.patch("django.utils.timezone.now", return_value=aware):
             return self.client.get("/api/live-tracker/").json()
 
-    def test_unscheduled_live_stream_is_shown(self):
-        d = self.get(datetime(2026, 12, 20, 17, 28), live=LIVE)  # Christmas event before 6 PM
+    def test_scheduled_stream_is_next_with_countdown_time(self):
+        d = self.get(datetime(2026, 12, 24, 18, 0))
+        self.assertEqual(d["status"], "upcoming")
+        self.assertEqual(d["next_service"]["name"], "Prayer Warfare ప్రార్ధన పోరాటం")
+        self.assertEqual(d["next_service"]["starts_at"], "2026-12-25T05:00:00+05:30")
+        self.assertEqual(d["next_service"]["stream_url"], "https://www.youtube.com/watch?v=PRAY25aaaaa")
+        self.assertEqual(len(d["upcoming"]), 3)
+        self.assertEqual(d["last_service_video"]["video_id"], "PRAY24aaaaa")
+
+    def test_live_plays_the_broadcast(self):
+        d = self.get(datetime(2026, 12, 25, 7, 45))
         self.assertEqual(d["status"], "live")
-        self.assertEqual(d["current_service"]["name"], "Grand Christmas Celebration | JGM")
-        self.assertIn("/embed/LIVEvideo01", d["current_service"]["embed_url"])
-        self.assertTrue(d["current_service"]["is_special"])
+        self.assertEqual(d["current_service"]["name"], "Christmas Worship Service")
+        self.assertIn("/embed/XMAS0730aaa", d["current_service"]["embed_url"])
+        self.assertEqual([u["video_id"] for u in d["upcoming"]], ["XMAS1030aaa"])
 
-    def test_weekday_live_stream_is_shown(self):
-        d = self.get(datetime(2026, 12, 16, 12, 0), live=LIVE)
-        self.assertEqual(d["status"], "live")
-        self.assertEqual(d["current_service"]["stream_url"], "https://www.youtube.com/watch?v=LIVEvideo01")
+    def test_nothing_scheduled_is_offline(self):
+        d = self.get(datetime(2027, 1, 10, 12, 0))
+        self.assertEqual(d["status"], "offline")
+        self.assertIsNone(d["next_service"])
+        self.assertEqual(d["last_service_video"]["video_id"], "XMAS1030aaa")
 
-    def test_scheduled_service_plays_the_live_broadcast(self):
-        d = self.get(datetime(2026, 12, 13, 8, 30), live=LIVE)
-        self.assertEqual(d["current_service"]["name"], "8 AM Live Service")
-        self.assertIn("/embed/LIVEvideo01", d["current_service"]["embed_url"])
-
-    def test_services_named_by_time(self):
-        names = [s["name"] for s in self.get(datetime(2026, 12, 16, 12, 0))["schedule"]]
-        self.assertEqual(names, ["6 AM Service", "8 AM Live Service", "10 AM Service", "6 PM Live Service"])
-
-    def test_next_scheduled_stream_has_thumbnail(self):
-        d = self.get(datetime(2026, 12, 16, 12, 0))  # Wednesday
-        self.assertEqual(d["next_service"]["name"], "8 AM Live Service")
-        self.assertIn("AAAAAAAAAAA", d["next_service"]["thumbnail_url"])
-        self.assertEqual(d["next_service"]["stream_url"], "https://www.youtube.com/watch?v=AAAAAAAAAAA")
-        self.assertEqual(d["last_service_video"]["video_id"], "YqvHooGN9hs")
-
-    def test_after_8am_moves_to_6pm(self):
-        d = self.get(datetime(2026, 12, 13, 10, 0))  # Sunday, 8 AM service over
-        self.assertEqual(d["next_service"]["name"], "6 PM Live Service")
-        self.assertIn("YqvHooGN9hs", d["next_service"]["thumbnail_url"])
-
-    def test_live_uses_matched_video(self):
-        d = self.get(datetime(2026, 12, 13, 8, 30))
-        self.assertEqual(d["status"], "live")
-        self.assertIn("/embed/4awi34tcMp4", d["current_service"]["embed_url"])
-
-    def test_unscheduled_falls_back_to_channel(self):
-        d = self.get(datetime(2026, 12, 20, 12, 0))  # 6 PM on 20th not in feed
-        self.assertEqual(d["next_service"]["name"], "6 PM Live Service")
-        self.assertEqual(d["next_service"]["thumbnail_url"], "")
-        self.assertIn("live_stream?channel=", d["next_service"]["embed_url"])
+    def test_sunday_without_youtube_schedule_is_not_live(self):
+        d = self.get(datetime(2027, 1, 3, 8, 30))  # a Sunday, nothing on YouTube
+        self.assertEqual(d["status"], "offline")
 
 
 class RecentServicesTests(TestCase):
