@@ -248,3 +248,44 @@ class RecentServicesTests(TestCase):
     def test_new_sunday_replaces_last_sunday(self):
         r = self.get(datetime(2026, 12, 20, 22, 0))  # 20th's services are over
         self.assertEqual([(v["date"], v["video_id"]) for v in r], [("2026-12-20", "AAAAAAAAAAA")])
+
+
+class FeedOutageTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_uploads_from_api(self):
+        body = {"items": [
+            {"snippet": {"title": XMAS_FEED[0]["title"], "publishedAt": "2026-12-24T12:55:00Z"},
+             "contentDetails": {"videoId": "XMAS0730aaa"}},
+            {"snippet": {"title": "bad"}, "contentDetails": {"videoId": "nope"}},
+        ]}
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = json.dumps(body).encode()
+        with mock.patch("core.youtube.urlopen", return_value=resp) as opened:
+            entries = youtube.uploads_from_api("UC3Luqv5blbhS7QtIDxNDSaA", "key")
+        self.assertEqual([e["video_id"] for e in entries], ["XMAS0730aaa"])
+        self.assertIn("playlistId=UU3Luqv5blbhS7QtIDxNDSaA", opened.call_args[0][0].full_url)
+
+    def test_feed_outage_keeps_last_good_copy(self):
+        xml = b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+        <entry><yt:videoId>4awi34tcMp4</yt:videoId><title>x | 13.12.2026 | 8AM</title>
+        <published>2026-12-13T19:39:00+00:00</published></entry></feed>"""
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = xml
+        with mock.patch("core.youtube.urlopen", return_value=resp):
+            self.assertEqual(len(youtube.channel_feed("UC3Luqv5blbhS7QtIDxNDSaA")), 1)
+        cache.delete(f"{youtube.FEED_CACHE_KEY}:UC3Luqv5blbhS7QtIDxNDSaA")  # 3 minutes later
+        with mock.patch("core.youtube.urlopen", side_effect=OSError("503")):
+            self.assertEqual(len(youtube.channel_feed("UC3Luqv5blbhS7QtIDxNDSaA")), 1)
+
+    def test_key_uses_uploads_list_when_feed_is_down(self):
+        api = {"live": None, "upcoming": [], "last": None}
+        with mock.patch("core.youtube.uploads_from_api", return_value=XMAS_FEED) as uploads, \
+             mock.patch("core.youtube.channel_feed", return_value=[]) as feed, \
+             mock.patch("core.youtube.broadcasts_from_api", return_value=api) as lookup, \
+             mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": "key"}):
+            youtube.channel_broadcasts("UC3Luqv5blbhS7QtIDxNDSaA")
+        uploads.assert_called_once()
+        feed.assert_not_called()
+        self.assertEqual(lookup.call_args[0][0], XMAS_FEED)
