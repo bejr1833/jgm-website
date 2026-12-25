@@ -98,7 +98,11 @@ def _parse_feed(xml_bytes):
 
 
 def channel_feed(channel_id):
-    """Latest videos of the channel, cached for 3 minutes ([] on failure)."""
+    """Latest videos of the channel, cached for 3 minutes.
+
+    YouTube's feed has outages (it answers 503 for a while): the last good copy
+    is then used for up to 12 hours, and [] only when there is none.
+    """
     if not is_channel_id(channel_id):
         return []
     key = f"{FEED_CACHE_KEY}:{channel_id.strip()}"
@@ -111,9 +115,10 @@ def channel_feed(channel_id):
         with urlopen(req, timeout=6) as resp:
             entries = _parse_feed(resp.read())
         cache.set(key, entries, timeout=180)
+        cache.set(f"{key}:good", entries, timeout=12 * 3600)
     except Exception as exc:  # network trouble must never break the tracker
         log.warning("YouTube feed unavailable: %s", exc)
-        entries = []
+        entries = cache.get(f"{key}:good") or []
         cache.set(key, entries, timeout=120)
     return entries
 
@@ -364,6 +369,32 @@ def live_from_page(channel_id):
 
 
 BROADCASTS_CACHE_KEY = "jgm_youtube_broadcasts"
+UPLOADS_URL = "https://www.googleapis.com/youtube/v3/playlistItems?"
+
+
+def uploads_from_api(channel_id, api_key):
+    """Latest videos (scheduled streams included) from the channel's uploads
+    list, through the YouTube Data API. None when the API cannot be asked."""
+    query = urlencode({
+        "part": "snippet,contentDetails",
+        "playlistId": "UU" + channel_id[2:],  # every channel's uploads playlist
+        "maxResults": 15,
+        "key": api_key,
+    })
+    try:
+        with urlopen(Request(UPLOADS_URL + query, headers={"Accept": "application/json"}), timeout=4) as resp:
+            items = _json.loads(resp.read()).get("items", [])
+    except Exception as exc:
+        log.warning("YouTube uploads list unavailable: %s", exc)
+        return None
+    entries = []
+    for i in items:
+        vid = (i.get("contentDetails") or {}).get("videoId", "")
+        if _VIDEO_ID.match(vid):
+            snippet = i.get("snippet") or {}
+            entries.append({"video_id": vid, "title": snippet.get("title", ""),
+                            "published": snippet.get("publishedAt", "")})
+    return entries
 
 
 def channel_broadcasts(channel_id, now=None):
@@ -378,9 +409,11 @@ def channel_broadcasts(channel_id, now=None):
         return cached
 
     now = now or _dt.now(IST)
-    entries = channel_feed(channel_id)
-    result = False
     api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
+    # With a key, list the channel's videos through the API (YouTube's public
+    # feed has outages); the feed is the fallback.
+    entries = (uploads_from_api(channel_id, api_key) if api_key else None) or channel_feed(channel_id)
+    result = False
     if api_key:
         result = broadcasts_from_api(entries, api_key, now)
     if result is False:  # no key, or the API failed
