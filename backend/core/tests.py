@@ -289,3 +289,34 @@ class FeedOutageTests(TestCase):
         uploads.assert_called_once()
         feed.assert_not_called()
         self.assertEqual(lookup.call_args[0][0], XMAS_FEED)
+
+
+class ConcurrentLiveTests(TestCase):
+    def _api(self, items):
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = json.dumps({"items": items}).encode()
+        with mock.patch("core.youtube.urlopen", return_value=resp) as opened:
+            result = youtube.broadcasts_from_api(XMAS_FEED, "key", _ist(2026, 12, 25, 8, 30))
+        self.assertIn("player", opened.call_args[0][0].full_url)
+        return result
+
+    def _live(self, vid, started, width, height):
+        return {"id": vid, "snippet": {"liveBroadcastContent": "live", "title": XMAS_FEED[0]["title"]},
+                "liveStreamingDetails": {"actualStartTime": started},
+                "player": {"embedWidth": str(width), "embedHeight": str(height)}}
+
+    def test_widescreen_beats_vertical_even_if_vertical_started_first(self):
+        r = self._api([self._live("VERTICAL001", "2026-12-25T01:55:00Z", 405, 720),
+                       self._live("WIDESCREEN1", "2026-12-25T02:00:00Z", 1280, 720)])
+        self.assertEqual(r["live"]["video_id"], "WIDESCREEN1")
+
+    def test_same_shape_takes_the_one_that_started_first(self):
+        r = self._api([self._live("LATERstream", "2026-12-25T02:20:00Z", 1280, 720),
+                       self._live("MAINstream1", "2026-12-25T02:00:00Z", 1280, 720)])
+        self.assertEqual(r["live"]["video_id"], "MAINstream1")
+
+    def test_unknown_shape_takes_the_one_that_started_first(self):
+        a = self._live("LATERstream", "2026-12-25T02:20:00Z", 0, 0)
+        b = self._live("MAINstream1", "2026-12-25T02:00:00Z", 0, 0)
+        a.pop("player"), b.pop("player")
+        self.assertEqual(self._api([a, b])["live"]["video_id"], "MAINstream1")

@@ -299,6 +299,15 @@ def _parse_time(value):
         return None
 
 
+def _is_vertical(item):
+    """True for a portrait (Shorts-style) video, from the API's player size."""
+    player = item.get("player") or {}
+    try:
+        return int(player.get("embedHeight")) > int(player.get("embedWidth"))
+    except (TypeError, ValueError):
+        return False
+
+
 def broadcasts_from_api(entries, api_key, now):
     """Live, scheduled and last broadcasts as the YouTube Data API reports them.
 
@@ -307,7 +316,10 @@ def broadcasts_from_api(entries, api_key, now):
     ids = [e["video_id"] for e in entries[:15]]
     if not ids:
         return {"live": None, "upcoming": [], "last": None}
-    query = urlencode({"part": "snippet,liveStreamingDetails", "id": ",".join(ids), "key": api_key})
+    # "player" with maxWidth reports each video's shape (vertical Shorts-style
+    # lives come back taller than wide).
+    query = urlencode({"part": "snippet,liveStreamingDetails,player", "id": ",".join(ids),
+                       "maxWidth": 1280, "key": api_key})
     try:
         with urlopen(Request(API_URL + query, headers={"Accept": "application/json"}), timeout=4) as resp:
             items = _json.loads(resp.read()).get("items", [])
@@ -316,6 +328,7 @@ def broadcasts_from_api(entries, api_key, now):
         return False
 
     live, upcoming, last = [], [], []
+    vertical = {i.get("id") for i in items if _is_vertical(i)}
     for i in items:
         snippet, details = i.get("snippet") or {}, i.get("liveStreamingDetails") or {}
         state, title = snippet.get("liveBroadcastContent"), snippet.get("title", "")
@@ -330,7 +343,9 @@ def broadcasts_from_api(entries, api_key, now):
 
     result = {"live": None, "upcoming": [], "last": None}
     if live:
-        start, vid, title = max(live, key=lambda t: t[0] or now)
+        # Several lives at once (e.g. the main broadcast plus a vertical phone
+        # stream): prefer widescreen, then the one that started first.
+        start, vid, title = min(live, key=lambda t: (t[1] in vertical, t[0] or now))
         result["live"] = _live_item(vid, title, start)
     result["upcoming"] = _dedupe([_item(vid, title, start) for start, vid, title in sorted(upcoming)])
     if last:
