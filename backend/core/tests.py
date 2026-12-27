@@ -320,3 +320,33 @@ class ConcurrentLiveTests(TestCase):
         b = self._live("MAINstream1", "2026-12-25T02:00:00Z", 0, 0)
         a.pop("player"), b.pop("player")
         self.assertEqual(self._api([a, b])["live"]["video_id"], "MAINstream1")
+
+
+class StartupTests(TestCase):
+    def test_nothing_pending_after_test_migrations(self):
+        from config.startup import pending_migrations
+        self.assertEqual(pending_migrations(), [])
+
+    def test_prepare_database_migrates_only_when_needed(self):
+        from config import startup
+        with mock.patch.object(startup, "pending_migrations", return_value=["x"]), \
+             mock.patch("django.core.management.call_command") as call:
+            startup.prepare_database()
+        self.assertEqual([c.args[0] for c in call.call_args_list], ["migrate", "ensure_admin"])
+        with mock.patch.object(startup, "pending_migrations", return_value=[]), \
+             mock.patch("django.core.management.call_command") as call:
+            startup.prepare_database()
+        self.assertEqual([c.args[0] for c in call.call_args_list], ["ensure_admin"])
+
+    def test_prepare_database_never_raises(self):
+        from config import startup
+        with mock.patch.object(startup, "pending_migrations", side_effect=RuntimeError("db down")):
+            startup.prepare_database()  # logged, not raised
+
+
+class ChannelSeedTests(TestCase):
+    def test_fresh_database_has_the_jgm_channel(self):
+        from core.models import StreamSettings
+        s = StreamSettings.load()
+        self.assertEqual(s.youtube_channel_id, "UC3Luqv5blbhS7QtIDxNDSaA")
+        self.assertEqual(s.youtube_channel_url, "https://www.youtube.com/@jgmpgc")
