@@ -79,3 +79,26 @@ def recent_services(request):
     response = JsonResponse({"results": results})
     response["Cache-Control"] = "public, max-age=300"
     return response
+
+
+def health(request):
+    """For uptime monitors (UptimeRobot): answers without touching the
+    database, so frequent checks keep the backend warm without waking it.
+    Add ?db=1 to also check the database (don't use that every few minutes:
+    Neon's free plan counts database compute time)."""
+    data = {"ok": True, "service": "jgm-backend", "time": timezone.now().isoformat()}
+    status = 200
+    if request.GET.get("db") == "1":
+        import time
+        from django.db import connection
+        started = time.perf_counter()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+            data["database"] = "ok"
+        except Exception:
+            data["ok"], data["database"], status = False, "unreachable", 503
+        data["db_ms"] = round((time.perf_counter() - started) * 1000)
+    response = JsonResponse(data, status=status)
+    response["Cache-Control"] = "no-store"
+    return response

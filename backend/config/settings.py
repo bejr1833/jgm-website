@@ -38,6 +38,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'config.startup.StartupMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -117,8 +118,10 @@ if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
-            # Serverless functions come and go: no long-lived connections there
-            conn_max_age=0 if ON_VERCEL else 600,
+            # Vercel (Fluid compute) reuses warm instances: keep a connection
+            # for a minute instead of opening a new TLS connection per request.
+            conn_max_age=60 if ON_VERCEL else 600,
+            conn_health_checks=True,
             ssl_require=not DEBUG,
         )
     }
@@ -203,6 +206,18 @@ if REDIS_URL:
             },
             "TIMEOUT": 300,
             "KEY_PREFIX": "jgm",
+        }
+    }
+elif ON_VERCEL and DATABASE_URL:
+    # Vercel instances start empty: keep the cache (YouTube lookups, rate
+    # limits) in the database so it survives cold starts. The table is made
+    # by migration core/0009.
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+            "LOCATION": "jgm_cache",
+            "TIMEOUT": 300,
+            "OPTIONS": {"MAX_ENTRIES": 2000},
         }
     }
 else:

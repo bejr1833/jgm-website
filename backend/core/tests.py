@@ -3,7 +3,7 @@ from datetime import date, datetime, time
 from unittest import mock
 
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import RequestFactory, TestCase
 from django.utils import timezone
 
 from . import youtube
@@ -324,24 +324,74 @@ class ConcurrentLiveTests(TestCase):
 
 class StartupTests(TestCase):
     def test_nothing_pending_after_test_migrations(self):
-        from config.startup import pending_migrations
+        from config.startup import needs_migrate, pending_migrations
         self.assertEqual(pending_migrations(), [])
+        self.assertFalse(needs_migrate())
+
+    def test_quick_check_spots_a_missing_migration(self):
+        from config import startup
+        extra = startup.migrations_on_disk() | {("core", "9999_future")}
+        with mock.patch.object(startup, "migrations_on_disk", return_value=extra):
+            self.assertTrue(startup.needs_migrate())
 
     def test_prepare_database_migrates_only_when_needed(self):
         from config import startup
-        with mock.patch.object(startup, "pending_migrations", return_value=["x"]), \
+        env = {"DJANGO_SUPERUSER_USERNAME": "a", "DJANGO_SUPERUSER_PASSWORD": "b"}
+        with mock.patch.object(startup, "needs_migrate", return_value=True), \
+             mock.patch.dict("os.environ", env), \
              mock.patch("django.core.management.call_command") as call:
             startup.prepare_database()
         self.assertEqual([c.args[0] for c in call.call_args_list], ["migrate", "ensure_admin"])
-        with mock.patch.object(startup, "pending_migrations", return_value=[]), \
+        with mock.patch.object(startup, "needs_migrate", return_value=False), \
              mock.patch("django.core.management.call_command") as call:
             startup.prepare_database()
-        self.assertEqual([c.args[0] for c in call.call_args_list], ["ensure_admin"])
+        self.assertEqual(call.call_args_list, [])  # no admin settings: nothing to do
 
     def test_prepare_database_never_raises(self):
         from config import startup
-        with mock.patch.object(startup, "pending_migrations", side_effect=RuntimeError("db down")):
+        with mock.patch.object(startup, "needs_migrate", side_effect=RuntimeError("db down")):
             startup.prepare_database()  # logged, not raised
+
+    def test_middleware_runs_once_and_skips_health_checks(self):
+        from config import startup
+        startup._prepared = False
+        with mock.patch.dict("os.environ", {"VERCEL": "1"}), \
+             mock.patch.object(startup, "prepare_database") as prep:
+            mw = startup.StartupMiddleware(lambda r: "ok")
+            rf = RequestFactory()
+            mw(rf.get("/api/health/"))
+            prep.assert_not_called()
+            mw(rf.get("/api/events/"))
+            mw(rf.get("/api/live-tracker/"))
+            prep.assert_called_once()
+        startup._prepared = False
+
+
+class HealthTests(TestCase):
+    def test_health_does_not_touch_the_database(self):
+        with self.assertNumQueries(0):
+            r = self.client.get("/api/health/")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.json()["ok"])
+        self.assertEqual(r["Cache-Control"], "no-store")
+
+    def test_health_db_check(self):
+        r = self.client.get("/api/health/?db=1")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["database"], "ok")
+
+
+class CacheTableTests(TestCase):
+    def test_database_cache_works_with_the_migrated_table(self):
+        from django.core.cache import caches
+        from django.core.management import call_command
+        conf = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache",
+                            "LOCATION": "jgm_cache"}}
+        with self.settings(CACHES=conf):
+            call_command("createcachetable")  # what migration 0009 runs on Vercel
+            c = caches.create_connection("default")
+            c.set("k", "v", 30)
+            self.assertEqual(c.get("k"), "v")
 
 
 class ChannelSeedTests(TestCase):
