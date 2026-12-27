@@ -442,3 +442,44 @@ def channel_broadcasts(channel_id, now=None):
 def channel_live_now(channel_id, now=None):
     """The channel's current live broadcast, or None."""
     return channel_broadcasts(channel_id, now)["live"]
+
+
+def _broadcast(item, live=False):
+    """Public JSON for one YouTube broadcast (live or scheduled)."""
+    return {
+        "name": item["name"],
+        "video_title": item["title"],
+        "video_id": item["video_id"],
+        "starts_at": item["starts_at"],
+        "stream_url": item["watch_url"],
+        "embed_url": item["embed_url"],
+        "thumbnail_url": item["thumbnail_url"],
+        "is_special": live,
+    }
+
+
+def tracker_payload(found, channel_id, channel_url, now):
+    """The /api/live-tracker/ answer for what channel_broadcasts found. Also
+    written to live.json by live_status.py (the GitHub Actions checker)."""
+    live = _broadcast(found["live"], live=True) if found["live"] else None
+    upcoming = [
+        _broadcast(item) for item in found["upcoming"]
+        if not live or item["video_id"] != live["video_id"]
+    ]
+    last = found["last"]
+    return {
+        "success": True,
+        "timezone": "Asia/Kolkata",
+        "status": "live" if live else ("upcoming" if upcoming else "offline"),
+        "is_live": bool(live),
+        "current_service": live,
+        "live_services": [live] if live else [],
+        "next_service": upcoming[0] if upcoming else None,
+        "upcoming": upcoming,
+        "last_service_video": {**last, "date": last["starts_at"]} if last else None,
+        "youtube": {
+            "channel_url": channel_url,
+            "live_embed_url": embed_url_for_channel_live(channel_id),
+        },
+        "server_time": now.isoformat(),
+    }
