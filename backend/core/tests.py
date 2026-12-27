@@ -350,3 +350,26 @@ class ChannelSeedTests(TestCase):
         s = StreamSettings.load()
         self.assertEqual(s.youtube_channel_id, "UC3Luqv5blbhS7QtIDxNDSaA")
         self.assertEqual(s.youtube_channel_url, "https://www.youtube.com/@jgmpgc")
+
+
+class EnsureAdminTests(TestCase):
+    env = {"DJANGO_SUPERUSER_USERNAME": "admin1", "DJANGO_SUPERUSER_PASSWORD": "new-pass-123"}
+
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        self.User = get_user_model()
+        self.User.objects.create_superuser("admin1", "", "old-pass-123")
+
+    def run_cmd(self, **extra):
+        from django.core.management import call_command
+        with mock.patch.dict("os.environ", {**self.env, **extra}):
+            call_command("ensure_admin", stdout=mock.MagicMock())
+        return self.User.objects.get(username="admin1")
+
+    def test_existing_password_kept_by_default(self):
+        self.assertTrue(self.run_cmd().check_password("old-pass-123"))
+
+    def test_reset_switch_sets_the_new_password(self):
+        user = self.run_cmd(DJANGO_SUPERUSER_RESET_PASSWORD="1")
+        self.assertTrue(user.check_password("new-pass-123"))
+        self.assertTrue(user.is_superuser and user.is_staff and user.is_active)
