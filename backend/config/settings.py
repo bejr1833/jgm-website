@@ -62,6 +62,12 @@ RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
+# Vercel sets VERCEL=1 and the deployment's own addresses
+ON_VERCEL = os.getenv("VERCEL") == "1"
+for _name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    if os.getenv(_name):
+        ALLOWED_HOSTS.append(os.getenv(_name))
+
 # Frontend CORS configuration
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
@@ -111,10 +117,14 @@ if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
-            conn_max_age=600,
+            # Serverless functions come and go: no long-lived connections there
+            conn_max_age=0 if ON_VERCEL else 600,
             ssl_require=not DEBUG,
         )
     }
+    # Neon and Supabase pooled URLs (PgBouncer, transaction mode) can't keep
+    # server-side cursors open between queries.
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = ON_VERCEL or "pooler" in DATABASE_URL
 else:
     DATABASES = {
         "default": {
@@ -167,9 +177,13 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        # Vercel doesn't run collectstatic: serve the admin's files straight
+        # from the installed apps instead.
+        "BACKEND": ("django.contrib.staticfiles.storage.StaticFilesStorage" if ON_VERCEL
+                    else "whitenoise.storage.CompressedManifestStaticFilesStorage"),
     },
 }
+WHITENOISE_USE_FINDERS = ON_VERCEL
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

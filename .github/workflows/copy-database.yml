@@ -1,0 +1,34 @@
+# One-off: copies everything from the old database (Render) to the new one
+# (Neon or Supabase): events and posters, prayer requests, admin accounts.
+# Run it by hand from the Actions tab once both secrets are set:
+#   OLD_DATABASE_URL  the Render database's External Database URL
+#   DATABASE_URL      the new database's direct (not pooled) connection URL
+# Tables that already exist in the new database are replaced.
+name: Copy database to new host
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type COPY to replace the new database with the old one'
+        required: true
+
+jobs:
+  copy:
+    if: inputs.confirm == 'COPY'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: postgres:17
+    env:
+      OLD_DATABASE_URL: ${{ secrets.OLD_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Dump the old database
+        run: pg_dump "$OLD_DATABASE_URL" --format=custom --no-owner --no-acl --file=/tmp/jgm.dump
+
+      - name: Restore into the new database
+        run: pg_restore --dbname="$DATABASE_URL" --no-owner --no-acl --clean --if-exists --single-transaction /tmp/jgm.dump
+
+      - name: Count rows
+        run: |
+          psql "$DATABASE_URL" -At -c "select 'events', count(*) from content_event union all select 'prayer requests', count(*) from submissions_prayerrequest union all select 'admin users', count(*) from auth_user" | tee -a "$GITHUB_STEP_SUMMARY"
