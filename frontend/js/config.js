@@ -1,8 +1,9 @@
-﻿// Where the Django backend lives.
-// On your own computer it is the local server; on the live site it is the Render backend.
-// If Render gives the service a different address, change RENDER_API_URL.
+// Where the Django backend lives.
+// On your own computer it is the local server; on the live site it is the
+// Vercel backend (project "jgm-backend"). If its address changes, change API_URL
+// and the connect-src address in render.yaml's Content-Security-Policy.
 (function () {
-    const RENDER_API_URL = "https://jgm-backend-4zss.onrender.com";
+    const API_URL = "https://jgm-backend.vercel.app";
     const LOCAL_API_URL = "http://127.0.0.1:8000";
 
     const host = window.location.hostname;
@@ -22,7 +23,7 @@
     const LIVE_STATUS_URL = "https://raw.githubusercontent.com/bejr1833/jgm-website/live-status/live.json";
 
     window.JGM_CONFIG = Object.freeze({
-        API_BASE_URL: isLocal ? LOCAL_API_URL : RENDER_API_URL,
+        API_BASE_URL: isLocal ? LOCAL_API_URL : API_URL,
         LIVE_STATUS_URL: LIVE_STATUS_URL,
         LIVE_NOW: LIVE_NOW
     });
