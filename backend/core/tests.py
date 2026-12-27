@@ -342,3 +342,11 @@ class StartupTests(TestCase):
         from config import startup
         with mock.patch.object(startup, "pending_migrations", side_effect=RuntimeError("db down")):
             startup.prepare_database()  # logged, not raised
+
+
+class ChannelSeedTests(TestCase):
+    def test_fresh_database_has_the_jgm_channel(self):
+        from core.models import StreamSettings
+        s = StreamSettings.load()
+        self.assertEqual(s.youtube_channel_id, "UC3Luqv5blbhS7QtIDxNDSaA")
+        self.assertEqual(s.youtube_channel_url, "https://www.youtube.com/@jgmpgc")
