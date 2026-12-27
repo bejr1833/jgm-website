@@ -14,8 +14,12 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
 application = get_wsgi_application()
+app = application  # the name Vercel's Python runtime looks for
 
 # On every start, send prayer requests that have not reached the Google Sheet yet
 from submissions import followup  # noqa: E402  (needs Django to be set up first)
 
-followup.start()
+# Catch up on prayer requests not yet copied to the sheet (not on Vercel,
+# where it would hold up the first request; the next submission catches up).
+if os.getenv("VERCEL") != "1":
+    followup.start()

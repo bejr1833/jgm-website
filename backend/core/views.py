@@ -19,20 +19,6 @@ def _feed_video(feed, service, start):
     return youtube.video_details(entry) if entry else None
 
 
-def _broadcast(item, live=False):
-    """Public JSON for one YouTube broadcast (live or scheduled)."""
-    return {
-        "name": item["name"],
-        "video_title": item["title"],
-        "video_id": item["video_id"],
-        "starts_at": item["starts_at"],
-        "stream_url": item["watch_url"],
-        "embed_url": item["embed_url"],
-        "thumbnail_url": item["thumbnail_url"],
-        "is_special": live,
-    }
-
-
 def live_tracker(request):
     """
     What is live or scheduled on the JGM YouTube channel, for the homepage
@@ -54,30 +40,8 @@ def live_tracker(request):
     now = timezone.localtime(timezone.now())
     settings = StreamSettings.load()
     found = youtube.channel_broadcasts(settings.youtube_channel_id)
-
-    live = _broadcast(found["live"], live=True) if found["live"] else None
-    upcoming = [
-        _broadcast(item) for item in found["upcoming"]
-        if not live or item["video_id"] != live["video_id"]
-    ]
-    last = found["last"]
-
-    data = {
-        "success": True,
-        "timezone": "Asia/Kolkata",
-        "status": "live" if live else ("upcoming" if upcoming else "offline"),
-        "is_live": bool(live),
-        "current_service": live,
-        "live_services": [live] if live else [],
-        "next_service": upcoming[0] if upcoming else None,
-        "upcoming": upcoming,
-        "last_service_video": {**last, "date": last["starts_at"]} if last else None,
-        "youtube": {
-            "channel_url": settings.youtube_channel_url,
-            "live_embed_url": youtube.embed_url_for_channel_live(settings.youtube_channel_id),
-        },
-        "server_time": now.isoformat(),
-    }
+    data = youtube.tracker_payload(found, settings.youtube_channel_id,
+                                   settings.youtube_channel_url, now)
 
     cache.set(CACHE_KEY, data, timeout=15)
     return JsonResponse(data)

@@ -17,8 +17,13 @@
         until: "2026-12-21T00:00:00+05:30"
     };
 
+    // Backup live status, written every 5 minutes by GitHub Actions
+    // (.github/workflows/live-status.yml). Used when the backend is down.
+    const LIVE_STATUS_URL = "https://raw.githubusercontent.com/bejr1833/jgm-website/live-status/live.json";
+
     window.JGM_CONFIG = Object.freeze({
         API_BASE_URL: isLocal ? LOCAL_API_URL : RENDER_API_URL,
+        LIVE_STATUS_URL: LIVE_STATUS_URL,
         LIVE_NOW: LIVE_NOW
     });
 })();

@@ -5,6 +5,7 @@ database whatever happens here."""
 
 import html
 import logging
+import os
 import threading
 
 import requests
@@ -193,4 +194,9 @@ def _run_and_close(prayer):
 
 
 def start(prayer=None):
+    # Vercel freezes a function as soon as it has answered, so a background
+    # thread would never finish there: do the follow-up before answering.
+    if os.getenv("VERCEL") == "1":
+        run(prayer)
+        return
     threading.Thread(target=_run_and_close, args=(prayer,), daemon=True).start()

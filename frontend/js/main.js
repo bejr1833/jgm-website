@@ -339,11 +339,17 @@
     }
   }
 
+  const LIVE_STATUS_URL = window.JGM_CONFIG && window.JGM_CONFIG.LIVE_STATUS_URL;
+  const CHANNEL_LIVE_URL = 'https://www.youtube.com/@jgmpgc/streams';
+  const BACKUP_MAX_AGE = 45 * 60 * 1000; // GitHub's 5-minute schedule can run late
+
   let hasLiveData = false;
+  let backendHealthy = false;
+  let failures = 0;
   let retryTimer = null;
   let retryDelay = 4000;
 
-  // While the API wakes up (Render's free plan sleeps when idle).
+  // Before the first answer arrives.
   function showFallback() {
     setPlayer('');
     setButton(youtubeBtn, '');
@@ -354,38 +360,93 @@
     setCountdownText('Looking for live and scheduled streams...');
   }
 
-  async function updateLiveTracker() {
-    clearTimeout(retryTimer);
+  // Neither the backend nor the backup answered: send people to YouTube.
+  function showUnavailable() {
+    setPlayer('');
+    setThumb('');
+    stopCountdown();
+    currentStartTime = null;
+    setStatus('Watch on YouTube');
+    if (headline) headline.textContent = 'Watch our streams on YouTube';
+    setCountdownText('Live and scheduled streams are on our YouTube channel.');
+    setButton(youtubeBtn, CHANNEL_LIVE_URL, 'Open our live streams');
+    setButton(subscribeBtn, 'https://www.youtube.com/@jgmpgc');
+  }
+
+  async function fetchJson(url, ms) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), ms);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/live-tracker/`, {
-        headers: { Accept: 'application/json' },
-        cache: 'no-store',
-        signal: controller.signal
-      });
-
-      if (!response.ok) throw new Error(`API returned ${response.status}`);
-
+      const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!data.success) throw new Error('Invalid live tracker response');
-
-      hasLiveData = true;
-      retryDelay = 4000;
-      show(data);
-    } catch (error) {
-      // Keep what is on screen if we already had real data; otherwise
-      // show the local schedule. Retry sooner while the server wakes up.
-      if (!hasLiveData) show(null);
-      retryTimer = setTimeout(updateLiveTracker, retryDelay);
-      retryDelay = Math.min(retryDelay * 2, 30000);
+      if (!data || !data.success) throw new Error('Invalid live tracker response');
+      return data;
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(timer);
     }
   }
 
-  if (hasTracker && API_BASE_URL) {
-    show(null); // pinned stream (or the local schedule) at once, before the API answers
+  // The GitHub Actions copy, if it is recent enough to trust.
+  async function fetchBackup() {
+    if (!LIVE_STATUS_URL) throw new Error('No backup configured');
+    const data = await fetchJson(LIVE_STATUS_URL, 10000);
+    const age = Date.now() - new Date(data.server_time).getTime();
+    if (!(age < BACKUP_MAX_AGE)) throw new Error('Backup is stale');
+    return data;
+  }
+
+  async function updateLiveTracker() {
+    clearTimeout(retryTimer);
+    let gotBackend = false;
+
+    // While the backend is asleep or down, ask the backup at the same time so
+    // the section fills in straight away; the backend wins when it answers.
+    const backup = backendHealthy ? null : fetchBackup().then((data) => {
+      if (!gotBackend) {
+        hasLiveData = true;
+        show(data);
+      }
+      return true;
+    }).catch(() => false);
+
+    try {
+      if (!API_BASE_URL) throw new Error('No backend configured');
+      const data = await fetchJson(`${API_BASE_URL}/api/live-tracker/`, 20000);
+      gotBackend = true;
+      backendHealthy = true;
+      hasLiveData = true;
+      failures = 0;
+      retryDelay = 4000;
+      show(data);
+      return;
+    } catch (error) {
+      backendHealthy = false;
+    }
+
+    const backupOk = await (backup || fetchBackup().then((data) => {
+      hasLiveData = true;
+      show(data);
+      return true;
+    }).catch(() => false));
+    if (backupOk) {
+      failures = 0;
+      return; // the 30-second poll checks again
+    }
+
+    // Keep what is on screen if we already had real data. Retry sooner
+    // while the server wakes up; after a few misses, point to YouTube.
+    failures += 1;
+    if (!hasLiveData) {
+      if (failures >= 2 && !pinnedLive()) showUnavailable();
+      else show(null);
+    }
+    retryTimer = setTimeout(updateLiveTracker, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 30000);
+  }
+
+  if (hasTracker && (API_BASE_URL || LIVE_STATUS_URL)) {
+    show(null); // pinned stream at once, before anything answers
     updateLiveTracker();
     setInterval(updateLiveTracker, 30000);
   }
