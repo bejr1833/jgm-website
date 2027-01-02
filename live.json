@@ -1,0 +1,26 @@
+{
+ "success": true,
+ "timezone": "Asia/Kolkata",
+ "status": "offline",
+ "is_live": false,
+ "current_service": null,
+ "live_services": [],
+ "next_service": null,
+ "upcoming": [],
+ "last_service_video": {
+  "video_id": "JrI1gtZ5j24",
+  "title": "LIVE: Prayer Warfare ప్రార్ధన పోరాటం | Man of God. Joshua Gummalla | 02.01.2027 | 5AM | PGC JGM.",
+  "watch_url": "https://www.youtube.com/watch?v=JrI1gtZ5j24",
+  "embed_url": "https://www.youtube-nocookie.com/embed/JrI1gtZ5j24?rel=0&modestbranding=1",
+  "thumbnail_url": "https://i.ytimg.com/vi/JrI1gtZ5j24/hqdefault.jpg",
+  "name": "Prayer Warfare ప్రార్ధన పోరాటం",
+  "starts_at": "2027-01-02T05:00:00+05:30",
+  "date": "2027-01-02T05:00:00+05:30"
+ },
+ "youtube": {
+  "channel_url": "https://www.youtube.com/@jgmpgc",
+  "live_embed_url": "https://www.youtube.com/embed/live_stream?channel=UC3Luqv5blbhS7QtIDxNDSaA"
+ },
+ "server_time": "2027-01-02T19:53:17.002368+05:30",
+ "source": "github-actions"
+}
